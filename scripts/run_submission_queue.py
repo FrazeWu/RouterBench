@@ -9,6 +9,7 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -68,21 +69,29 @@ def jobs() -> list[dict[str, Any]]:
     return result
 
 
-def interrupted_result(output: Path, protocol: dict[str, Any]) -> dict[str, Any]:
+def interrupted_result(
+    output: Path, protocol: dict[str, Any], *, exit_code: int | None = None
+) -> dict[str, Any]:
     work = output / "phase"
     work.mkdir(parents=True, exist_ok=True)
     manifest = work / "phase-manifest.json"
     parent = read_json(manifest) if manifest.exists() else {}
     result = {
         "status": "aborted",
-        "error_kind": "InfrastructureInterruption",
+        "error_kind": "PhaseInitializationFailure"
+        if exit_code is not None and not parent
+        else "InfrastructureInterruption",
         "protocol_id": protocol["protocol_id"],
         "source_revision": protocol["source_revision"],
         "started_unix": parent.get("started_unix", output.stat().st_mtime),
         "ended_unix": time.time(),
-        "conservative_inflight_tokens": 8192
-        if parent.get("phase") in {"E4", "E5", "E6"}
-        else 32768,
+        "conservative_inflight_tokens": (
+            0
+            if not parent or parent["phase"] == "E9"
+            else 8192
+            if parent["phase"] in {"E4", "E5", "E6"}
+            else 32768
+        ),
         "artifact_files": {
             str(p.relative_to(work)): file_digest(p) for p in sorted(work.rglob("*")) if p.is_file()
         },
@@ -106,12 +115,14 @@ def stop_owned_server(output: Path) -> None:
     current_boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     if server.get("host_boot_id") != current_boot:
         return
-    if server.get("process_start_ticks") != (proc / "stat").read_text().split()[21]:
+    try:
+        if server.get("process_start_ticks") != (proc / "stat").read_text().split()[21]:
+            return
+        command = (proc / "cmdline").read_bytes().split(b"\0")
+        if b"vllm.entrypoints.openai.api_server" in command and os.getpgid(pid) == pid:
+            os.killpg(pid, signal.SIGTERM)
+    except (FileNotFoundError, ProcessLookupError):
         return
-    command = (proc / "cmdline").read_bytes().split(b"\0")
-    if b"vllm.entrypoints.openai.api_server" in command and os.getpgid(pid) == pid:
-        os.killpg(pid, signal.SIGTERM)
-        # The next phase will independently check the port and GPU state.
 
 
 def main() -> None:
@@ -119,20 +130,28 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    args.manifest = args.manifest.resolve()
+    args.output = args.output.resolve()
     protocol = load_protocol(args.manifest)
+    if protocol["jobs"] != jobs():
+        raise ValueError("queue differs from the frozen schedule")
     args.output.mkdir(parents=True, exist_ok=True)
     lock = (args.output / "supervisor.lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     index_path = args.output / "execution-index.json"
     if index_path.exists():
         index = read_json(index_path)
-        if index["protocol_id"] != protocol["protocol_id"]:
+        if (
+            index["protocol_id"] != protocol["protocol_id"]
+            or index["batch_id"] != protocol["batch_id"]
+        ):
             raise ValueError("queue resume changed protocol")
     else:
         index = {
+            "batch_id": protocol["batch_id"],
             "protocol_id": protocol["protocol_id"],
             "source_revision": protocol["source_revision"],
-            "jobs": [{**job, "status": "pending", "attempts": []} for job in jobs()],
+            "jobs": [{**job, "status": "pending", "attempts": []} for job in protocol["jobs"]],
             "started_unix": time.time(),
         }
         durable_json(index_path, index)
@@ -148,9 +167,19 @@ def main() -> None:
                 result = (
                     read_json(result_path)
                     if result_path.exists()
-                    else interrupted_result(previous, protocol)
+                    else interrupted_result(previous, protocol, exit_code=last.get("exit_code"))
                 )
-                last["result_sha256"] = file_digest(result_path)
+                digest = file_digest(result_path)
+                if last.get("result_sha256", digest) != digest:
+                    raise ValueError("queue attempt result changed before recovery")
+                if any(
+                    result[key] != protocol[key] for key in ("protocol_id", "source_revision")
+                ) or any(
+                    file_digest(result_path.parent / name) != expected
+                    for name, expected in result["artifact_files"].items()
+                ):
+                    raise ValueError("queue attempt artifacts changed before recovery")
+                last["result_sha256"] = digest
                 last["status"] = result["status"]
                 if result["status"] == "complete":
                     job["status"] = "complete"
@@ -214,6 +243,7 @@ def main() -> None:
                     stdout=log,
                     stderr=subprocess.STDOUT,
                     env=dict(os.environ, PYTHONPATH="src"),
+                    pass_fds=(lock.fileno(),),
                 )
                 entry["pid"] = process.pid
                 while process.poll() is None:
@@ -240,6 +270,8 @@ def main() -> None:
         print(json.dumps({"job": job["key"], "status": job["status"]}), flush=True)
     report_root = args.output / "analysis"
     if not report_root.exists():
+        staging = Path(tempfile.mkdtemp(prefix="analysis-", dir=args.output))
+        staged_report = staging / "analysis"
         command = [
             sys.executable,
             "-m",
@@ -249,9 +281,9 @@ def main() -> None:
             "--runs",
             str(args.output),
             "--output",
-            str(report_root),
+            str(staged_report),
         ]
-        with (args.output / "analysis.log").open("x") as log:
+        with (args.output / "analysis.log").open("a") as log:
             subprocess.run(
                 command,
                 cwd=protocol["source_root"],
@@ -260,6 +292,8 @@ def main() -> None:
                 check=True,
                 env=dict(os.environ, PYTHONPATH="src"),
             )
+        staged_report.rename(report_root)
+        staging.rmdir()
     durable_json(
         args.output / "status.json",
         {

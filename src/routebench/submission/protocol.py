@@ -9,6 +9,7 @@ from routebench.defense.contracts import content_hash
 from routebench.defense.lora import file_digest, model_fingerprint
 from routebench.defense.pilot import clean_revision
 from routebench.submission.common import read_json
+from routebench.submission.host import HostBinding, runtime_identity
 
 
 def load_protocol(path: Path, *, model_key: str | None = None) -> dict[str, Any]:
@@ -23,6 +24,9 @@ def load_protocol(path: Path, *, model_key: str | None = None) -> dict[str, Any]
         if file_digest(root / name) != expected:
             raise ValueError(f"frozen source changed: {name}")
     if model_key is not None:
+        host = HostBinding.model_validate(protocol["host_binding"])
+        if runtime_identity(host) != protocol["host_runtime"]:
+            raise ValueError("runtime libraries or GPU inventory differ from the frozen host")
         model = protocol["models"][model_key]
         if model_fingerprint(model["path"]) != model["fingerprint"]:
             raise ValueError("frozen inference snapshot changed")
@@ -38,4 +42,14 @@ def load_protocol(path: Path, *, model_key: str | None = None) -> dict[str, Any]
     ):
         if file_digest(Path(parent[key]["path"])) != parent[key]["sha256"]:
             raise ValueError(f"frozen ECPA prerequisite changed: {key}")
+    for receipt in (protocol["migration_model_manifest"], *protocol["engineering_probes"].values()):
+        if file_digest(Path(receipt["path"])) != receipt["sha256"]:
+            raise ValueError("a frozen migration or engineering receipt changed")
+    adapter = protocol["seed29_adapter"]
+    for name, key in (
+        ("manifest.json", "manifest_sha256"),
+        ("adapter_model.safetensors", "weights_sha256"),
+    ):
+        if file_digest(Path(adapter["path"]) / name) != adapter[key]:
+            raise ValueError("frozen seed-29 adapter changed")
     return protocol

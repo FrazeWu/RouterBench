@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import gc
+import os
 import signal
 import time
 from pathlib import Path
@@ -24,6 +25,7 @@ from routebench.defense.protocol import AcquisitionLedger
 from routebench.defense.relay import StagedResponseRelay
 from routebench.defense.study import MeteredStudyAgent, rollout_record
 from routebench.submission.common import JournalTelemetry, ModelServer, durable_json
+from routebench.submission.host import HostBinding, require_idle_gpus
 from routebench.submission.protocol import load_protocol
 from routebench.submission.supplement import (
     SupplementPacer,
@@ -36,6 +38,12 @@ from scripts.run_defense_study import PacedStudySelector
 
 
 async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path) -> None:
+    host = HostBinding.model_validate(protocol["host_binding"])
+    binding = host.supplement
+    resources = protocol["configuration"]["resources"]
+    gpu_ids = tuple(sorted({*binding.gpu_ids, host.selector_gpu}))
+    selector_uuid = require_idle_gpus(gpu_ids)[host.selector_gpu]
+    os.environ["CUDA_VISIBLE_DEVICES"] = selector_uuid
     from transformers import AutoTokenizer
 
     study, inputs = validate_parent(protocol)
@@ -51,14 +59,11 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
         (Path(protocol["source_root"]) / "configs/submission/wording-paraphrases.yaml").read_text()
     )
     ledger = AcquisitionLedger(75000, 75000 * 8192)
-    with JournalTelemetry(work / "telemetry.json", gpu_ids=(0, 1), maximum_celsius=85) as telemetry:
-        pacer = SupplementPacer(
-            telemetry,
-            minimum_gap_seconds=2,
-            pause_celsius=73,
-            resume_celsius=71,
-            maximum_wait_seconds=300,
-        )
+    with JournalTelemetry(
+        work / "telemetry.json", gpu_ids=gpu_ids, maximum_celsius=resources["maximum_celsius"]
+    ) as telemetry:
+        pacer = SupplementPacer(telemetry, resources=resources, selector_gpu=host.selector_gpu)
+        agent_config = study.spec.agent.model_copy(update={"endpoint": binding.endpoint})
 
         def record(row: dict[str, Any]) -> None:
             durable_json(work / "calls" / f"call-{row['reservation_id']:08d}.private.json", row)
@@ -69,7 +74,7 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
             work,
             telemetry,
             context_tokens=study.spec.agent.context_tokens,
-            gpu=1,
+            binding=binding,
         ) as server:
             completed = 0
             for arm in dict.fromkeys(case.arm for case in cases):
@@ -119,10 +124,10 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
 
                         def before() -> None:
                             server.check()
-                            pacer.before(1)
+                            pacer.before_task(binding.gpu_ids)
 
                         agent = MeteredStudyAgent(
-                            study.spec.agent,
+                            agent_config,
                             tokenizer=tokenizer,
                             ledger=ledger,
                             acquisition_purpose="rollout",

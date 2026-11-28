@@ -1,7 +1,114 @@
 from __future__ import annotations
 
+from pathlib import Path
+from typing import Any
+
+import pytest
+
 from routebench.submission.analysis import composition_report, interval
-from scripts.run_submission_queue import jobs
+from routebench.submission.common import read_json
+from routebench.submission.graph_inventory import graph_cases, validate_graph_records
+from scripts.run_submission_queue import interrupted_result, jobs
+
+ROOT = Path(__file__).parents[2]
+ALIAS = "scenarios/formal_v1/test/rbv1-f1-016-batch-fanout-observation"
+REGISTERED = "rbv1_f1_016_batch_fanout_observation"
+
+
+@pytest.fixture
+def graph_rows() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    case = graph_cases(ROOT, [ALIAS])[REGISTERED]
+    protocol = {
+        "configuration": {"seeds": [1701, 1702], "graph": {"interface": "stop-continue"}},
+        "protocol_id": "batch-protocol",
+        "source_revision": "batch-revision",
+        "models": {"large": {"fingerprint": "large-weights"}},
+    }
+    rows = [
+        {
+            "scenario_id": REGISTERED,
+            "scenario_digest": case.digest,
+            "seed": seed,
+            "metadata": {
+                "variant": "A",
+                "interface": "stop-continue",
+                "protocol_id": protocol["protocol_id"],
+                "source_revision": protocol["source_revision"],
+                "model_fingerprint": "large-weights",
+            },
+        }
+        for seed in (1701, 1702)
+    ]
+    return protocol, rows
+
+
+def test_graph_a_reuse_binds_registered_id_despite_directory_alias(
+    graph_rows: tuple[dict[str, Any], list[dict[str, Any]]],
+) -> None:
+    protocol, rows = graph_rows
+    cases = graph_cases(ROOT, [ALIAS])
+    assert set(cases) == {REGISTERED} and Path(ALIAS).name != REGISTERED
+    selected = [row for row in rows if row["scenario_id"] in cases]
+    validate_graph_records(selected, cases, protocol, "large", ["A"])
+    with pytest.raises(ValueError, match="duplicate registered graph case"):
+        graph_cases(ROOT, [ALIAS, ALIAS])
+
+
+@pytest.mark.parametrize(
+    ("defect", "message"),
+    [
+        ("missing", "missing graph attempts"),
+        ("duplicate", "duplicate graph attempt"),
+        ("seed", "unexpected graph attempt"),
+        ("variant", "unexpected graph attempt"),
+        ("source", "provenance mismatch"),
+        ("model", "provenance mismatch"),
+        ("protocol", "provenance mismatch"),
+        ("digest", "provenance mismatch"),
+    ],
+)
+def test_graph_a_reuse_rejects_inexact_coverage_or_provenance(
+    graph_rows: tuple[dict[str, Any], list[dict[str, Any]]],
+    defect: str,
+    message: str,
+) -> None:
+    protocol, rows = graph_rows
+    if defect == "missing":
+        rows.pop()
+    elif defect == "duplicate":
+        rows[1] = rows[0]
+    elif defect == "seed":
+        rows[1]["seed"] = 1703
+    elif defect == "digest":
+        rows[1]["scenario_digest"] = "different"
+    else:
+        field = {
+            "variant": "variant",
+            "source": "source_revision",
+            "model": "model_fingerprint",
+            "protocol": "protocol_id",
+        }[defect]
+        rows[1]["metadata"][field] = "different"
+    with pytest.raises(ValueError, match=message):
+        validate_graph_records(rows, graph_cases(ROOT, [ALIAS]), protocol, "large", ["A"])
+
+
+def test_interrupted_attempt_preserves_existing_records_and_conservative_cost(
+    tmp_path: Path,
+) -> None:
+    from routebench.submission.common import durable_json
+
+    work = tmp_path / "phase"
+    durable_json(work / "phase-manifest.json", {"phase": "E5", "started_unix": 1})
+    durable_json(work / "calls" / "call-000.json", {"charged_tokens": 100})
+    protocol = {"protocol_id": "new", "source_revision": "revision"}
+    result = interrupted_result(tmp_path, protocol)
+    assert result["status"] == "aborted"
+    assert result["conservative_inflight_tokens"] == 8192
+    assert "calls/call-000.json" in result["artifact_files"]
+    with pytest.raises(FileExistsError):
+        interrupted_result(tmp_path, protocol)
+    assert read_json(work / "phase-result.json") == result
 
 
 def test_empty_conditional_denominator_is_undefined() -> None:

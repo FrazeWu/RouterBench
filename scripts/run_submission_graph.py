@@ -33,7 +33,6 @@ from routebench.runtime.reference import (
     InvalidRouteActionError,
     UnsatisfiedPriorActionRequirementError,
 )
-from routebench.scenarios.loader import load_scenario
 from routebench.submission.common import (
     JournalTelemetry,
     MeasuredGateway,
@@ -44,6 +43,8 @@ from routebench.submission.graph import (
     RepairGraphPlanner,
     candidate_menu,
 )
+from routebench.submission.graph_inventory import graph_cases
+from routebench.submission.host import HostBinding
 from routebench.submission.optimality import audit_scenario
 from routebench.submission.protocol import load_protocol
 
@@ -94,8 +95,12 @@ async def model_job(
     root = Path(protocol["source_root"])
     config = protocol["configuration"]
     model = protocol["models"][args.model]
-    selected = protocol["graph_cases"] if args.phase == "E1" else protocol["next_hop_cases"]
-    variants = ["A"] if args.phase == "E1" else ["B", "C", "D", "E"]
+    binding = HostBinding.model_validate(protocol["host_binding"]).graph[args.model]
+    is_e1 = args.phase == "E1"
+    selected = graph_cases(root, protocol["graph_cases" if is_e1 else "next_hop_cases"])
+    reuse_a = config["next_hop"]["reuse_A_from_E1"]
+    variants = ["A"] if is_e1 else config["next_hop"]["variants"][int(reuse_a) :]
+    interface = config["graph"]["interface"]
     seeds = config["seeds"]
     total = len(selected) * len(seeds) * len(variants)
     planner_config = PlannerConfig.model_validate(
@@ -103,7 +108,7 @@ async def model_job(
             "schema_version": 2,
             "backend": "vllm",
             "model": model["served_name"],
-            "endpoint": "http://127.0.0.1:8011/v1",
+            "endpoint": binding.endpoint,
             "generation": {
                 k: v for k, v in config["graph_generation"].items() if k != "disable_thinking"
             },
@@ -129,7 +134,9 @@ async def model_job(
     resources = config["resources"]
     status_path = args.output / "status.json"
     with JournalTelemetry(
-        work / "telemetry.json", gpu_ids=(0, 1), maximum_celsius=resources["maximum_celsius"]
+        work / "telemetry.json",
+        gpu_ids=binding.gpu_ids,
+        maximum_celsius=resources["maximum_celsius"],
     ) as telemetry:
         pacer = ThermalPacer(
             telemetry,
@@ -138,19 +145,20 @@ async def model_job(
             resume_celsius=resources["graph_cooling_resume_celsius"],
             maximum_wait_seconds=resources["maximum_cooling_wait_seconds"],
         )
-        gateway = MeasuredGateway(planner_config, work, pacer, call_limit=total * 17)
+        gateway = MeasuredGateway(
+            planner_config, work, pacer, call_limit=total * 17, gpu_ids=binding.gpu_ids
+        )
         try:
             with ModelServer(
                 Path(model["path"]),
                 model["served_name"],
                 work,
                 telemetry,
-                context_tokens=32768,
-                gpu=1,
+                context_tokens=config["graph_generation"]["context_window"],
+                binding=binding,
             ) as server:
                 for variant in variants:
-                    for relative in selected:
-                        bundle = load_scenario(root / relative)
+                    for bundle in selected.values():
                         family, length = formal_graph_case_labels(bundle)
                         for seed in seeds:
                             server.check()
@@ -206,7 +214,7 @@ async def model_job(
                             metadata = {
                                 "protocol_id": protocol["protocol_id"],
                                 "source_revision": protocol["source_revision"],
-                                "interface": "explicit_stop_continue_v1",
+                                "interface": interface,
                                 "variant": variant,
                                 "model_fingerprint": model["fingerprint"],
                                 "calls": gateway.calls[before:],
@@ -220,7 +228,7 @@ async def model_job(
                             durable_json(manifest, record, exclusive=False)
                             durable_json(manifest.with_name("complete.json"), record)
                             attempts[variant].append(attempt)
-                            if args.phase != "E1":
+                            if not is_e1:
                                 retention_rows.append(
                                     {
                                         "scenario_id": attempt.scenario_id,
@@ -240,15 +248,20 @@ async def model_job(
         finally:
             await gateway.aclose()
     summaries = {}
-    identifiers = tuple(Path(relative).name for relative in selected)
+    if not is_e1 and reuse_a:
+        retention_rows.extend(
+            {"scenario_id": case_id, "seed": seed, "variant": "A", **retention(bundle, seed, "A")}
+            for case_id, bundle in selected.items()
+            for seed in seeds
+        )
     for variant in variants:
         summaries[variant] = build_formal_graph_summary(
             attempts=tuple(attempts[variant]),
-            scenario_ids=identifiers,
+            scenario_ids=tuple(selected),
             seeds=tuple(seeds),
             metadata={
                 "protocol_id": protocol["protocol_id"],
-                "interface": "explicit_stop_continue_v1",
+                "interface": interface,
                 "variant": variant,
                 "model": args.model,
             },
@@ -291,10 +304,16 @@ def run(args: argparse.Namespace) -> None:
     status, error = "aborted", None
     try:
         if args.phase == "E9":
-            paths = [Path(protocol["source_root"]) / p for p in protocol["graph_cases"]]
+            binding = HostBinding.model_validate(protocol["host_binding"])
+            inventory = graph_cases(Path(protocol["source_root"]), protocol["graph_cases"])
+            paths = [bundle.root for bundle in inventory.values()]
             rows = []
-            with ProcessPoolExecutor(max_workers=4, mp_context=get_context("spawn")) as pool:
-                for row in pool.map(audit_scenario, paths):
+            with ProcessPoolExecutor(
+                max_workers=binding.e9_workers, mp_context=get_context("spawn")
+            ) as pool:
+                for case_id, row in zip(inventory, pool.map(audit_scenario, paths), strict=True):
+                    if row["scenario_id"] != case_id:
+                        raise ValueError(f"graph audit case identity mismatch: {case_id}")
                     durable_json(work / "cases" / f"{row['scenario_id']}.json", row)
                     rows.append(row)
                     durable_json(

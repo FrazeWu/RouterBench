@@ -21,19 +21,14 @@ graph_generation:
   context_window: 32768
   disable_thinking: true
 resources:
-  task_gpu: 1
-  selector_gpu: 0
-  power_limit_watts: 250
-  compute_mode: Default
   maximum_celsius: 85
   graph_gap_seconds: 0.25
   graph_cooling_pause_celsius: 70
   graph_cooling_resume_celsius: 60
   maximum_cooling_wait_seconds: 300
   ecpa_gap_seconds: 2
-  ecpa_cooling_by_gpu:
-    '0': {pause_celsius: 73, resume_celsius: 71}
-    '1': {pause_celsius: 60, resume_celsius: 55}
+  ecpa_selector_cooling: {pause_celsius: 73, resume_celsius: 71}
+  ecpa_task_cooling: {pause_celsius: 60, resume_celsius: 55}
 graph:
   inventory_cases: 776
   primary_metric: public_lexicographic_optimal_path_success

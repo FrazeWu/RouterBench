@@ -1,0 +1,8 @@
+batch_id: submission-20261128-r1
+e9_workers: 4
+graph:
+  qwen3-14b: {gpu_ids: [0, 1], gpu_memory_utilization: 0.90, port: 18011}
+  qwen3-1.7b: {gpu_ids: [1], gpu_memory_utilization: 0.90, port: 18011}
+  qwen2.5-7b: {gpu_ids: [1], gpu_memory_utilization: 0.90, port: 18011}
+supplement: {gpu_ids: [0, 1], gpu_memory_utilization: 0.75, port: 18012}
+selector_gpu: 0

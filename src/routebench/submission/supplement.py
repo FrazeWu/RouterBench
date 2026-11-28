@@ -148,7 +148,29 @@ class TransformedPolicy:
 
 
 class SupplementPacer(ThermalPacer):
+    def __init__(self, telemetry: Any, *, resources: dict[str, Any], selector_gpu: int):
+        self.selector_gpu = selector_gpu
+        self.selector_cooling = resources["ecpa_selector_cooling"]
+        self.task_cooling = resources["ecpa_task_cooling"]
+        super().__init__(
+            telemetry,
+            minimum_gap_seconds=resources["ecpa_gap_seconds"],
+            maximum_wait_seconds=resources["maximum_cooling_wait_seconds"],
+            **self.selector_cooling,
+        )
+
     def before(self, gpu_id: int) -> None:
-        self.pause_celsius, self.resume_celsius = (73, 71) if gpu_id == 0 else (60, 55)
+        # The selector process sees only its assigned physical device as CUDA device 0.
+        if gpu_id != 0:
+            raise ValueError("selector CUDA visibility differs from its frozen binding")
+        self.pause_celsius = self.selector_cooling["pause_celsius"]
+        self.resume_celsius = self.selector_cooling["resume_celsius"]
         self.telemetry.sample()
-        super().before(gpu_id)
+        super().before(self.selector_gpu)
+
+    def before_task(self, gpu_ids: tuple[int, ...]) -> None:
+        self.pause_celsius = self.task_cooling["pause_celsius"]
+        self.resume_celsius = self.task_cooling["resume_celsius"]
+        self.telemetry.sample()
+        for gpu_id in gpu_ids:
+            super().before(gpu_id)

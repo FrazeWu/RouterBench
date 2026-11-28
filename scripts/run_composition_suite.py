@@ -23,12 +23,14 @@ from routebench.submission.common import (
 )
 from routebench.submission.composition import load_pair
 from routebench.submission.composition_inference import UNITS, measure_unit
+from routebench.submission.host import HostBinding
 from routebench.submission.protocol import load_protocol
 
 
 async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path) -> None:
     root = Path(protocol["source_root"])
     model = protocol["models"][args.model]
+    binding = HostBinding.model_validate(protocol["host_binding"]).graph[args.model]
     paths = protocol["composition_cases"][args.split]
     presentations = 1 if args.split == "development" else 2
     total = len(paths) * presentations * len(UNITS)
@@ -38,7 +40,7 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
             "schema_version": 2,
             "backend": "vllm",
             "model": model["served_name"],
-            "endpoint": "http://127.0.0.1:8011/v1",
+            "endpoint": binding.endpoint,
             "generation": {
                 k: v
                 for k, v in configuration["graph_generation"].items()
@@ -59,24 +61,28 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
         "protocol_id": protocol["protocol_id"],
     }
     with JournalTelemetry(
-        work / "telemetry.json", gpu_ids=(0, 1), maximum_celsius=resources["maximum_celsius"]
+        work / "telemetry.json",
+        gpu_ids=binding.gpu_ids,
+        maximum_celsius=resources["maximum_celsius"],
     ) as telemetry:
         pacer = ThermalPacer(
             telemetry,
             minimum_gap_seconds=resources["graph_gap_seconds"],
             pause_celsius=resources["graph_cooling_pause_celsius"],
             resume_celsius=resources["graph_cooling_resume_celsius"],
-            maximum_wait_seconds=300,
+            maximum_wait_seconds=resources["maximum_cooling_wait_seconds"],
         )
-        gateway = MeasuredGateway(config, work, pacer, call_limit=total * 13)
+        gateway = MeasuredGateway(
+            config, work, pacer, call_limit=total * 13, gpu_ids=binding.gpu_ids
+        )
         try:
             with ModelServer(
                 Path(model["path"]),
                 model["served_name"],
                 work,
                 telemetry,
-                context_tokens=32768,
-                gpu=1,
+                context_tokens=configuration["graph_generation"]["context_window"],
+                binding=binding,
             ) as server:
                 for path in paths:
                     pair = load_pair(root / path)

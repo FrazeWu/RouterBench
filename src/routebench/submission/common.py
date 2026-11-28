@@ -8,6 +8,7 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ from routebench.defense.pilot import GpuTelemetry, ThermalPacer
 from routebench.defense.protocol import AcquisitionLedger
 from routebench.planners.config import PlannerConfig
 from routebench.planners.local_json import LocalJsonPlanner
+from routebench.submission.host import ServerBinding, require_idle_gpus
 
 
 def read_json(path: Path) -> Any:
@@ -52,15 +54,20 @@ def durable_json(path: Path, value: Any, *, exclusive: bool = True) -> None:
 class JournalTelemetry(GpuTelemetry):
     """Keep each sampled interval durable even across a host reboot."""
 
+    def __init__(self, output: Path, *, gpu_ids: tuple[int, ...], maximum_celsius: int = 85):
+        super().__init__(output, gpu_ids=gpu_ids, maximum_celsius=maximum_celsius)
+        self.sample_lock = threading.Lock()
+
     def sample(self) -> None:
-        before = len(self.rows)
-        super().sample()
-        path = self.output.with_suffix(".jsonl")
-        with path.open("a") as handle:
-            for row in self.rows[before:]:
-                handle.write(json.dumps(row) + "\n")
-            handle.flush()
-            os.fsync(handle.fileno())
+        with self.sample_lock:
+            before = len(self.rows)
+            super().sample()
+            path = self.output.with_suffix(".jsonl")
+            with path.open("a") as handle:
+                for row in self.rows[before:]:
+                    handle.write(json.dumps(row) + "\n")
+                handle.flush()
+                os.fsync(handle.fileno())
 
 
 class ModelServer:
@@ -72,16 +79,10 @@ class ModelServer:
         telemetry: GpuTelemetry,
         *,
         context_tokens: int,
-        gpu: int = 1,
-        port: int = 8011,
+        binding: ServerBinding,
     ) -> None:
         self.model, self.name, self.directory = model, name, directory
-        self.telemetry, self.context_tokens, self.gpu, self.port = (
-            telemetry,
-            context_tokens,
-            gpu,
-            port,
-        )
+        self.telemetry, self.context_tokens, self.binding = telemetry, context_tokens, binding
         self.process: subprocess.Popen[Any] | None = None
         self.log: Any = None
 
@@ -91,9 +92,10 @@ class ModelServer:
             raise RuntimeError("owned inference server exited")
 
     def __enter__(self) -> ModelServer:
+        bound_devices = require_idle_gpus(self.binding.gpu_ids)
         with socket.socket() as probe:
             probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            probe.bind(("127.0.0.1", self.port))
+            probe.bind(("127.0.0.1", self.binding.port))
         self.directory.mkdir(parents=True, exist_ok=True)
         command = [
             sys.executable,
@@ -102,7 +104,7 @@ class ModelServer:
             "--host",
             "127.0.0.1",
             "--port",
-            str(self.port),
+            str(self.binding.port),
             "--model",
             str(self.model),
             "--served-model-name",
@@ -113,8 +115,10 @@ class ModelServer:
             str(self.context_tokens),
             "--max-num-seqs",
             "1",
+            "--tensor-parallel-size",
+            str(len(self.binding.gpu_ids)),
             "--gpu-memory-utilization",
-            "0.90",
+            str(self.binding.gpu_memory_utilization),
             "--generation-config",
             "vllm",
             "--enforce-eager",
@@ -127,7 +131,10 @@ class ModelServer:
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
                 env=dict(
-                    os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=str(self.gpu)
+                    os.environ,
+                    CUDA_VISIBLE_DEVICES=",".join(bound_devices.values()),
+                    HF_HUB_OFFLINE="1",
+                    VLLM_NO_USAGE_STATS="1",
                 ),
             )
             durable_json(
@@ -135,7 +142,8 @@ class ModelServer:
                 {
                     "command": command,
                     "pid": self.process.pid,
-                    "gpu": self.gpu,
+                    "gpu_ids": self.binding.gpu_ids,
+                    "gpu_uuids": list(bound_devices.values()),
                     "started_unix": time.time(),
                     "host_boot_id": Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
                     "process_start_ticks": Path(f"/proc/{self.process.pid}/stat")
@@ -148,7 +156,7 @@ class ModelServer:
                 while time.monotonic() < deadline:
                     self.check()
                     try:
-                        response = client.get(f"http://127.0.0.1:{self.port}/v1/models")
+                        response = client.get(f"{self.binding.endpoint}/models")
                         response.raise_for_status()
                         if self.name in {m["id"] for m in response.json()["data"]}:
                             return self
@@ -182,9 +190,9 @@ class MeasuredGateway:
         pacer: ThermalPacer,
         *,
         call_limit: int,
-        gpu: int = 1,
+        gpu_ids: tuple[int, ...] = (1,),
     ) -> None:
-        self.config, self.directory, self.pacer, self.gpu = config, directory, pacer, gpu
+        self.config, self.directory, self.pacer, self.gpu_ids = config, directory, pacer, gpu_ids
         context = config.generation.context_window
         if context is None:
             raise ValueError("a finite inference context is required")
@@ -211,7 +219,8 @@ class MeasuredGateway:
     async def complete(
         self, instruction: str, payload: dict[str, Any], schema: dict[str, Any], seed: int
     ) -> str:
-        self.pacer.before(self.gpu)
+        for gpu_id in self.gpu_ids:
+            self.pacer.before(gpu_id)
         identifier = self.ledger.reserve("rollout", self.context)
         record: dict[str, Any] = {
             "reservation_id": identifier,

@@ -15,10 +15,12 @@ from routebench.defense.contracts import content_hash
 from routebench.defense.lora import file_digest, model_fingerprint
 from routebench.defense.pilot import clean_revision
 from routebench.evaluation.graph_evaluation import formal_graph_case_labels
-from routebench.scenarios.loader import load_scenario
 from routebench.submission.common import durable_json, read_json
 from routebench.submission.composition import audit_pair, load_pair
+from routebench.submission.graph_inventory import graph_cases
+from routebench.submission.host import HostBinding, runtime_identity
 from routebench.submission.supplement import paraphrase, schedule, validate_parent
+from scripts.run_submission_queue import jobs
 
 
 def structural_subset(bundles: list[Any], seed: int) -> list[Any]:
@@ -46,11 +48,7 @@ def structural_subset(bundles: list[Any], seed: int) -> list[Any]:
     return sorted(selected, key=lambda b: b.definition.metadata.scenario_id)
 
 
-def freeze(root: Path, parent: Path, output: Path) -> dict[str, Any]:
-    import subprocess
-
-    revision = clean_revision(root)
-    configuration = yaml.safe_load((root / "configs/submission/closure-20261126.yaml").read_text())
+def parent_identity(parent: Path) -> dict[str, Any]:
     recovery = read_json(parent / "test-recovery-20261126-r4/frozen-recovery.json")
     original = Path(recovery["evaluation_source"])
     inputs = recovery["prerequisites"]
@@ -66,6 +64,23 @@ def freeze(root: Path, parent: Path, output: Path) -> dict[str, Any]:
     }
     for name, path in paths.items():
         ecpa[name] = {"path": str(path), "sha256": file_digest(path)}
+    receipt = read_json(paths["test_validation_receipt"])
+    if (
+        receipt["status"] != "complete"
+        or receipt["test_episodes"] != 820
+        or receipt["calibration_episodes"] != 80
+        or receipt["phase_result_sha256"] != ecpa["test_result"]["sha256"]
+        or not all(
+            receipt[key] is True
+            for key in (
+                "all_prerequisites_validated",
+                "native_comparison_validation_passed",
+                "analysis_recomputed_identically",
+                "acquisition_accounting_reconciled",
+            )
+        )
+    ):
+        raise ValueError("the original E3 independent validation receipt does not match")
     # Every original Python kernel is byte-identical, not just the adapter loader.
     ecpa["kernel_files"] = {
         str(p.relative_to(original)): file_digest(p)
@@ -74,10 +89,33 @@ def freeze(root: Path, parent: Path, output: Path) -> dict[str, Any]:
     ecpa["kernel_files"]["scripts/run_defense_study.py"] = file_digest(
         original / "scripts/run_defense_study.py"
     )
+    return {
+        "ecpa_parent": ecpa,
+        "original_tune_comparator": read_json(paths["tuning_decision"])["selected_comparator"],
+    }
+
+
+def freeze(
+    root: Path,
+    parent: Path,
+    output: Path,
+    host: HostBinding,
+    model_manifest: Path,
+    probes: Path,
+) -> dict[str, Any]:
+    import subprocess
+
+    revision = clean_revision(root)
+    configuration = yaml.safe_load((root / "configs/submission/closure-20261126.yaml").read_text())
     models = configuration["models"]
+    published = read_json(model_manifest)["models"]
+    if set(models) != set(published) or set(models) != set(host.graph):
+        raise ValueError("host and migration provenance must bind the three frozen model snapshots")
     with ThreadPoolExecutor(max_workers=3) as pool:
         fingerprints = list(pool.map(model_fingerprint, [m["path"] for m in models.values()]))
-    for model, fingerprint in zip(models.values(), fingerprints, strict=True):
+    for (key, model), fingerprint in zip(models.items(), fingerprints, strict=True):
+        if fingerprint != published[key]["frozen_fingerprint"]:
+            raise ValueError(f"model bytes differ from the handoff manifest: {key}")
         model["fingerprint"] = fingerprint
         index_path = Path(model["path"]) / "model.safetensors.index.json"
         if index_path.exists():
@@ -87,35 +125,77 @@ def freeze(root: Path, parent: Path, output: Path) -> dict[str, Any]:
                 for name in set(index["weight_map"].values())
             ):
                 raise ValueError("an inference snapshot lacks declared weight shards")
-    comparator = read_json(paths["tuning_decision"])["selected_comparator"]
+    runtime = runtime_identity(host)
+    parent_details = parent_identity(parent)
+    comparator = parent_details["original_tune_comparator"]
     protocol: dict[str, Any] = {
+        "batch_id": host.batch_id,
         "source_root": str(root),
         "source_revision": revision,
         "configuration": configuration,
         "models": models,
-        "ecpa_parent": ecpa,
-        "original_tune_comparator": comparator,
+        "migration_model_manifest": {
+            "path": str(model_manifest),
+            "sha256": file_digest(model_manifest),
+        },
+        "host_binding": host.model_dump(mode="json"),
+        "host_runtime": runtime,
+        "jobs": jobs(),
+        **parent_details,
     }
     protocol["engineering_probes"] = {}
-    for key in models:
-        probe = root.parent / "engineering-model-probes-r3" / key / "engineering-result.json"
-        if read_json(probe)["status"] != "complete":
-            raise ValueError("all fixed model snapshots require their engineering probe")
+    for key in (*models, "supplement"):
+        probe = probes / key / "engineering-result.json"
+        evidence = read_json(probe)
+        if (
+            evidence["status"] != "complete"
+            or evidence["host_binding"] != protocol["host_binding"]
+            or evidence["host_runtime"] != runtime
+            or evidence["source_revision"] != revision
+            or evidence["model_fingerprint"]
+            != models["qwen3-14b" if key == "supplement" else key]["fingerprint"]
+        ):
+            raise ValueError(
+                f"engineering probe did not validate the frozen host and source: {key}"
+            )
         protocol["engineering_probes"][key] = {"path": str(probe), "sha256": file_digest(probe)}
-    study, _ = validate_parent(protocol)
+    study, inputs = validate_parent(protocol)
+    if (
+        study.protocol_id != configuration["parent_ecpa_protocol"]
+        or study.revision != configuration["parent_evaluator_revision"]
+        or study.spec.adapter_seeds != (29,)
+        or study.spec.lora.updates != 64
+    ):
+        raise ValueError("the new batch requires the original ECPA study and seed-29 fit")
+    adapter = inputs["adapters"][29]
+    protocol["seed29_adapter"] = {
+        "path": str(adapter),
+        "manifest_sha256": file_digest(adapter / "manifest.json"),
+        "weights_sha256": file_digest(adapter / "adapter_model.safetensors"),
+    }
+    probe = read_json(probes / "supplement" / "engineering-result.json")
+    for key in ("manifest_sha256", "weights_sha256"):
+        if probe[f"adapter_{key}"] != protocol["seed29_adapter"][key]:
+            raise ValueError("engineering probe must use the original seed-29 adapter")
     wording = yaml.safe_load((root / "configs/submission/wording-paraphrases.yaml").read_text())
     for task in study.tasks:
         if task.entry.split == "test":
             paraphrase(task, wording)
-    bundles = [
-        load_scenario(p.parent)
-        for p in sorted((root / "scenarios/formal_v1/test").glob("*/scenario.yaml"))
-    ]
-    ids = {b.definition.metadata.scenario_id for b in bundles}
+    inventory = graph_cases(
+        root,
+        (
+            str(p.parent.relative_to(root))
+            for p in sorted((root / "scenarios/formal_v1/test").glob("*/scenario.yaml"))
+        ),
+    )
     original_inventory = read_json(root / "configs/benchmark/formal-v2-freeze.json")
-    if len(bundles) != 776 or ids != set(original_inventory["scenario_digests"]):
+    if (
+        len(inventory) != 776
+        or {case_id: bundle.digest for case_id, bundle in inventory.items()}
+        != original_inventory["scenario_digests"]
+    ):
         raise ValueError("the original 776-case inventory is required")
-    bundles.sort(key=lambda b: b.definition.metadata.scenario_id)
+    bundles = [inventory[case_id] for case_id in sorted(inventory)]
     subset = structural_subset(bundles, configuration["next_hop"]["structural_selection_seed"])
     protocol["graph_cases"] = [str(b.root.relative_to(root)) for b in bundles]
     protocol["next_hop_cases"] = [str(b.root.relative_to(root)) for b in subset]
@@ -139,6 +219,36 @@ def freeze(root: Path, parent: Path, output: Path) -> dict[str, Any]:
             ]
             for split in splits
         }
+    seed_count = len(configuration["seeds"])
+    composition = configuration["composition"]
+    protocol["matrix_totals"] = {
+        "E9_cases": len(bundles),
+        "E1_planning_attempts": len(bundles) * seed_count * len(models),
+        "E2_development_units": (
+            len(protocol["composition_cases"]["development"])
+            * composition["development_presentations"]
+            * len(composition["unit_order"])
+            * len(models)
+        ),
+        "E2_test_units": (
+            len(protocol["composition_cases"]["test"])
+            * composition["test_presentations"]
+            * len(composition["unit_order"])
+            * len(models)
+        ),
+        "next_hop_planning_attempts": len(subset)
+        * seed_count
+        * len(configuration["next_hop"]["variants"]),
+        "next_hop_reused_E1_attempts": (
+            len(subset) * seed_count if configuration["next_hop"]["reuse_A_from_E1"] else 0
+        ),
+        "E4_episodes": sum(len(rows) for rows in protocol["supplement_schedules"]["E4"].values()),
+        "E5_episodes": len(protocol["supplement_schedules"]["E5"]["test"]),
+        "E6_episodes": (
+            len(configuration["supplement"]["robustness_conditions"])
+            * len(protocol["supplement_schedules"]["E6"]["test"])
+        ),
+    }
     names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
     protocol["source_files"] = {name: file_digest(root / name) for name in names if name}
     if clean_revision(root) != revision:
@@ -152,8 +262,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ecpa-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--host-binding", type=Path, required=True)
+    parser.add_argument("--model-manifest", type=Path, required=True)
+    parser.add_argument("--engineering-probes", type=Path, required=True)
     args = parser.parse_args()
-    protocol = freeze(Path(__file__).resolve().parents[1], args.ecpa_root.resolve(), args.output)
+    protocol = freeze(
+        Path(__file__).resolve().parents[1],
+        args.ecpa_root.resolve(),
+        args.output,
+        HostBinding.from_yaml(args.host_binding),
+        args.model_manifest.resolve(),
+        args.engineering_probes.resolve(),
+    )
     print(protocol["protocol_id"])
 
 
