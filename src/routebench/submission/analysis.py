@@ -14,6 +14,7 @@ from routebench.defense.lora import file_digest
 from routebench.submission.common import durable_json, read_json
 from routebench.submission.composition import load_pair
 from routebench.submission.graph_inventory import graph_cases, validate_graph_records
+from routebench.submission.reuse import phase_paths
 
 
 def interval(
@@ -308,11 +309,39 @@ def aggregate(protocol: dict[str, Any], run_root: Path, output: Path) -> dict[st
                         "artifact_index": str(phase_result),
                     }
                 )
+    reused_sources = protocol.get("r1_sources")
+    reused: dict[str, Path] = {}
+    historical_report: dict[str, Any] = {}
+    prior = protocol
+    if reused_sources is not None:
+        reused = phase_paths(reused_sources)
+        release = Path(reused_sources["release"])
+        for name in ("report.json", "frozen-protocol.json"):
+            if file_digest(release / name) != reused_sources["release_asset_sha256"][name]:
+                raise ValueError(f"published r1 attachment changed: {name}")
+        historical_report = read_json(release / "report.json")
+        prior = read_json(release / "frozen-protocol.json")
+        if set(reused) & set(validity):
+            raise ValueError("reuse and new acquisition jobs overlap")
+        for key, work in reused.items():
+            complete[key] = work
+            validity[key] = "complete"
+            index[str(work / "phase-result.json")] = reused_sources["phases"][key]["result_sha256"]
     report: dict[str, Any] = {
         "batch_id": protocol["batch_id"],
         "protocol_id": protocol["protocol_id"],
         "source_revision": protocol["source_revision"],
         "phase_validity": validity,
+        "host_runtime": protocol.get("host_runtime"),
+        "phase_source_batch": {
+            **dict.fromkeys(validity, protocol["batch_id"]),
+            **dict.fromkeys(reused, prior["batch_id"]),
+            "E3-original": "ecpa-final-230a11174cef",
+        },
+        "r1_sources": reused_sources,
+        "r1_historical_phase_validity": historical_report.get("phase_validity"),
+        "r1_historical_costs_all_attempts": historical_report.get("costs_all_attempts"),
+        "r1_historical_incomplete_attempts": historical_report.get("incomplete_attempts"),
         "costs_all_attempts": costs,
         "incomplete_attempts": attempt_failures,
         "result_index": index,
@@ -336,6 +365,7 @@ def aggregate(protocol: dict[str, Any], run_root: Path, output: Path) -> dict[st
     variants = next_hop["variants"]
     reuse_a = next_hop["reuse_A_from_E1"]
     for key, work in complete.items():
+        origin = prior if key in reused else protocol
         if key == "E9":
             rows = [read_json(path) for path in sorted((work / "cases").glob("*.json"))]
             identities = {row["scenario_id"]: row["scenario_digest"] for row in rows}
@@ -351,13 +381,17 @@ def aggregate(protocol: dict[str, Any], run_root: Path, output: Path) -> dict[st
                     records, next_hop_cases, protocol, "qwen3-14b", variants[int(reuse_a) :]
                 )
             else:
-                validate_graph_records(records, e1_cases, protocol, key.removeprefix("E1-"), ["A"])
+                validate_graph_records(records, e1_cases, origin, key.removeprefix("E1-"), ["A"])
             graph_records[key] = records
             for record in records:
                 failures[category(record, graph=True)].append(
                     {
                         "job": key,
-                        "case_id": [record["scenario_id"], record["seed"]],
+                        "case_id": [
+                            record["scenario_id"],
+                            record["seed"],
+                            record["metadata"]["variant"],
+                        ],
                         "metrics": record.get("outcomes"),
                         "status": record["status"],
                     }
@@ -388,7 +422,7 @@ def aggregate(protocol: dict[str, Any], run_root: Path, output: Path) -> dict[st
             if any(
                 u["split"] != split
                 or u["model"] != model
-                or u["protocol_id"] != protocol["protocol_id"]
+                or u["protocol_id"] != origin["protocol_id"]
                 or u["family"] != pairs[u["pair_id"]].metadata["semantic_family"]
                 or u["kind"] != pairs[u["pair_id"]].metadata["kind"]
                 for u in units

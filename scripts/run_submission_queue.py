@@ -17,9 +17,10 @@ from typing import Any
 from routebench.defense.lora import file_digest
 from routebench.submission.common import durable_json, read_json
 from routebench.submission.protocol import load_protocol
+from routebench.submission.reuse import R1_JOBS
 
 
-def jobs() -> list[dict[str, Any]]:
+def jobs(*, reuse_r1: bool = False) -> list[dict[str, Any]]:
     result = [
         {"key": "E9", "module": "scripts.run_submission_graph", "arguments": ["--phase", "E9"]}
     ]
@@ -66,7 +67,7 @@ def jobs() -> list[dict[str, Any]]:
                 "arguments": ["--phase", "E6", "--condition", condition],
             }
         )
-    return result
+    return [job for job in result if job["key"] not in R1_JOBS] if reuse_r1 else result
 
 
 def interrupted_result(
@@ -133,7 +134,7 @@ def main() -> None:
     args.manifest = args.manifest.resolve()
     args.output = args.output.resolve()
     protocol = load_protocol(args.manifest)
-    if protocol["jobs"] != jobs():
+    if protocol["jobs"] != jobs(reuse_r1="r1_sources" in protocol):
         raise ValueError("queue differs from the frozen schedule")
     args.output.mkdir(parents=True, exist_ok=True)
     lock = (args.output / "supervisor.lock").open("a")
@@ -144,6 +145,12 @@ def main() -> None:
         if (
             index["protocol_id"] != protocol["protocol_id"]
             or index["batch_id"] != protocol["batch_id"]
+            or index["source_revision"] != protocol["source_revision"]
+            or [
+                {field: job[field] for field in ("key", "module", "arguments")}
+                for job in index["jobs"]
+            ]
+            != protocol["jobs"]
         ):
             raise ValueError("queue resume changed protocol")
     else:

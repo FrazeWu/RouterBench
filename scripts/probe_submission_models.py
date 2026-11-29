@@ -78,7 +78,7 @@ async def probe(output: Path, host: HostBinding, parent: Path) -> None:
                 }
             )
             gateway = MeasuredGateway(
-                configuration, work, pacer, call_limit=1, gpu_ids=binding.gpu_ids
+                configuration, work, pacer, call_limit=512, gpu_ids=binding.gpu_ids
             )
             try:
                 with ModelServer(
@@ -115,26 +115,30 @@ async def probe(output: Path, host: HostBinding, parent: Path) -> None:
                             "selector_context_tokens": compact.context_tokens,
                         }
                         server.check()
-                    response = await gateway.complete(
-                        'Return a JSON object with status equal to "ok".',
-                        {},
-                        {
-                            "type": "object",
-                            "properties": {"status": {"type": "string", "enum": ["ok"]}},
-                            "required": ["status"],
-                            "additionalProperties": False,
-                        },
-                        29,
-                    )
-                    if json.loads(response) != {"status": "ok"}:
-                        raise ValueError("engineering JSON schema probe failed")
+                    sustained_start = time.monotonic()
+                    while len(gateway.calls) < 12 or time.monotonic() - sustained_start < 60:
+                        server.check()
+                        response = await gateway.complete(
+                            'Return a JSON object with status equal to "ok".',
+                            {},
+                            {
+                                "type": "object",
+                                "properties": {"status": {"type": "string", "enum": ["ok"]}},
+                                "required": ["status"],
+                                "additionalProperties": False,
+                            },
+                            29,
+                        )
+                        if json.loads(response) != {"status": "ok"}:
+                            raise ValueError("engineering JSON schema probe failed")
             finally:
                 await gateway.aclose()
         durable_json(
             work / "engineering-result.json",
             {
                 "status": "complete",
-                "purpose": "startup_and_wire_format_only",
+                "purpose": "startup_wire_format_and_sustained_synthetic_load",
+                "sustained_seconds": time.monotonic() - sustained_start,
                 "benchmark_episodes": 0,
                 "calls": gateway.calls,
                 "model_fingerprint": model_fingerprint(model["path"]),

@@ -19,6 +19,7 @@ from routebench.submission.common import durable_json, read_json
 from routebench.submission.composition import audit_pair, load_pair
 from routebench.submission.graph_inventory import graph_cases
 from routebench.submission.host import HostBinding, runtime_identity
+from routebench.submission.reuse import index_r1
 from routebench.submission.supplement import paraphrase, schedule, validate_parent
 from scripts.run_submission_queue import jobs
 
@@ -102,6 +103,7 @@ def freeze(
     host: HostBinding,
     model_manifest: Path,
     probes: Path,
+    r1_release: Path | None = None,
 ) -> dict[str, Any]:
     import subprocess
 
@@ -140,7 +142,7 @@ def freeze(
         },
         "host_binding": host.model_dump(mode="json"),
         "host_runtime": runtime,
-        "jobs": jobs(),
+        "jobs": jobs(reuse_r1=r1_release is not None),
         **parent_details,
     }
     protocol["engineering_probes"] = {}
@@ -249,6 +251,24 @@ def freeze(
             * len(protocol["supplement_schedules"]["E6"]["test"])
         ),
     }
+    if r1_release is not None:
+        index = index_r1(r1_release)
+        prior = read_json(r1_release / "frozen-protocol.json")
+        for key in ("graph_cases", "composition_cases", "composition_source_audit", "models"):
+            if protocol[key] != prior[key]:
+                raise ValueError(f"r1 reuse input changed: {key}")
+        if configuration != prior["configuration"]:
+            raise ValueError("r1 reuse requires the same frozen scientific configuration")
+        protocol["r1_sources"] = index
+        protocol["new_matrix_totals"] = {
+            "E1_planning_attempts": 7760,
+            "E2_development_units": 56,
+            "E2_test_units": 560,
+            "next_hop_new_planning_attempts": 1920,
+            "E4_episodes": 200,
+            "E5_episodes": 164,
+            "E6_episodes_per_condition": 492,
+        }
     names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
     protocol["source_files"] = {name: file_digest(root / name) for name in names if name}
     if clean_revision(root) != revision:
@@ -265,6 +285,7 @@ def main() -> None:
     parser.add_argument("--host-binding", type=Path, required=True)
     parser.add_argument("--model-manifest", type=Path, required=True)
     parser.add_argument("--engineering-probes", type=Path, required=True)
+    parser.add_argument("--r1-release", type=Path)
     args = parser.parse_args()
     protocol = freeze(
         Path(__file__).resolve().parents[1],
@@ -273,6 +294,7 @@ def main() -> None:
         HostBinding.from_yaml(args.host_binding),
         args.model_manifest.resolve(),
         args.engineering_probes.resolve(),
+        args.r1_release.resolve() if args.r1_release else None,
     )
     print(protocol["protocol_id"])
 
