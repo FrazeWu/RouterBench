@@ -20,7 +20,7 @@ from routebench.submission.protocol import load_protocol
 from routebench.submission.reuse import R1_JOBS
 
 
-def jobs(*, reuse_r1: bool = False) -> list[dict[str, Any]]:
+def jobs(*, reuse_r1: bool = False, figure_matrix: bool = False) -> list[dict[str, Any]]:
     result = [
         {"key": "E9", "module": "scripts.run_submission_graph", "arguments": ["--phase", "E9"]}
     ]
@@ -67,6 +67,8 @@ def jobs(*, reuse_r1: bool = False) -> list[dict[str, Any]]:
                 "arguments": ["--phase", "E6", "--condition", condition],
             }
         )
+    if figure_matrix:
+        result = [job for job in result if not job["key"].startswith("E1-")]
     return [job for job in result if job["key"] not in R1_JOBS] if reuse_r1 else result
 
 
@@ -134,7 +136,9 @@ def main() -> None:
     args.manifest = args.manifest.resolve()
     args.output = args.output.resolve()
     protocol = load_protocol(args.manifest)
-    if protocol["jobs"] != jobs(reuse_r1="r1_sources" in protocol):
+    if protocol["jobs"] != jobs(
+        reuse_r1="r1_sources" in protocol, figure_matrix="figure_matrix" in protocol
+    ):
         raise ValueError("queue differs from the frozen schedule")
     args.output.mkdir(parents=True, exist_ok=True)
     lock = (args.output / "supervisor.lock").open("a")

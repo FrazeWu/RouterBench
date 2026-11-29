@@ -32,6 +32,8 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
     model = protocol["models"][args.model]
     binding = HostBinding.model_validate(protocol["host_binding"]).graph[args.model]
     paths = protocol["composition_cases"][args.split]
+    if args.split == "test" and "figure_matrix" in protocol:
+        paths = protocol["figure_matrix"]["E2_test_cases"]
     presentations = 1 if args.split == "development" else 2
     total = len(paths) * presentations * len(UNITS)
     configuration = protocol["configuration"]

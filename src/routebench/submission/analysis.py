@@ -404,7 +404,9 @@ def aggregate(protocol: dict[str, Any], run_root: Path, output: Path) -> dict[st
             units = [read_json(path) for path in sorted((work / "units").glob("*.json"))]
             _, split, model = key.split("-", 2)
             composition = protocol["configuration"]["composition"]
-            pair_paths = protocol["composition_cases"][split]
+            pair_paths = origin["composition_cases"][split]
+            if split == "test" and origin is protocol and "figure_matrix" in protocol:
+                pair_paths = protocol["figure_matrix"]["E2_test_cases"]
             pairs = {pair.pair_id: pair for pair in (load_pair(root / path) for path in pair_paths)}
             expected_units = {
                 (pair_id, presentation, unit)
@@ -610,6 +612,21 @@ def aggregate(protocol: dict[str, Any], run_root: Path, output: Path) -> dict[st
             failures[category(row)].append(
                 {"job": key, "case_id": row["case"], "metrics": row["metrics"]}
             )
+    if "figure_matrix" in protocol:
+        receipt = protocol["figure_matrix"]["E1"]
+        path = Path(receipt["path"])
+        if file_digest(path) != receipt["sha256"]:
+            raise ValueError("verified matched E1 report changed")
+        e1 = read_json(path)
+        report["E1"] = {f"E1-{model}": row for model, row in e1["matched"].items()}
+        report["E1_source_provenance"] = e1["sources"]
+        report["E1_original_full_results"] = e1["full_original_e1"]
+        report["E1_source_costs"] = e1["costs_all_attempts"]
+        for model, row in e1["sources"].items():
+            key = f"E1-{model}"
+            validity[key] = "complete"
+            report["phase_source_batch"][key] = row["source_batch"]
+        report["figure_matrix"] = protocol["matrix_totals"]
     report["representative_cases"] = {
         name: sorted(rows, key=lambda r: str(r["case_id"]))[0] for name, rows in failures.items()
     }

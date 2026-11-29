@@ -48,8 +48,11 @@ async def measure(args: argparse.Namespace, protocol: dict[str, Any], work: Path
 
     study, inputs = validate_parent(protocol)
     cases = schedule(study, args.phase, args.split, protocol["original_tune_comparator"])
-    actual = [case.model_dump(mode="json") for case in cases]
     expected = protocol["supplement_schedules"][args.phase][args.split]
+    if "figure_matrix" in protocol:
+        selected = {row["task_id"] for row in expected}
+        cases = [case for case in cases if case.task_id in selected]
+    actual = [case.model_dump(mode="json") for case in cases]
     if actual != expected:
         raise ValueError("supplement schedule differs from pre-result freeze")
     durable_json(work / "schedule.json", actual)
