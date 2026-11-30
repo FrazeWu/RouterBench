@@ -39,6 +39,7 @@ from routebench.submission.task_execution_protocol import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+THERMAL_PROBE_SECONDS = 60
 PROBE = [
     {
         "role": "system",
@@ -186,6 +187,7 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
         spec["served_name"] = f"RouteBench/{family}"
         # Startup is outside the formal task records. Retain each service log.
         startup = group / f"service-{time.time_ns()}"
+        startup.mkdir(parents=True)
         telemetry = JournalTelemetry(startup / "telemetry.json", gpu_ids=binding.gpu_ids)
         supervisor = ModelServer(
             Path(spec["model"]),
@@ -227,7 +229,7 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                 before_call=before_call,
                 after_call=pacer.after if pacer else None,
             )
-            deadline = time.monotonic() + (60 if local else 0)
+            deadline = time.monotonic() + (THERMAL_PROBE_SECONDS if local else 0)
             turn = 0
             while True:
                 result = read_choice(await probe.choose(PROBE, turn), react=False)
@@ -318,6 +320,7 @@ async def run_receipts(protocol: dict, output: Path, *, probe_only: bool) -> int
     config = study.spec.compact.model_copy(update={"device": "cuda:0"})
     group = output / "receipts"
     startup = group / f"service-{time.time_ns()}"
+    startup.mkdir(parents=True)
     with JournalTelemetry(startup / "telemetry.json", gpu_ids=(gpu,)) as telemetry:
         pacer = ThermalPacer(telemetry, minimum_gap_seconds=0.25)
         model = LocalCandidateModel(config, adapter=adapter, expected_protocol_id=study.protocol_id)
@@ -325,7 +328,7 @@ async def run_receipts(protocol: dict, output: Path, *, probe_only: bool) -> int
         cases = protocol["plan"]["receipt_cases"]
         # Use a neutral placeholder and keep its output outside formal rows.
         case = {**cases[0], "case_id": "engineering-placeholder"}
-        deadline = time.monotonic() + 60
+        deadline = time.monotonic() + THERMAL_PROBE_SECONDS
         probes = 0
         while time.monotonic() < deadline or probes == 0:
             before = len(model.calls)

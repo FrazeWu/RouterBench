@@ -225,3 +225,72 @@ def test_cpu_chat_probe_validates_model_identity_and_hashes_evidence(tmp_path):
     assert events == ["before", "after"]
     assert len(read_json(tmp_path / "00/reservation.json")["request_sha256"]) == 64
     assert read_json(tmp_path / "00/receipt.json")["usage"]["total_tokens"] == 12
+
+
+def test_local_model_startup_creates_telemetry_directory_before_enter(tmp_path, monkeypatch):
+    from scripts import run_task_execution as runner
+
+    class Telemetry:
+        def __init__(self, output, *, gpu_ids):
+            assert output.parent.is_dir()
+            self.output = output
+
+        def __enter__(self):
+            assert self.output.parent.is_dir()
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+    class Server:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def check(self):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+    class Pacer:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def before(self, gpu):
+            pass
+
+        def after(self):
+            pass
+
+    def handle(request):
+        return httpx.Response(
+            200,
+            json={
+                "model": "RouteBench/qwen",
+                "choices": [{"message": {"content": '{"choice":"stop"}'}, "finish_reason": "stop"}],
+            },
+        )
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handle))
+    monkeypatch.setattr(runner, "JournalTelemetry", Telemetry)
+    monkeypatch.setattr(runner, "ModelServer", Server)
+    monkeypatch.setattr(runner, "ThermalPacer", Pacer)
+    monkeypatch.setattr(runner, "verify_local", lambda spec: None)
+    monkeypatch.setattr(runner, "THERMAL_PROBE_SECONDS", 0)
+    monkeypatch.setattr(runner.httpx, "AsyncClient", lambda **kwargs: client)
+    protocol = {
+        "protocol_id": "synthetic-local-probe",
+        "plan": {"completion_tokens": 64},
+        "models": {
+            "qwen": {
+                "model": "synthetic-local-model",
+                "local": {"gpu_ids": [0], "gpu_memory_utilization": 0.9, "port": 18011},
+            }
+        },
+    }
+    assert asyncio.run(runner.run_models(protocol, tmp_path, "qwen", probe_only=True)) == 0
+    assert read_json(tmp_path / "probes/qwen.json")["protocol_id"] == protocol["protocol_id"]
+    assert len(list((tmp_path / "models/qwen").glob("probe-*/00/receipt.json"))) == 1

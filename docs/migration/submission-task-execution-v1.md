@@ -33,7 +33,7 @@ cd /root/autodl-tmp/RouterBench-task-execution
 set -e
 export PYTHONPATH="$PWD/src"
 RB_PY=/root/autodl-tmp/routebench-runtime/bin/python
-RB_OUTPUT="$PWD/artifacts/private/submission-task-execution-v1"
+RB_OUTPUT="$PWD/artifacts/private/submission-task-execution-v1-$(git rev-parse --short HEAD)"
 RB_ECPA=/home/dasp/projects/RouteBench/artifacts/private/ecpa-final-230a11174cef
 RB_HISTORICAL=/root/autodl-tmp/routebench-final-inputs/historical-v13-figure/share
 mkdir -p "$RB_OUTPUT"
