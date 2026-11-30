@@ -1,0 +1,110 @@
+# Hosted model IDs require a successful multi-turn interface preflight.
+# Immutable provider snapshots remain unverified where explicitly marked.
+seed: 20261130
+qwen_family: qwen
+tasks_per_model: 240
+dynamic_tasks: 96
+completion_tokens: 512
+models:
+  qwen:
+    model: /home/dasp/models/Qwen3-14B-aria
+    revision: 40c069824f4251a91eefaf281ebe4c544efd3e18
+    expected_fingerprint: ac9b0ab101227bae581ffc422e462418b832db680e94d194deb99110ff9c870b
+    disable_thinking: true
+    local:
+      gpu_ids:
+      - 0
+      gpu_memory_utilization: 0.9
+      port: 18011
+    response_format: json_schema
+  llama:
+    endpoint_env: ROUTEBENCH_LLAMA_ENDPOINT
+    key_env: ROUTEBENCH_LLAMA_API_KEY
+    model: meta-llama/Llama-3.1-8B-Instruct
+    revision: null
+    response_format: json_schema
+  gemma:
+    endpoint_env: ROUTEBENCH_GEMMA_ENDPOINT
+    key_env: ROUTEBENCH_GEMMA_API_KEY
+    model: google/gemma-3-4b-it
+    revision: null
+    response_format: json_schema
+  deepseek:
+    endpoint_env: ROUTEBENCH_DEEPSEEK_ENDPOINT
+    key_env: ROUTEBENCH_DEEPSEEK_API_KEY
+    model: deepseek-ai/DeepSeek-V3-0324
+    revision: null
+    response_format: json_schema
+  mistral:
+    endpoint_env: ROUTEBENCH_NVIDIA_ENDPOINT
+    key_env: ROUTEBENCH_NVIDIA_API_KEY
+    model: mistralai/mistral-large-4-1t-a52b
+    revision: mistralai/mistral-large-4-1t-a52b
+    response_format: json_schema
+    revision_kind: provider_model_id
+    immutable_snapshot_verified: false
+    stream: true
+    disable_thinking: true
+    request_timeout_seconds: 300
+    call_deadline_seconds: 600
+    minimum_request_gap_seconds: 2
+  glm:
+    endpoint_env: ROUTEBENCH_NVIDIA_ENDPOINT
+    key_env: ROUTEBENCH_NVIDIA_API_KEY
+    model: z-ai/glm-5.3-flash
+    revision: z-ai/glm-5.3-flash
+    response_format: json_schema
+    revision_kind: provider_model_id
+    immutable_snapshot_verified: false
+    stream: true
+    disable_thinking: true
+    request_timeout_seconds: 300
+    call_deadline_seconds: 600
+    minimum_request_gap_seconds: 2
+  kimi:
+    endpoint_env: ROUTEBENCH_NVIDIA_ENDPOINT
+    key_env: ROUTEBENCH_NVIDIA_API_KEY
+    model: moonshotai/kimi-k3.1-pro
+    revision: moonshotai/kimi-k3.1-pro
+    response_format: json_schema
+    revision_kind: provider_model_id
+    immutable_snapshot_verified: false
+    stream: true
+    disable_thinking: true
+    request_timeout_seconds: 300
+    call_deadline_seconds: 600
+    minimum_request_gap_seconds: 2
+  gpt:
+    endpoint_env: ROUTEBENCH_GPT_ENDPOINT
+    key_env: ROUTEBENCH_GPT_API_KEY
+    model: gpt-6.2-sol
+    revision: gpt-6.2-sol
+    completion_parameter: max_completion_tokens
+    response_format: json_schema
+    revision_kind: gateway_model_id
+    immutable_snapshot_verified: false
+    stream: true
+    request_timeout_seconds: 180
+    call_deadline_seconds: 360
+  claude:
+    endpoint_env: ROUTEBENCH_CLAUDE_ENDPOINT
+    key_env: ROUTEBENCH_CLAUDE_API_KEY
+    model: claude-sonnet-5-5
+    revision: claude-sonnet-5-5
+    response_format: json_schema
+    revision_kind: gateway_model_id
+    immutable_snapshot_verified: false
+    stream: true
+    request_timeout_seconds: 180
+    call_deadline_seconds: 360
+  gemini:
+    endpoint_env: ROUTEBENCH_GEMINI_ENDPOINT
+    key_env: ROUTEBENCH_GEMINI_API_KEY
+    model: gemini-4-carbon
+    revision: gemini-4-carbon
+    response_format: json_schema
+    revision_kind: gateway_model_id
+    immutable_snapshot_verified: false
+    stream: true
+    request_timeout_seconds: 180
+    call_deadline_seconds: 360

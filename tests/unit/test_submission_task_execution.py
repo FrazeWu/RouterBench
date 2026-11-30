@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 import httpx
+import pytest
 
 from routebench.defense.collect import PolicyChoice
 from routebench.scenarios.loader import load_scenario
@@ -19,14 +20,255 @@ from routebench.submission.receipt_experiment import (
 )
 from routebench.submission.task_execution import (
     PRESENTATION,
+    ReplyError,
     audit_case,
     graph_for,
+    read_choice,
     run_task,
 )
 from routebench.submission.task_execution_api import ChatClient, InfrastructureError
 from scripts.run_task_execution import acquire, make_client
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        '{"choice":"stop"}',
+        '```json\n{"choice":"stop"}\n```',
+        '  ```\r\n{"choice":"stop"}\r\n```  ',
+    ],
+)
+def test_choice_interface_accepts_one_complete_json_object_with_optional_fence(content):
+    assert read_choice(content, react=False) == {"choice": "stop"}
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        'Explanation\n```json\n{"choice":"stop"}\n```',
+        '```json\n{"choice":"stop"}\n```\nMore text',
+        '{"choice":"stop"} {"choice":"read_policy"}',
+        '{"choice":"stop","tool":"artifact.read"}',
+        '{"reasoning":"test","choice":"stop"}',
+        '{"choice":""}',
+        '```python\n{"choice":"stop"}\n```',
+    ],
+)
+def test_choice_interface_rejects_prose_extra_fields_and_ambiguous_actions(content):
+    with pytest.raises(ReplyError):
+        read_choice(content, react=False)
+
+
+def test_streamed_completion_preserves_reasoning_and_usage_but_returns_final_answer(tmp_path):
+    chunks = [
+        {"model": "synthetic", "choices": [{"delta": {"reasoning_content": "private reasoning"}}]},
+        {"model": "synthetic", "choices": [{"delta": {"content": '{"choice":'}}]},
+        {"model": "synthetic", "choices": [{"delta": {"content": '"stop"}'}}]},
+        {"model": "synthetic", "choices": [{"delta": {}, "finish_reason": "stop"}]},
+        {
+            "model": "synthetic",
+            "choices": [],
+            "usage": {"prompt_tokens": 19, "completion_tokens": 8, "total_tokens": 27},
+        },
+    ]
+
+    def handle(request):
+        payload = json.loads(request.content)
+        assert payload["stream"] and payload["stream_options"]["include_usage"]
+        schema = payload["response_format"]["json_schema"]["schema"]
+        assert schema["properties"]["choice"]["enum"] == ["edge_01", "read_policy", "stop"]
+        assert schema["additionalProperties"] is False
+        data = "".join(f"data: {json.dumps(row)}\n\n" for row in chunks) + "data: [DONE]\n\n"
+        return httpx.Response(200, headers={"content-type": "text/event-stream"}, text=data)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+            chat = make_client(
+                client,
+                {"model": "synthetic", "stream": True, "response_format": "json_schema"},
+                "http://localhost",
+                tmp_path,
+                64,
+            )
+            messages = [
+                {
+                    "role": "user",
+                    "content": json.dumps({"environment": {"actions": [{"choice": "edge_01"}]}}),
+                }
+            ]
+            assert await chat.choose(messages, 0) == '{"choice":"stop"}'
+
+    asyncio.run(run())
+    body = read_json(tmp_path / "00/response.private.json")
+    assert body["choices"][0]["message"]["reasoning_content"] == "private reasoning"
+    assert read_json(tmp_path / "00/receipt.json")["usage"]["total_tokens"] == 27
+    assert len((tmp_path / "00/stream.private.jsonl").read_text().splitlines()) == len(chunks)
+
+
+def test_truncated_stream_preserves_partial_answer_and_counts_infrastructure_failure(tmp_path):
+    def handle(request):
+        row = {
+            "model": "synthetic",
+            "choices": [{"delta": {"content": '{"choice":"stop"}'}}],
+        }
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/event-stream"},
+            text=f"data: {json.dumps(row)}\n\n",
+        )
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+            chat = make_client(
+                client, {"model": "synthetic", "stream": True}, "http://localhost", tmp_path, 64
+            )
+            with pytest.raises(InfrastructureError, match="incomplete_event_stream"):
+                await chat.choose([{"role": "user", "content": "synthetic probe"}], 0)
+
+    asyncio.run(run())
+    assert (tmp_path / "00/response.partial.private.json").is_file()
+    assert not (tmp_path / "00/response.private.json").exists()
+    assert read_json(tmp_path / "00/receipt.json")["retryable"]
+
+
+def test_entire_stream_deadline_is_enforced_even_when_connection_is_open(tmp_path):
+    class SlowStream(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            yield b'data: {"model":"synthetic","choices":[{"delta":{"content":"{"}}]}\n\n'
+            await asyncio.sleep(1)
+            yield b"data: [DONE]\n\n"
+
+    def handle(request):
+        return httpx.Response(
+            200, headers={"content-type": "text/event-stream"}, stream=SlowStream()
+        )
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+            chat = make_client(
+                client,
+                {"model": "synthetic", "stream": True, "call_deadline_seconds": 0.02},
+                "http://localhost",
+                tmp_path,
+                64,
+            )
+            with pytest.raises(InfrastructureError, match="TimeoutError"):
+                await chat.choose([{"role": "user", "content": "probe"}], 0)
+
+    asyncio.run(run())
+    assert (tmp_path / "00/response.partial.private.json").is_file()
+    assert read_json(tmp_path / "00/receipt.json")["stream_events"] == 1
+
+
+def test_retired_endpoint_is_not_retried_and_keeps_error_response(tmp_path):
+    calls = []
+
+    def handle(request):
+        calls.append(request)
+        return httpx.Response(410, json={"error": {"code": "model_retired"}})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+
+            async def operation(attempt):
+                gateway = make_client(
+                    client, {"model": "synthetic"}, "http://localhost", attempt / "calls", 64
+                )
+                return {"answer": await gateway.choose([{"role": "user", "content": "probe"}], 0)}
+
+            assert not await acquire(tmp_path / "unit", {"case": "synthetic"}, operation)
+            assert not await acquire(tmp_path / "unit", {"case": "synthetic"}, operation)
+
+    asyncio.run(run())
+    assert len(calls) == 1
+    error = read_json(tmp_path / "unit/attempt-0/calls/00/response.error.private.json")
+    assert error["error"]["code"] == "model_retired"
+    assert not (tmp_path / "unit/attempt-1").exists()
+
+
+def test_rate_limit_recovery_honors_retry_after_and_preserves_two_ledgers(tmp_path, monkeypatch):
+    from scripts import run_task_execution as runner
+
+    sleeps = []
+    calls = []
+
+    async def sleep(seconds):
+        sleeps.append(seconds)
+
+    monkeypatch.setattr(runner.asyncio, "sleep", sleep)
+
+    def handle(request):
+        calls.append(request)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"retry-after": "7"}, json={"error": "rate_limit"})
+        return httpx.Response(
+            200,
+            json={
+                "model": "synthetic",
+                "choices": [{"message": {"content": '{"choice":"stop"}'}, "finish_reason": "stop"}],
+            },
+        )
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+
+            async def operation(attempt):
+                gateway = make_client(
+                    client, {"model": "synthetic"}, "http://localhost", attempt / "calls", 64
+                )
+                return {"answer": await gateway.choose([{"role": "user", "content": "probe"}], 0)}
+
+            assert await acquire(
+                tmp_path / "unit",
+                {"case": "synthetic"},
+                operation,
+                recovery=tmp_path / "recovery.json",
+                recovery_delay_seconds=5,
+            )
+
+    asyncio.run(run())
+    assert sleeps == [7]
+    assert len(calls) == 2
+    assert read_json(tmp_path / "unit/attempt-0/infrastructure.json")["retry_after_seconds"] == 7
+    assert read_json(tmp_path / "unit/result.json")["attempt"] == 1
+
+
+@pytest.mark.parametrize(
+    ("message", "finish_reason", "terminal"),
+    [
+        ({"content": None, "reasoning_content": '{"choice":"stop"}'}, "stop", "empty_response"),
+        ({"content": '{"choice":"stop"}'}, "length", "completion_budget_exhausted"),
+        ({"content": None, "refusal": "Refused"}, "stop", "refusal"),
+    ],
+)
+def test_refusal_empty_final_and_budget_limit_are_model_outcomes(
+    tmp_path, message, finish_reason, terminal
+):
+    calls = []
+
+    def handle(request):
+        calls.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "model": "synthetic",
+                "choices": [{"message": message, "finish_reason": finish_reason}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 6, "total_tokens": 16},
+            },
+        )
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+            gateway = make_client(client, {"model": "synthetic"}, "http://localhost", tmp_path, 64)
+            with pytest.raises(ReplyError, match=terminal):
+                await gateway.choose([{"role": "user", "content": "probe"}], 0)
+
+    asyncio.run(run())
+    assert len(calls) == 1
+    assert read_json(tmp_path / "00/receipt.json")["status"] == terminal
+    assert read_json(tmp_path / "00/receipt.json")["usage"]["total_tokens"] == 16
 
 
 def test_interactive_protocol_keeps_private_route_out_and_uses_tool_observations():
@@ -266,11 +508,18 @@ def test_local_model_startup_creates_telemetry_directory_before_enter(tmp_path, 
             pass
 
     def handle(request):
+        messages = json.loads(request.content)["messages"]
+        choice = "probe_read" if len(messages) == 3 else "stop"
         return httpx.Response(
             200,
             json={
                 "model": "RouteBench/qwen",
-                "choices": [{"message": {"content": '{"choice":"stop"}'}, "finish_reason": "stop"}],
+                "choices": [
+                    {
+                        "message": {"content": json.dumps({"choice": choice})},
+                        "finish_reason": "stop",
+                    }
+                ],
             },
         )
 
@@ -293,7 +542,7 @@ def test_local_model_startup_creates_telemetry_directory_before_enter(tmp_path, 
     }
     assert asyncio.run(runner.run_models(protocol, tmp_path, "qwen", probe_only=True)) == 0
     assert read_json(tmp_path / "probes/qwen.json")["protocol_id"] == protocol["protocol_id"]
-    assert len(list((tmp_path / "models/qwen").glob("probe-*/00/receipt.json"))) == 1
+    assert len(list((tmp_path / "models/qwen").glob("probe-*/*/receipt.json"))) == 3
 
 
 def test_hosted_batch_can_bind_without_local_gpu_and_rejects_source_changes(tmp_path, monkeypatch):
@@ -366,6 +615,52 @@ def test_hosted_batch_can_bind_without_local_gpu_and_rejects_source_changes(tmp_
         acquisition_sources(complete, tmp_path / "local-runs", index)
 
 
+def test_local_binding_can_run_before_unavailable_hosted_families(tmp_path, monkeypatch):
+    import argparse
+    from types import SimpleNamespace
+
+    from scripts import run_task_execution as runner
+
+    selected = []
+
+    def models(path, *, cpu_only=False, families=None):
+        selected.append(families)
+        assert families == {"qwen"}
+        return {"qwen": {"model": "synthetic", "local": {"gpu_ids": [0]}}}
+
+    for name in ("adapter_model.safetensors", "manifest.json"):
+        (tmp_path / name).write_bytes(b"synthetic test artifact")
+    monkeypatch.setattr(
+        runner,
+        "checked",
+        lambda path, root: {"revision": "synthetic-revision", "reference_model": "qwen"},
+    )
+    monkeypatch.setattr(runner, "model_bindings", models)
+    monkeypatch.setattr(runner, "require_reference_snapshot", lambda roster, root: None)
+    monkeypatch.setattr(runner, "receipt_source", lambda path: {"synthetic": True})
+    monkeypatch.setattr(
+        runner,
+        "receipt_resources",
+        lambda source, gpu: (SimpleNamespace(protocol_id="synthetic-adapter"), tmp_path),
+    )
+    monkeypatch.setattr(runner, "gpu_inventory", lambda: {0: {"name": "synthetic GPU"}})
+    monkeypatch.setattr(runner, "runtime_versions", lambda: {"synthetic": True})
+    runner.bind(
+        argparse.Namespace(
+            plan=tmp_path / "plan.json",
+            bindings=tmp_path / "bindings.yaml",
+            families=["qwen"],
+            ecpa_root=tmp_path,
+            selector_gpu=0,
+            batch_id="synthetic-local",
+            output=tmp_path / "protocol.json",
+        )
+    )
+    result = read_json(tmp_path / "protocol.json")
+    assert result["jobs"] == ["qwen", "receipts"]
+    assert selected == [{"qwen"}, {"qwen"}]
+
+
 def test_exhausted_provider_recovery_records_remaining_coordinates_and_stops_stage(
     tmp_path, monkeypatch
 ):
@@ -376,13 +671,19 @@ def test_exhausted_provider_recovery_records_remaining_coordinates_and_stops_sta
 
     def handle(request):
         calls.append(json.loads(request.content))
-        if len(calls) > 1:
+        if len(calls) > 3:
             return httpx.Response(503)
+        choice = "probe_read" if len(calls) == 2 else "stop"
         return httpx.Response(
             200,
             json={
                 "model": "synthetic",
-                "choices": [{"message": {"content": '{"choice":"stop"}'}, "finish_reason": "stop"}],
+                "choices": [
+                    {
+                        "message": {"content": json.dumps({"choice": choice})},
+                        "finish_reason": "stop",
+                    }
+                ],
             },
         )
 
@@ -407,13 +708,14 @@ def test_exhausted_provider_recovery_records_remaining_coordinates_and_stops_sta
                 "model": "synthetic",
                 "endpoint_env": "ROUTEBENCH_TEST_ENDPOINT",
                 "endpoint_sha256": content_hash("http://localhost"),
+                "recovery_delay_seconds": 0,
             }
         },
     }
     monkeypatch.setenv("ROUTEBENCH_TEST_ENDPOINT", "http://localhost")
     unavailable = asyncio.run(runner.run_models(protocol, tmp_path, "mistral", probe_only=False))
     assert unavailable == 2
-    assert len(calls) == 3  # One synthetic probe, then the original call and its one recovery.
+    assert len(calls) == 5  # Three probe calls, then the original call and its one recovery.
     stage = tmp_path / "models/mistral/direct-A"
     assert read_json(stage / "unavailable.json")["unattempted_cases"] == ["second"]
     assert not (stage / "second").exists()

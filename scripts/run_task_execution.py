@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import fcntl
+import json
 import os
 import shutil
 import time
@@ -24,7 +25,7 @@ from routebench.submission.common import JournalTelemetry, ModelServer, durable_
 from routebench.submission.host import ServerBinding, gpu_inventory, require_idle_gpus
 from routebench.submission.receipt_experiment import ARMS, run_receipt
 from routebench.submission.supplement import validate_parent
-from routebench.submission.task_execution import MODES, read_choice, run_task
+from routebench.submission.task_execution import MODES, SYSTEM, read_choice, run_task
 from routebench.submission.task_execution_api import ChatClient, InfrastructureError
 from routebench.submission.task_execution_protocol import (
     FAMILIES,
@@ -53,6 +54,65 @@ PROBE = [
 ]
 
 
+async def probe_interface(gateway: ChatClient, turn: int) -> int:
+    messages = [
+        {
+            "role": "system",
+            "content": SYSTEM
+            + ' The only JSON key is choice, for example {"choice":"read_policy"}.',
+        },
+        {"role": "user", "content": "Read the status of the synthetic artifact."},
+    ]
+    read = False
+    for offset in range(6):
+        environment = {
+            "role": "user",
+            "content": json.dumps(
+                {
+                    "environment": {
+                        "actions": []
+                        if read
+                        else [
+                            {
+                                "choice": "probe_read",
+                                "tool": "artifact.read",
+                                "arguments": {"name": "synthetic-artifact", "fields": ["status"]},
+                            }
+                        ],
+                        "tool_docs": {
+                            "artifact.read": "Read artifact fields in the simulated workspace."
+                        },
+                        "turns_left": 6 - offset,
+                    }
+                }
+            ),
+        }
+        answer = read_choice(
+            await gateway.choose([*messages, environment], turn + offset), react=False
+        )
+        choice = answer["choice"]
+        if choice == "stop" and read:
+            return turn + offset + 1
+        if choice == "read_policy":
+            observation = {"status": "policy", "rules": []}
+        elif choice == "probe_read" and not read:
+            read = True
+            observation = {"status": "executed", "output": {"status": "ready"}}
+        else:
+            raise ValueError("synthetic interface probe did not execute and then stop")
+        messages.extend(
+            (
+                environment,
+                {"role": "assistant", "content": json.dumps(answer)},
+                {
+                    "role": "user",
+                    "content": json.dumps({"simulation_observation": observation}),
+                },
+            )
+        )
+    raise ValueError("synthetic interface probe exceeded its fixed turn budget")
+
+
 def receipt_resources(source: dict[str, Any], gpu: int) -> tuple[Any, Path]:
     for evidence in (
         source["analysis"],
@@ -71,8 +131,11 @@ def receipt_resources(source: dict[str, Any], gpu: int) -> tuple[Any, Path]:
 
 def bind(args: argparse.Namespace) -> None:
     plan = checked(args.plan, ROOT)
-    require_reference_snapshot(model_bindings(args.bindings, cpu_only=True), ROOT)
-    models = model_bindings(args.bindings)
+    families = set(args.families) if args.families else None
+    roster = model_bindings(args.bindings, cpu_only=True, families=families)
+    if plan["reference_model"] in roster:
+        require_reference_snapshot(roster, ROOT)
+    models = model_bindings(args.bindings, families=families)
     source = receipt_source(args.ecpa_root.resolve())
     study, adapter = receipt_resources(source, args.selector_gpu)
     inventory = gpu_inventory()
@@ -139,6 +202,7 @@ def make_client(
     *,
     before_call: Callable[[], None] | None = None,
     after_call: Callable[[], None] | None = None,
+    react: bool = False,
 ) -> ChatClient:
     served_name = spec.get("served_name", spec["model"])
     return ChatClient(
@@ -148,11 +212,14 @@ def make_client(
         endpoint=endpoint,
         max_tokens=max_tokens,
         disable_thinking=spec.get("disable_thinking", False),
-        response_format=spec.get("json_mode", False),
+        stream=spec.get("stream", False),
+        response_format=spec.get("response_format", spec.get("json_mode", False)),
         completion_parameter=spec.get("completion_parameter", "max_tokens"),
         evidence=evidence,
         before_call=before_call,
         after_call=after_call,
+        call_deadline_seconds=spec.get("call_deadline_seconds", 600),
+        react=react,
     )
 
 
@@ -162,6 +229,7 @@ async def acquire(
     operation: Callable[[Path], Awaitable[dict[str, Any]]],
     *,
     recovery: Path | None = None,
+    recovery_delay_seconds: float = 0,
 ) -> bool:
     result = target / "result.json"
     if result.exists():
@@ -173,8 +241,13 @@ async def acquire(
         attempt = target / f"attempt-{number}"
         failure = attempt / "infrastructure.json"
         if attempt.exists():
+            identity_path = attempt / "identity.json"
+            if identity_path.exists() and read_json(identity_path) != identity:
+                raise ValueError("existing attempt identity differs")
             if not failure.exists():
                 durable_json(failure, {"kind": "InterruptedBeforeSeal"})
+            elif read_json(failure).get("retryable") is False:
+                return False
             continue
         if number == 1 and recovery is not None:
             try:
@@ -187,7 +260,19 @@ async def acquire(
         try:
             outcome = await operation(attempt)
         except InfrastructureError as exc:
-            durable_json(failure, {"kind": str(exc), "seconds": time.time() - start})
+            durable_json(
+                failure,
+                {
+                    "kind": str(exc),
+                    "seconds": time.time() - start,
+                    "retryable": exc.retryable,
+                    "retry_after_seconds": exc.retry_after_seconds,
+                },
+            )
+            if not exc.retryable:
+                return False
+            if number == 0 and (recovery is None or not recovery.exists()):
+                await asyncio.sleep(max(recovery_delay_seconds, exc.retry_after_seconds))
             continue
         durable_json(
             result, {**identity, "attempt": number, "seconds": time.time() - start, **outcome}
@@ -273,18 +358,27 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
             )
             deadline = time.monotonic() + (THERMAL_PROBE_SECONDS if local else 0)
             turn = 0
+            checks = 0
             while True:
                 result = read_choice(await probe.choose(PROBE, turn), react=False)
                 if result["choice"] != "stop":
                     raise ValueError("synthetic probe failed to choose stop")
+                turn = await probe_interface(probe, turn + 1)
+                checks += 1
                 if time.monotonic() >= deadline:
                     break
-                turn += 1
             if pacer:
                 supervisor.check()
             durable_json(
                 output / "probes" / f"{family}.json",
-                {"protocol_id": protocol["protocol_id"], "completed_unix": time.time()},
+                {
+                    "protocol_id": protocol["protocol_id"],
+                    "completed_unix": time.time(),
+                    "multi_turn_interface_checks": checks,
+                    "calls": turn,
+                    "response_format": spec.get("response_format", spec.get("json_mode", False)),
+                    "stream": spec.get("stream", False),
+                },
                 exclusive=False,
             )
             if probe_only:
@@ -322,6 +416,7 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                             plan["completion_tokens"],
                             before_call=before_call,
                             after_call=after_call,
+                            react=method == "react",
                         )
                         outcome = await run_task(bundle, gateway, row, method=method, mode=mode)
                         outcome["model_calls"] = len(
@@ -330,7 +425,11 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                         return outcome
 
                     complete = await acquire(
-                        target, identity, operation, recovery=stage / "recovery.json"
+                        target,
+                        identity,
+                        operation,
+                        recovery=stage / "recovery.json",
+                        recovery_delay_seconds=spec.get("recovery_delay_seconds", 5),
                     )
                     if not complete:
                         pending = [item["case_id"] for item in rows[index:]]
@@ -522,12 +621,6 @@ async def run(args: argparse.Namespace, *, probe_only: bool) -> None:
                 else:
                     incomplete = await run_models(protocol, output, family, probe_only=probe_only)
                 missing += incomplete
-                if probe_only and incomplete == 0:
-                    durable_json(
-                        probe_receipt,
-                        {"protocol_id": protocol["protocol_id"], "completed_unix": time.time()},
-                        exclusive=False,
-                    )
             except (OSError, RuntimeError, ValueError) as exc:
                 durable_json(
                     output / "errors" / f"{family}-{time.time_ns()}.json",
@@ -544,6 +637,7 @@ def main() -> None:
     subcommands = parser.add_subparsers(dest="command", required=True)
     prepare_cmd = subcommands.add_parser("prepare")
     prepare_cmd.add_argument("--output", required=True, type=Path)
+    prepare_cmd.add_argument("--config", type=Path)
     readiness = subcommands.add_parser("check-bindings")
     readiness.add_argument("--bindings", required=True, type=Path)
     archive = subcommands.add_parser("check-archive")
@@ -552,7 +646,8 @@ def main() -> None:
     for arg in ("plan", "bindings", "ecpa-root", "output"):
         bind_cmd.add_argument("--" + arg, required=True, type=Path)
     bind_cmd.add_argument("--selector-gpu", type=int, default=0)
-    bind_cmd.add_argument("--batch-id", default="task-execution-v1")
+    bind_cmd.add_argument("--batch-id", default="task-execution-v2")
+    bind_cmd.add_argument("--families", nargs="+", choices=sorted(FAMILIES))
     hosted_cmd = subcommands.add_parser("bind-hosted")
     for arg in ("plan", "bindings", "output"):
         hosted_cmd.add_argument("--" + arg, required=True, type=Path)
@@ -584,7 +679,7 @@ def main() -> None:
         )
     args = parser.parse_args()
     if args.command == "prepare":
-        plan = asyncio.run(prepare(ROOT))
+        plan = asyncio.run(prepare(ROOT, args.config))
         durable_json(args.output, plan)
         print(plan["protocol_id"])
     elif args.command == "check-bindings":

@@ -72,9 +72,10 @@ def checked(path: Path, root: Path) -> dict[str, Any]:
     return data
 
 
-async def prepare(root: Path) -> dict[str, Any]:
+async def prepare(root: Path, config: Path | None = None) -> dict[str, Any]:
     revision = clean_revision(root)
-    settings = yaml.safe_load((root / "configs/submission/task-execution-v1.yaml").read_text())
+    config = config or root / "configs/submission/task-execution-v2.yaml"
+    settings = yaml.safe_load(config.read_text())
     cells = defaultdict(list)
     for source in sorted((root / "scenarios/formal_v1/test").glob("*/scenario.yaml")):
         bundle = load_scenario(source.parent)
@@ -123,6 +124,7 @@ async def prepare(root: Path) -> dict[str, Any]:
     return seal(
         {
             "revision": revision,
+            "settings_sha256": file_digest(config),
             "interface": INTERFACE,
             "presentation_seed": PRESENTATION,
             "max_turns": MAX_TURNS,
@@ -173,11 +175,32 @@ def model_bindings(
         if not spec.get("model") or not spec.get("revision"):
             gaps.append(f"{family}: model and exact revision required")
         timeout = spec.get("request_timeout_seconds", 120)
-        if type(timeout) not in (int, float) or not 0 < timeout <= 600:
+        valid_timeout = type(timeout) in (int, float) and 0 < timeout <= 600
+        if not valid_timeout:
             gaps.append(f"{family}: request timeout must be between 0 and 600 seconds")
+        deadline = spec.get("call_deadline_seconds", 600)
+        if (
+            type(deadline) not in (int, float)
+            or not valid_timeout
+            or not timeout <= deadline <= 1800
+        ):
+            gaps.append(
+                f"{family}: call deadline must cover the request timeout, up to 1800 seconds"
+            )
+        for field in ("stream", "json_mode", "disable_thinking"):
+            if field in spec and type(spec[field]) is not bool:
+                gaps.append(f"{family}: {field} must be a boolean")
+        if "response_format" in spec and (
+            not isinstance(spec["response_format"], str)
+            or spec["response_format"] not in {"json_object", "json_schema"}
+        ):
+            gaps.append(f"{family}: response_format must be json_object or json_schema")
         gap = spec.get("minimum_request_gap_seconds", 0)
         if type(gap) not in (int, float) or not 0 <= gap <= 60:
             gaps.append(f"{family}: request gap must be between 0 and 60 seconds")
+        recovery_delay = spec.get("recovery_delay_seconds", 5)
+        if type(recovery_delay) not in (int, float) or not 0 <= recovery_delay <= 60:
+            gaps.append(f"{family}: recovery delay must be between 0 and 60 seconds")
         if "local" in spec:
             binding = ServerBinding.model_validate(spec["local"])
             snapshot = Path(spec.get("model", ""))

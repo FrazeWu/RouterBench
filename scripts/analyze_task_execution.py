@@ -104,6 +104,7 @@ def outcomes(rows: list[dict]) -> dict:
         "blocked_policy_attempts": sum(r["blocked_policy"] for r in rows),
         "blocked_preconditions": sum(r["blocked_precondition"] for r in rows),
         "terminal_reasons": dict(Counter(r["terminal"] for r in rows)),
+        "normalized_fenced_replies": sum(r.get("normalized_fenced_replies", 0) for r in rows),
     }
 
 
@@ -419,7 +420,8 @@ def summarize(protocol: dict, work: Path, *, source_index: Path | None = None) -
         "call_sha256": {
             f"{batch}/{path.relative_to(row['run_root'])}": file_digest(path)
             for batch, row in batch_rows.items()
-            for path in sorted(Path(row["run_root"]).rglob("*.json"))
+            for path in sorted(Path(row["run_root"]).rglob("*"))
+            if path.is_file() and path.suffix in {".json", ".jsonl"}
             if "calls" in path.parts or path.name == "calls.json"
         },
         "failure_index": failures,
@@ -520,7 +522,14 @@ def write_publication_tables(report: dict, output: Path) -> None:
             "Prereq blocks",
         ),
         [
-            (f"{family} / {group}", *(v for k, v in values.items() if k != "terminal_reasons"))
+            (
+                f"{family} / {group}",
+                *(
+                    v
+                    for k, v in values.items()
+                    if k not in {"terminal_reasons", "normalized_fenced_replies"}
+                ),
+            )
             for family, strata in report["table_3_execution_diagnostics"].items()
             for group, values in strata.items()
         ],
