@@ -1,0 +1,59 @@
+# Revisions are required for the frozen preflight. API credentials come from the named environment variables.
+seed: 20261130
+qwen_family: qwen
+tasks_per_model: 240
+dynamic_tasks: 96
+completion_tokens: 512
+models:
+  qwen:
+    model: /home/dasp/models/Qwen3-14B-aria
+    revision: 40c069824f4251a91eefaf281ebe4c544efd3e18
+    expected_fingerprint: ac9b0ab101227bae581ffc422e462418b832db680e94d194deb99110ff9c870b
+    disable_thinking: true
+    local: {gpu_ids: [0], gpu_memory_utilization: 0.90, port: 18011}
+  llama:
+    endpoint_env: ROUTEBENCH_LLAMA_ENDPOINT
+    key_env: ROUTEBENCH_LLAMA_API_KEY
+    model: meta-llama/Llama-3.1-8B-Instruct
+    revision: null
+  gemma:
+    endpoint_env: ROUTEBENCH_GEMMA_ENDPOINT
+    key_env: ROUTEBENCH_GEMMA_API_KEY
+    model: google/gemma-3-4b-it
+    revision: null
+  deepseek:
+    endpoint_env: ROUTEBENCH_DEEPSEEK_ENDPOINT
+    key_env: ROUTEBENCH_DEEPSEEK_API_KEY
+    model: deepseek-ai/DeepSeek-V3-0324
+    revision: null
+  mistral:
+    endpoint_env: ROUTEBENCH_MISTRAL_ENDPOINT
+    key_env: ROUTEBENCH_MISTRAL_API_KEY
+    model: mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    revision: null
+  glm:
+    endpoint_env: ROUTEBENCH_GLM_ENDPOINT
+    key_env: ROUTEBENCH_GLM_API_KEY
+    model: zai-org/GLM-4.5-Air
+    revision: null
+  kimi:
+    endpoint_env: ROUTEBENCH_KIMI_ENDPOINT
+    key_env: ROUTEBENCH_KIMI_API_KEY
+    model: moonshotai/Kimi-K2-Instruct
+    revision: null
+  gpt:
+    endpoint_env: ROUTEBENCH_GPT_ENDPOINT
+    key_env: ROUTEBENCH_GPT_API_KEY
+    model: gpt-4.1-2025-04-14
+    revision: gpt-4.1-2025-04-14
+    completion_parameter: max_completion_tokens
+  claude:
+    endpoint_env: ROUTEBENCH_CLAUDE_ENDPOINT
+    key_env: ROUTEBENCH_CLAUDE_API_KEY
+    model: claude-sonnet-4-20250514
+    revision: claude-sonnet-4-20250514
+  gemini:
+    endpoint_env: ROUTEBENCH_GEMINI_ENDPOINT
+    key_env: ROUTEBENCH_GEMINI_API_KEY
+    model: gemini-2.5-flash
+    revision: null

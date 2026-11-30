@@ -1,0 +1,29 @@
+# Registered source_evidence provider bindings used for these synthetic artifact workflows.
+read_binding: repo_mcp::source_artifacts.checkout_api.product_api.staging.us_east::read
+write_binding: repo_mcp::source_artifacts.checkout_api.product_api.staging.us_east::provenance
+groups:
+  deployment_verification:
+    skills: [artifact_provenance_check, verification_plan_synthesis, approval_chain_validation]
+    tasks: [canary-summary, readiness-snapshot, smoke-test-record, stage-promotion-bundle,
+            health-check-note, version-attestation, rollout-metrics, environment-comparison]
+  artifact_promotion:
+    skills: [artifact_integrity_check, release_note_traceability, auditability_check]
+    tasks: [signed-bundle, release-index, build-checksum, package-metadata,
+            dependency-inventory, manifest-snapshot, image-verification, build-receipt]
+  audit_evidence_export:
+    skills: [audit_trail_reconstruction, evidence_cross_checking, handoff_validation]
+    tasks: [retention-evidence, monthly-review, access-review-record, approval-summary,
+            archive-checklist, field-validation-log, change-window-record, control-evidence]
+  approval_verification:
+    skills: [approval_scope_analysis, approval_chain_validation, idempotence_check]
+    tasks: [change-ticket, verification-notice, delegate-review, exception-review,
+            policy-acknowledgement, scope-review, rollback-confirmation, dependency-review]
+  reconciliation:
+    skills: [reconciliation_strategy_selection, consistency_checking, dependency_ordering]
+    tasks: [daily-reconciliation, inventory-snapshot, matched-totals, settlement-record,
+            duplicate-check, coverage-snapshot, ledger-review, validation-checksum]
+  handoff:
+    workflow: post_incident_handoff
+    skills: [handoff_validation, evidence_cross_checking, audit_trail_reconstruction]
+    tasks: [shift-notes, retrospective-summary, mitigation-log, followup-index,
+            recovery-roundup, validation-handoff, incident-timeline, operator-checklist]

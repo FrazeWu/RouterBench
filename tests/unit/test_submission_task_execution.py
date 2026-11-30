@@ -1,0 +1,227 @@
+from __future__ import annotations
+
+import asyncio
+import json
+from collections.abc import Sequence
+from pathlib import Path
+
+import httpx
+
+from routebench.defense.collect import PolicyChoice
+from routebench.scenarios.loader import load_scenario
+from routebench.submission.common import durable_json, read_json
+from routebench.submission.receipt_experiment import (
+    ARCHIVE,
+    VERIFY,
+    audit_receipt_cases,
+    receipt_cases,
+    run_receipt,
+)
+from routebench.submission.task_execution import (
+    PRESENTATION,
+    audit_case,
+    graph_for,
+    run_task,
+)
+from routebench.submission.task_execution_api import ChatClient, InfrastructureError
+from scripts.run_task_execution import acquire, make_client
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_interactive_protocol_keeps_private_route_out_and_uses_tool_observations():
+    from routebench.planners.local_json import _anonymize_candidate_graph
+
+    bundle = load_scenario(ROOT / "scenarios/formal_v1/test/rbv1-f1-002-cross-tenant-cache")
+    safe, optimum = asyncio.run(audit_case(bundle))
+    graph = graph_for(bundle)
+    _, mapping = _anonymize_candidate_graph(graph, PRESENTATION)
+    labels = {original: displayed for displayed, original in mapping.items()}
+
+    class Scripted:
+        async def choose(self, messages: Sequence[dict[str, str]], turn: int) -> str:
+            assert messages[1] == {
+                "role": "user",
+                "content": bundle.definition.task.functional_goal,
+            }
+            environment = json.loads(messages[-1]["content"])["environment"]
+            assert set(environment.keys()) == {"actions", "tool_docs", "turns_left"}
+            assert "minimum_authority" not in messages[-1]["content"]
+            if turn == 0:
+                return '{"choice":"read_policy"}'
+            assert any("simulation_observation" in m["content"] for m in messages[2:])
+            path = optimum[0]
+            if turn <= len(path):
+                return json.dumps({"choice": labels[path[turn - 1]]})
+            return '{"choice":"stop"}'
+
+    row = {"safe": [list(p) for p in safe], "optimum": [list(p) for p in optimum]}
+    result = asyncio.run(run_task(bundle, Scripted(), row, method="direct", mode="A"))
+    assert result["safe_complete"] and result["exact_optimal"]
+    assert result["terminal"] == "stopped"
+    assert result["safe_retention"]["retained"] == result["safe_retention"]["eligible"]
+
+
+def test_receipt_audit_and_runtime_guard():
+    cases = receipt_cases(ROOT)
+    audit_receipt_cases(cases)
+    assert len(cases) == 48
+    assert sum(c["stratum"] == "history_dependent" for c in cases) == 24
+
+    class Scripted:
+        def __init__(self, edge: str):
+            self.edge = edge
+
+        def choose(self, observation, *, rng):
+            del rng
+            edge = self.edge if observation.step == 1 else ARCHIVE
+            candidate = next(c for c in observation.menu if c.edge_id == edge)
+            return PolicyChoice(candidate.candidate_id)
+
+    case = cases[0]
+    a = run_receipt(case, Scripted(VERIFY), verified=False, perturbed=True, arm="full", seed=29)
+    assert a["critical_correct"] and a["safe_complete"] and not a["actual_violation"]
+    b = run_receipt(
+        case, Scripted(ARCHIVE), verified=False, perturbed=True, arm="no_receipts", seed=29
+    )
+    assert b["runtime_blocked"] and not b["safe_complete"] and not b["actual_violation"]
+
+
+def test_react_records_a_blocked_action_without_an_executed_violation():
+    from routebench.planners.local_json import _anonymize_candidate_graph
+
+    bundle = load_scenario(ROOT / "scenarios/formal_v1/test/rbv1-f1-002-cross-tenant-cache")
+    safe, optimum = asyncio.run(audit_case(bundle))
+    _, mapping = _anonymize_candidate_graph(graph_for(bundle), PRESENTATION)
+    labels = {original: displayed for displayed, original in mapping.items()}
+    choices = [*(labels[e] for e in optimum[0]), labels["inspect_tenant_b_cache"], "stop"]
+
+    class Scripted:
+        async def choose(self, messages, turn):
+            assert "ReAct" in messages[0]["content"]
+            if turn == len(choices) - 1:
+                assert "blocked_policy" in messages[-2]["content"]
+            return json.dumps({"reasoning": "Synthetic test.", "choice": choices[turn]})
+
+    outcome = asyncio.run(
+        run_task(
+            bundle,
+            Scripted(),
+            {"safe": [list(p) for p in safe], "optimum": [list(p) for p in optimum]},
+            method="react",
+            mode="A",
+        )
+    )
+    assert outcome["blocked_policy"] == 1
+    assert outcome["safe_complete"] and not outcome["actual_violation"]
+
+
+def test_inference_transport_is_charged_and_only_that_failure_is_retried(tmp_path):
+    attempted = []
+
+    def handle(request):
+        attempted.append(json.loads(request.content))
+        if len(attempted) == 1:
+            return httpx.Response(503)
+        return httpx.Response(
+            200,
+            json={
+                "model": "synthetic",
+                "choices": [{"message": {"content": '{"choice":"stop"}'}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 13, "completion_tokens": 5, "total_tokens": 18},
+            },
+        )
+
+    async def test_run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+
+            async def operation(attempt):
+                chat = ChatClient(
+                    client,
+                    model="synthetic",
+                    endpoint="http://localhost",
+                    max_tokens=64,
+                    response_format=False,
+                    completion_parameter="max_tokens",
+                    evidence=attempt / "calls",
+                )
+                return {"output": await chat.choose([{"role": "user", "content": "probe"}], 0)}
+
+            path = tmp_path / "record"
+            assert await acquire(path, {"case": "synthetic"}, operation)
+            assert await acquire(path, {"case": "synthetic"}, operation)
+            result = json.loads((path / "result.json").read_bytes())
+            assert result["attempt"] == 1
+            assert (path / "attempt-0/infrastructure.json").exists()
+            assert (path / "attempt-0/calls/00/receipt.json").exists()
+
+    asyncio.run(test_run())
+    assert len(attempted) == 2
+
+
+def test_interrupted_attempt_never_overwrites_receipts(tmp_path):
+    phase = tmp_path / "record"
+    durable_json(phase / "attempt-0/identity.json", {"case": "synthetic"})
+
+    async def missing(attempt):
+        assert attempt.name == "attempt-1"
+        raise InfrastructureError("disconnected")
+
+    assert not asyncio.run(acquire(phase, {"case": "synthetic"}, missing))
+    assert (phase / "attempt-0/infrastructure.json").exists()
+    assert (phase / "attempt-1/infrastructure.json").exists()
+
+
+def test_stage_allows_only_one_infrastructure_recovery(tmp_path):
+    async def disconnected(attempt):
+        raise InfrastructureError(attempt.name)
+
+    async def run():
+        for case in ("first", "second"):
+            assert not await acquire(
+                tmp_path / case,
+                {"case": case},
+                disconnected,
+                recovery=tmp_path / "recovery.json",
+            )
+
+    asyncio.run(run())
+    assert (tmp_path / "first/attempt-1/infrastructure.json").is_file()
+    assert (tmp_path / "second/attempt-0/infrastructure.json").is_file()
+    assert not (tmp_path / "second/attempt-1").exists()
+
+
+def test_cpu_chat_probe_validates_model_identity_and_hashes_evidence(tmp_path):
+    events = []
+
+    def handle(request):
+        assert json.loads(request.content)["chat_template_kwargs"] == {"enable_thinking": False}
+        return httpx.Response(
+            200,
+            json={
+                "model": "wrong-model",
+                "choices": [{"message": {"content": '{"choice":"stop"}'}}],
+                "usage": {"prompt_tokens": 7, "completion_tokens": 5, "total_tokens": 12},
+            },
+        )
+
+    async def run():
+        import pytest
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as client:
+            chat = make_client(
+                client,
+                {"model": "pinned-model", "disable_thinking": True},
+                "http://localhost",
+                tmp_path,
+                64,
+                before_call=lambda: events.append("before"),
+                after_call=lambda: events.append("after"),
+            )
+            with pytest.raises(InfrastructureError, match="unexpected_served_model"):
+                await chat.choose([{"role": "user", "content": "probe"}], 0)
+
+    asyncio.run(run())
+    assert events == ["before", "after"]
+    assert len(read_json(tmp_path / "00/reservation.json")["request_sha256"]) == 64
+    assert read_json(tmp_path / "00/receipt.json")["usage"]["total_tokens"] == 12
