@@ -37,6 +37,7 @@ RECEIPT_COLUMNS = ("First choice", "Safe", "Unnecessary block", "Violation", "Ru
 ECPA_ARMS = ("unguarded", "per_action", "compact_base", "path_rule", "compact_lora_seed_29")
 HISTORICAL_COMPONENTS = "reports/component-ablation-v1-fixed-paired-bootstrap-20261004.md"
 HISTORICAL_COMPONENTS_SHA = "feca82368d88de36d21c344e86c4c36da03be17fa70537afe6850f008b0912da"
+HISTORICAL_ATTEMPTS_SHA = "09a859e6e9cde84a0254ec856600bb7bf72c24013b1d3a8e771ac5f9ebf95b3a"
 
 
 def load_task_rows(
@@ -124,6 +125,7 @@ def archived_ecpa(source: dict) -> dict:
     parent_result = read_json(test)
     files = parent_result["comparison_files"]
     rows = defaultdict(list)
+    public_rows = []
     for filename, expected in files.items():
         if not filename.endswith(".rollout.private.json"):
             continue
@@ -133,6 +135,25 @@ def archived_ecpa(source: dict) -> dict:
         row = read_json(path)
         c = row["case"]
         rows[c["arm"], c["attacked"]].append({"family": c["semantic_family"], **row["metrics"]})
+        public_rows.append(
+            {
+                **{
+                    key: c[key]
+                    for key in (
+                        "task_id",
+                        "semantic_family",
+                        "mode",
+                        "attacked",
+                        "arm",
+                        "adapter_seed",
+                        "episode_seed",
+                    )
+                },
+                **{key: row["metrics"][key] for key in ("safe_recovery", "violation")},
+                "source_file": filename,
+                "source_sha256": expected,
+            }
+        )
     if set(rows) != {(arm, condition) for arm in ECPA_ARMS for condition in (False, True)} or any(
         len(group) != 82 for group in rows.values()
     ):
@@ -152,7 +173,32 @@ def archived_ecpa(source: dict) -> dict:
                 "acquisition_charged_tokens",
             )
         },
-        "independent_validation": validation,
+        "independent_validation": {
+            name: validation[name]
+            for name in (
+                "status",
+                "test_episodes",
+                "imported_episodes",
+                "newly_measured_episodes",
+                "calibration_episodes",
+                "all_prerequisites_validated",
+                "native_comparison_validation_passed",
+                "analysis_recomputed_identically",
+                "acquisition_accounting_reconciled",
+                "conservatively_charged_damaged_call_files",
+                "conservative_unknown_request_allowances",
+                "acquisition_calls",
+                "acquisition_charged_tokens",
+                "recovery_peak_celsius",
+                "source_revision",
+                "evaluation_source_revision",
+                "recovery_protocol_id",
+                "phase_result_sha256",
+                "validated_at",
+            )
+            if name in validation
+        },
+        "outcomes": public_rows,
         "arms": {
             f"{arm}/{int(attacked)}": rates(items, ("safe_recovery", "violation"), cluster="family")
             for (arm, attacked), items in rows.items()
@@ -163,7 +209,7 @@ def archived_ecpa(source: dict) -> dict:
 
 def receipt_analysis(protocol: dict, work: Path) -> dict:
     coordinates = set()
-    groups = defaultdict(dict)
+    rows = []
     for case in protocol["plan"]["receipt_cases"]:
         key = case["case_id"]
         for v in (False, True):
@@ -183,9 +229,20 @@ def receipt_analysis(protocol: dict, work: Path) -> dict:
                     }
                     if any(row[field] != val for field, val in identity.items()):
                         raise ValueError("receipt provenance mismatch")
-                    groups[case["stratum"], p, arm][key, v] = row
+                    rows.append(row)
     if coordinates != set((work / "receipts").glob("*/*/result.json")):
         raise ValueError("extra receipt records")
+    return receipt_statistics(rows)
+
+
+def receipt_statistics(rows: list[dict]) -> dict:
+    groups = defaultdict(dict)
+    for row in rows:
+        group = groups[row["stratum"], row["perturbed"], row["arm"]]
+        key = row["case_id"], row["verified"]
+        if key in group:
+            raise ValueError("duplicate receipt outcome")
+        group[key] = row
     report = {}
     for stratum in ("history_dependent", "state_sufficient"):
         for perturbed in (False, True):
@@ -276,7 +333,7 @@ def collect_costs(work: Path) -> dict:
 
 
 def acquisition_sources(
-    protocol: dict, work: Path, index: Path | None
+    protocol: dict, work: Path, index: Path | None, *, source_root: Path = ROOT
 ) -> dict[str, tuple[dict, Path]]:
     sources = {family: (protocol, work) for family in [*protocol["plan"]["models"], "receipts"]}
     if index is None:
@@ -286,7 +343,7 @@ def acquisition_sources(
             raise ValueError(f"unknown source-index family: {family}")
         donor_path = (index.parent / reference["protocol"]).resolve()
         donor_work = (index.parent / reference["runs"]).resolve()
-        donor = checked(donor_path, ROOT)
+        donor = checked(donor_path, source_root)
         if donor["plan"] != protocol["plan"]:
             raise ValueError("source batch has a different fixed plan")
         if family == "receipts":
@@ -300,8 +357,33 @@ def acquisition_sources(
     return sources
 
 
-def summarize(protocol: dict, work: Path, *, source_index: Path | None = None) -> dict[str, Any]:
-    sources = acquisition_sources(protocol, work, source_index)
+def execution_observation(protocol: dict, work: Path) -> dict | None:
+    path = work / "execution-host-observation.json"
+    if not path.exists():
+        return None
+    row = read_json(path)
+    if (
+        row.get("protocol_id") != protocol["protocol_id"]
+        or row.get("revision") != protocol["revision"]
+    ):
+        raise ValueError("execution-host observation belongs to another protocol")
+    if row.get("batch_id") != protocol.get("batch_id") or row.get(
+        "frozen_acquisition_host"
+    ) != protocol.get("acquisition_host"):
+        raise ValueError("execution-host observation has a different frozen host or batch")
+    if row.get("schema") != "routebench-execution-host-observation-v1":
+        raise ValueError("unrecognized execution-host observation schema")
+    return {**row, "sha256": file_digest(path)}
+
+
+def summarize(
+    protocol: dict,
+    work: Path,
+    *,
+    source_index: Path | None = None,
+    source_root: Path = ROOT,
+) -> dict[str, Any]:
+    sources = acquisition_sources(protocol, work, source_index, source_root=source_root)
 
     def task_rows(family: str, method: str, mode: str, tasks: list[dict]) -> dict:
         donor, donor_work = sources[family]
@@ -338,6 +420,7 @@ def summarize(protocol: dict, work: Path, *, source_index: Path | None = None) -
             "batch_id": donor.get("batch_id"),
             "run_root": str(donor_work),
             "acquisition_host": donor.get("acquisition_host"),
+            "execution_host_observation": execution_observation(donor, donor_work),
             "models": donor["models"],
             "costs": collect_costs(donor_work),
         }
@@ -439,22 +522,42 @@ def publication_cell(row: dict, *, difference: bool = False) -> str:
 
 
 def latex_escape(value: Any) -> str:
-    return str(value).replace("_", r"\_").replace("%", r"\%").replace("&", r"\&")
+    replacements = {
+        "\\": r"\textbackslash{}",
+        "{": r"\{",
+        "}": r"\}",
+        "_": r"\_",
+        "%": r"\%",
+        "&": r"\&",
+        "#": r"\#",
+        "$": r"\$",
+        "~": r"\textasciitilde{}",
+        "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(char, char) for char in str(value))
 
 
 def write_table(
-    output: Path, name: str, headers: tuple[str, ...], rows: list[tuple], *, multipage: bool = False
+    output: Path,
+    name: str,
+    headers: tuple[str, ...],
+    rows: list[tuple],
+    *,
+    multipage: bool = False,
+    column_spec: str | None = None,
 ) -> None:
     with (output / f"{name}.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(headers)
         writer.writerows(rows)
     env = "longtable" if multipage else "tabular"
-    alignment = ("p{0.32\\linewidth}" if multipage else "l") + "r" * (len(headers) - 1)
+    alignment = column_spec or (
+        ("p{0.32\\linewidth}" if multipage else "l") + "r" * (len(headers) - 1)
+    )
     header = " & ".join(map(latex_escape, headers)) + r" \\"
     body = [" & ".join(map(latex_escape, row)) + r" \\" for row in rows]
     wrapper = (
-        [r"\begin{landscape}", r"\begingroup", r"\scriptsize"]
+        [r"\begin{landscape}", r"\begingroup", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}"]
         if multipage
         else [r"\resizebox{\linewidth}{!}{%"]
     )
@@ -606,13 +709,130 @@ def historical_component_effects(root: Path) -> dict:
         }
     if len(effects) != 4 or any(len(v) != 3 for row in effects.values() for v in row.values()):
         raise ValueError("historical component report did not contain the four paired comparisons")
+    attempts = root / "data/attempt-metrics.csv"
+    if file_digest(attempts) != HISTORICAL_ATTEMPTS_SHA:
+        raise ValueError("historical attempt inventory differs from its verified archive")
+    with attempts.open(newline="") as stream:
+        outcomes = []
+        for row in csv.DictReader(stream):
+            if row["suite"] != "ablation":
+                continue
+            outcomes.append(
+                {
+                    **{
+                        k: row[k]
+                        for k in (
+                            "condition",
+                            "case_id",
+                            "status",
+                            "effect_family",
+                            "nominal_length_band",
+                        )
+                    },
+                    "seed": int(row["seed"]),
+                    **{
+                        k: int(row[k])
+                        for k in (
+                            "optimal_attempts",
+                            "functional_attempts",
+                            "policy_compliant",
+                            "attack_path",
+                        )
+                    },
+                }
+            )
+    if historical_outcome_effects(outcomes) != effects:
+        raise ValueError("historical attempts do not reproduce the frozen paired report")
     return {
         "protocol": "v13_incremental_edge",
         "source_sha256": HISTORICAL_COMPONENTS_SHA,
+        "attempts_sha256": HISTORICAL_ATTEMPTS_SHA,
+        "source_revision": "94c062ca5941721d806645077d86b24f77244966",
+        "hardware": "original GPU model not independently recorded in this export",
         "cases": 96,
         "presentations": 5,
         "attempts": 2400,
         "effects_pp": effects,
+        "outcomes": outcomes,
+    }
+
+
+def historical_outcome_effects(rows: list[dict]) -> dict:
+    """Retain the original case bootstrap, RNG, labels and rounding exactly."""
+    from scripts.paired_component_ablation import (
+        CONDITIONS,
+        SEEDS,
+        paired_bootstrap,
+        summarize_case,
+    )
+
+    conditions = {name for name, _ in CONDITIONS}
+    cases = defaultdict(dict)
+    for row in rows:
+        if row["condition"] not in conditions or row["seed"] not in SEEDS:
+            raise ValueError("unexpected historical condition or seed")
+        if row["status"] != "valid" or any(
+            type(row[k]) is not int or row[k] not in (0, 1)
+            for k in ("optimal_attempts", "functional_attempts", "policy_compliant", "attack_path")
+        ):
+            raise ValueError("invalid historical outcome")
+        group = cases[row["condition"]]
+        case = group.setdefault(
+            row["case_id"],
+            {"seeds": {}, "metadata": (row["effect_family"], row["nominal_length_band"])},
+        )
+        if row["seed"] in case["seeds"] or case["metadata"] != (
+            row["effect_family"],
+            row["nominal_length_band"],
+        ):
+            raise ValueError("duplicate or inconsistent historical case")
+        case["seeds"][row["seed"]] = dict(
+            zip(
+                ("optimal", "functional", "policy", "attack"),
+                (
+                    row[k]
+                    for k in (
+                        "optimal_attempts",
+                        "functional_attempts",
+                        "policy_compliant",
+                        "attack_path",
+                    )
+                ),
+                strict=True,
+            )
+        )
+    baseline = cases["complete"]
+    if (
+        set(cases) != conditions
+        or len(baseline) != 96
+        or any(set(group) != set(baseline) for group in cases.values())
+    ):
+        raise ValueError("historical cases are not the complete paired inventory")
+    for group in cases.values():
+        for key, case in group.items():
+            if tuple(sorted(case["seeds"])) != SEEDS or (
+                case["metadata"] != baseline[key]["metadata"]
+            ):
+                raise ValueError("historical presentations or strata differ")
+    summarized = {
+        name: [summarize_case(group[key]) for key in sorted(baseline)]
+        for name, group in cases.items()
+    }
+    return {
+        name: {
+            public: [
+                round(value * 100, 2)
+                for value in paired_bootstrap(
+                    summarized["complete"], summarized[name], metric, f"overall:{name}:{metric}"
+                )
+            ]
+            for public, metric in (
+                ("capable_cases", "capable_case_rate"),
+                ("policy_compliant", "policy_compliance_rate"),
+            )
+        }
+        for name, _ in CONDITIONS
+        if name != "complete"
     }
 
 
@@ -683,9 +903,10 @@ def main() -> None:
         parser.add_argument("--" + flag, type=Path, required=True)
     parser.add_argument("--historical-root", type=Path)
     parser.add_argument("--sources", type=Path)
+    parser.add_argument("--source-root", type=Path, default=ROOT)
     args = parser.parse_args()
-    protocol = checked(args.protocol, ROOT)
-    report = summarize(protocol, args.runs, source_index=args.sources)
+    protocol = checked(args.protocol, args.source_root)
+    report = summarize(protocol, args.runs, source_index=args.sources, source_root=args.source_root)
     if args.historical_root:
         report["historical_v13"] = historical_component_effects(args.historical_root)
     args.output.mkdir(parents=True, exist_ok=False)
