@@ -27,6 +27,8 @@ from routebench.submission.supplement import validate_parent
 from routebench.submission.task_execution import MODES, read_choice, run_task
 from routebench.submission.task_execution_api import ChatClient, InfrastructureError
 from routebench.submission.task_execution_protocol import (
+    FAMILIES,
+    acquisition_host,
     api_endpoint,
     checked,
     model_bindings,
@@ -94,6 +96,34 @@ def bind(args: argparse.Namespace) -> None:
             "models": models,
             "ecpa": source,
             "local_runtime": runtime_versions(),
+            "acquisition_host": acquisition_host(),
+            "batch_id": args.batch_id,
+            "jobs": [
+                *[name for name, spec in models.items() if "local" in spec],
+                "receipts",
+                *[name for name, spec in models.items() if "local" not in spec],
+            ],
+        }
+    )
+    durable_json(args.output, protocol)
+    print(protocol["protocol_id"], flush=True)
+
+
+def bind_hosted(args: argparse.Namespace) -> None:
+    plan = checked(args.plan, ROOT)
+    models = model_bindings(args.bindings, cpu_only=True, families=set(args.families))
+    if any("local" in spec for spec in models.values()):
+        raise ValueError("bind-hosted requires hosted endpoints for all selected families")
+    if plan.get("reference_model", "qwen") in models:
+        raise ValueError("the reference family requires its original local GPU snapshot")
+    protocol = seal(
+        {
+            "plan": plan,
+            "revision": plan["revision"],
+            "models": models,
+            "jobs": list(models),
+            "batch_id": args.batch_id,
+            "acquisition_host": acquisition_host(),
         }
     )
     durable_json(args.output, protocol)
@@ -211,14 +241,26 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
     missing = 0
     with telemetry, supervisor:
         pacer = ThermalPacer(telemetry, minimum_gap_seconds=0.25) if local else None
+        ready_at = 0.0
 
         def before_call() -> None:
             if pacer:
                 supervisor.check()
                 for device in binding.gpu_ids:
                     pacer.before(device)
+            else:
+                time.sleep(max(0, ready_at - time.monotonic()))
 
-        async with httpx.AsyncClient(headers=headers, timeout=120, trust_env=False) as client:
+        def after_call() -> None:
+            nonlocal ready_at
+            if pacer:
+                pacer.after()
+            else:
+                ready_at = time.monotonic() + spec.get("minimum_request_gap_seconds", 0)
+
+        async with httpx.AsyncClient(
+            headers=headers, timeout=spec.get("request_timeout_seconds", 120), trust_env=False
+        ) as client:
             # Same wire protocol as a formal call, with a synthetic prompt and separate ledger.
             probe = make_client(
                 client,
@@ -227,7 +269,7 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                 group / f"probe-{time.time_ns()}",
                 plan["completion_tokens"],
                 before_call=before_call,
-                after_call=pacer.after if pacer else None,
+                after_call=after_call,
             )
             deadline = time.monotonic() + (THERMAL_PROBE_SECONDS if local else 0)
             turn = 0
@@ -279,7 +321,7 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                             attempt / "calls",
                             plan["completion_tokens"],
                             before_call=before_call,
-                            after_call=pacer.after if pacer else None,
+                            after_call=after_call,
                         )
                         outcome = await run_task(bundle, gateway, row, method=method, mode=mode)
                         outcome["model_calls"] = len(
@@ -290,7 +332,14 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                     complete = await acquire(
                         target, identity, operation, recovery=stage / "recovery.json"
                     )
-                    missing += not complete
+                    if not complete:
+                        pending = [item["case_id"] for item in rows[index:]]
+                        missing += 1 + len(pending)
+                        durable_json(
+                            stage / "unavailable.json",
+                            {"failed_case": row["case_id"], "unattempted_cases": pending},
+                            exclusive=False,
+                        )
                     durable_json(
                         group / "status.json",
                         {
@@ -304,6 +353,8 @@ async def run_models(protocol: dict, output: Path, family: str, *, probe_only: b
                         },
                         exclusive=False,
                     )
+                    if not complete:
+                        break
     return missing
 
 
@@ -402,9 +453,19 @@ async def run_receipts(protocol: dict, output: Path, *, probe_only: bool) -> int
                                 durable_json(attempt / "calls.json", model.calls[before:])
                                 pacer.after()
 
-                        missing += not await acquire(
+                        complete = await acquire(
                             target, identity, operation, recovery=group / "recovery.json"
                         )
+                        if not complete:
+                            missing = 384 - index + 1
+                            durable_json(
+                                group / "unavailable.json",
+                                {
+                                    "failed_coordinate": identity,
+                                    "unattempted_units": 384 - index,
+                                },
+                                exclusive=False,
+                            )
                         durable_json(
                             group / "status.json",
                             {
@@ -416,6 +477,8 @@ async def run_receipts(protocol: dict, output: Path, *, probe_only: bool) -> int
                             },
                             exclusive=False,
                         )
+                        if not complete:
+                            return missing
     return missing
 
 
@@ -428,11 +491,14 @@ async def run(args: argparse.Namespace, *, probe_only: bool) -> None:
         missing = 0
         local = [family for family, spec in protocol["models"].items() if "local" in spec]
         hosted = [family for family, spec in protocol["models"].items() if "local" not in spec]
+        declared = protocol.get("jobs", [*local, "receipts", *hosted])
         jobs = {
-            "all": [*local, "receipts", *hosted],
-            "local": [*local, "receipts"],
+            "all": declared,
+            "local": [name for name in declared if name in local or name == "receipts"],
             "hosted": hosted,
         }.get(args.family, [args.family])
+        if not set(jobs) <= set(declared):
+            raise ValueError("selected work is outside this protocol's fixed queue")
         for family in jobs:
             print(f"{'probe' if probe_only else 'run'} {family}", flush=True)
             try:
@@ -486,6 +552,12 @@ def main() -> None:
     for arg in ("plan", "bindings", "ecpa-root", "output"):
         bind_cmd.add_argument("--" + arg, required=True, type=Path)
     bind_cmd.add_argument("--selector-gpu", type=int, default=0)
+    bind_cmd.add_argument("--batch-id", default="task-execution-v1")
+    hosted_cmd = subcommands.add_parser("bind-hosted")
+    for arg in ("plan", "bindings", "output"):
+        hosted_cmd.add_argument("--" + arg, required=True, type=Path)
+    hosted_cmd.add_argument("--batch-id", required=True)
+    hosted_cmd.add_argument("--families", nargs="+", required=True, choices=sorted(FAMILIES))
     for command in ("probe", "run", "execute"):
         child = subcommands.add_parser(command)
         child.add_argument("--protocol", required=True, type=Path)
@@ -525,6 +597,8 @@ def main() -> None:
         )
     elif args.command == "bind":
         bind(args)
+    elif args.command == "bind-hosted":
+        bind_hosted(args)
     elif args.command == "check-archive":
         source = receipt_source(args.ecpa_root.resolve())
         study, adapter = receipt_resources(source, 0)

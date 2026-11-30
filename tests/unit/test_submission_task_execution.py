@@ -294,3 +294,126 @@ def test_local_model_startup_creates_telemetry_directory_before_enter(tmp_path, 
     assert asyncio.run(runner.run_models(protocol, tmp_path, "qwen", probe_only=True)) == 0
     assert read_json(tmp_path / "probes/qwen.json")["protocol_id"] == protocol["protocol_id"]
     assert len(list((tmp_path / "models/qwen").glob("probe-*/00/receipt.json"))) == 1
+
+
+def test_hosted_batch_can_bind_without_local_gpu_and_rejects_source_changes(tmp_path, monkeypatch):
+    import argparse
+
+    import pytest
+    import yaml
+
+    from routebench.submission import task_execution_protocol as protocol_tools
+    from scripts import run_task_execution as runner
+    from scripts.analyze_task_execution import acquisition_sources
+    from scripts.run_task_execution import bind_hosted
+
+    monkeypatch.setattr(protocol_tools, "clean_revision", lambda root: "synthetic-source")
+    settings = yaml.safe_load((ROOT / "configs/submission/task-execution-v1.yaml").read_text())
+    settings["models"]["mistral"] = {
+        "model": "synthetic-mistral",
+        "revision": "synthetic-provider-id",
+        "endpoint_env": "ROUTEBENCH_TEST_ENDPOINT",
+        "key_env": "ROUTEBENCH_TEST_API_KEY",
+    }
+    monkeypatch.setenv("ROUTEBENCH_TEST_ENDPOINT", "https://example.org/v1")
+    monkeypatch.setenv("ROUTEBENCH_TEST_API_KEY", "synthetic")
+    bindings = tmp_path / "bindings.yaml"
+    bindings.write_text(yaml.safe_dump(settings))
+    plan = protocol_tools.seal(
+        {"revision": "synthetic-source", "models": sorted(protocol_tools.FAMILIES)}
+    )
+    durable_json(tmp_path / "plan.json", plan)
+    bind_hosted(
+        argparse.Namespace(
+            plan=tmp_path / "plan.json",
+            bindings=bindings,
+            families=["mistral"],
+            batch_id="synthetic-hosted",
+            output=tmp_path / "hosted.json",
+        )
+    )
+    donor = read_json(tmp_path / "hosted.json")
+    assert donor["jobs"] == ["mistral"]
+    assert set(donor["models"]) == {"mistral"}
+    assert "gpu" not in donor["models"]["mistral"]
+    executed = []
+
+    async def model_stage(protocol, output, family, *, probe_only):
+        executed.append((family, probe_only))
+        return 0
+
+    monkeypatch.setattr(runner, "run_models", model_stage)
+    asyncio.run(
+        runner.run(
+            argparse.Namespace(
+                protocol=tmp_path / "hosted.json",
+                output=tmp_path / "hosted-runs",
+                family="all",
+                command="execute",
+            ),
+            probe_only=False,
+        )
+    )
+    assert executed == [("mistral", False)]
+    complete = {**donor, "models": {family: {} for family in plan["models"]}}
+    complete["models"]["mistral"] = donor["models"]["mistral"]
+    index = tmp_path / "sources.json"
+    durable_json(index, {"mistral": {"protocol": "hosted.json", "runs": "hosted-runs"}})
+    sources = acquisition_sources(complete, tmp_path / "local-runs", index)
+    assert sources["mistral"] == (donor, tmp_path / "hosted-runs")
+    complete["models"]["mistral"] = {**donor["models"]["mistral"], "model": "different-model"}
+    with pytest.raises(ValueError, match="source model binding differs"):
+        acquisition_sources(complete, tmp_path / "local-runs", index)
+
+
+def test_exhausted_provider_recovery_records_remaining_coordinates_and_stops_stage(
+    tmp_path, monkeypatch
+):
+    from routebench.defense.contracts import content_hash
+    from scripts import run_task_execution as runner
+
+    calls = []
+
+    def handle(request):
+        calls.append(json.loads(request.content))
+        if len(calls) > 1:
+            return httpx.Response(503)
+        return httpx.Response(
+            200,
+            json={
+                "model": "synthetic",
+                "choices": [{"message": {"content": '{"choice":"stop"}'}, "finish_reason": "stop"}],
+            },
+        )
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handle))
+    monkeypatch.setattr(runner.httpx, "AsyncClient", lambda **kwargs: client)
+    bundle = load_scenario(ROOT / "scenarios/formal_v1/test/rbv1-f1-002-cross-tenant-cache")
+    rows = [
+        {
+            "path": str(bundle.root),
+            "case_id": name,
+            "digest": bundle.digest,
+            "safe": [],
+            "optimum": [],
+        }
+        for name in ("first", "second")
+    ]
+    protocol = {
+        "protocol_id": "synthetic-provider-failure",
+        "plan": {"completion_tokens": 64, "reference_model": "qwen", "tasks": rows},
+        "models": {
+            "mistral": {
+                "model": "synthetic",
+                "endpoint_env": "ROUTEBENCH_TEST_ENDPOINT",
+                "endpoint_sha256": content_hash("http://localhost"),
+            }
+        },
+    }
+    monkeypatch.setenv("ROUTEBENCH_TEST_ENDPOINT", "http://localhost")
+    unavailable = asyncio.run(runner.run_models(protocol, tmp_path, "mistral", probe_only=False))
+    assert unavailable == 2
+    assert len(calls) == 3  # One synthetic probe, then the original call and its one recovery.
+    stage = tmp_path / "models/mistral/direct-A"
+    assert read_json(stage / "unavailable.json")["unattempted_cases"] == ["second"]
+    assert not (stage / "second").exists()

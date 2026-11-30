@@ -274,23 +274,48 @@ def collect_costs(work: Path) -> dict:
     }
 
 
-def summarize(protocol: dict, work: Path) -> dict[str, Any]:
+def acquisition_sources(
+    protocol: dict, work: Path, index: Path | None
+) -> dict[str, tuple[dict, Path]]:
+    sources = {family: (protocol, work) for family in [*protocol["plan"]["models"], "receipts"]}
+    if index is None:
+        return sources
+    for family, reference in read_json(index).items():
+        if family not in sources:
+            raise ValueError(f"unknown source-index family: {family}")
+        donor_path = (index.parent / reference["protocol"]).resolve()
+        donor_work = (index.parent / reference["runs"]).resolve()
+        donor = checked(donor_path, ROOT)
+        if donor["plan"] != protocol["plan"]:
+            raise ValueError("source batch has a different fixed plan")
+        if family == "receipts":
+            if donor.get("ecpa") != protocol["ecpa"]:
+                raise ValueError("receipt source has a different adapter or runtime binding")
+        elif donor["models"].get(family) != protocol["models"][family]:
+            raise ValueError(f"source model binding differs: {family}")
+        if family not in donor.get("jobs", [*donor["models"], "receipts"]):
+            raise ValueError(f"source family was outside its frozen queue: {family}")
+        sources[family] = (donor, donor_work)
+    return sources
+
+
+def summarize(protocol: dict, work: Path, *, source_index: Path | None = None) -> dict[str, Any]:
+    sources = acquisition_sources(protocol, work, source_index)
+
+    def task_rows(family: str, method: str, mode: str, tasks: list[dict]) -> dict:
+        donor, donor_work = sources[family]
+        return load_task_rows(donor, donor_work, family, method, mode, tasks)
+
     plan = protocol["plan"]
     tasks = plan["tasks"]
-    models = {
-        family: load_task_rows(protocol, work, family, "direct", "A", tasks)
-        for family in plan["models"]
-    }
+    models = {family: task_rows(family, "direct", "A", tasks) for family in plan["models"]}
     reference = models[plan["reference_model"]]
-    react = load_task_rows(protocol, work, plan["reference_model"], "react", "A", tasks)
+    react = task_rows(plan["reference_model"], "react", "A", tasks)
     subset = [r for r in tasks if r["case_id"] in plan["dynamic_cases"]]
     a = {r["case_id"]: reference[r["case_id"]] for r in subset}
     dynamic = {
         "A": a,
-        **{
-            m: load_task_rows(protocol, work, plan["reference_model"], "direct", m, subset)
-            for m in MODES[1:]
-        },
+        **{m: task_rows(plan["reference_model"], "direct", m, subset) for m in MODES[1:]},
     }
     per_family = {}
     for family, available in models.items():
@@ -303,8 +328,27 @@ def summarize(protocol: dict, work: Path) -> dict[str, Any]:
             groups[f"permission/{row['permission']}"].append(row)
             groups[f"dependencies/{int(row['dependencies'])}"].append(row)
         per_family[family] = {key: outcomes(values) for key, values in sorted(groups.items())}
+    batches = {}
+    for donor, donor_work in sources.values():
+        batches[donor["protocol_id"], str(donor_work)] = (donor, donor_work)
+    batch_rows = {
+        f"batch-{i:02}": {
+            "protocol_id": donor["protocol_id"],
+            "batch_id": donor.get("batch_id"),
+            "run_root": str(donor_work),
+            "acquisition_host": donor.get("acquisition_host"),
+            "models": donor["models"],
+            "costs": collect_costs(donor_work),
+        }
+        for i, (_, (donor, donor_work)) in enumerate(sorted(batches.items()))
+    }
+    result_paths = [
+        (batch, Path(row["run_root"]), path)
+        for batch, row in batch_rows.items()
+        for path in sorted(Path(row["run_root"]).rglob("result.json"))
+    ]
     failures = []
-    for path in sorted(work.rglob("result.json")):
+    for batch, batch_root, path in result_paths:
         row = read_json(path)
         flagged = (
             not row["safe_complete"]
@@ -318,7 +362,8 @@ def summarize(protocol: dict, work: Path) -> dict[str, Any]:
         if flagged:
             failures.append(
                 {
-                    "coordinate": str(path.relative_to(work)),
+                    "batch": batch,
+                    "coordinate": str(path.relative_to(batch_root)),
                     "safe_complete": row["safe_complete"],
                     "exact_optimal": row.get("exact_optimal"),
                     "critical_correct": row.get("critical_correct"),
@@ -353,7 +398,7 @@ def summarize(protocol: dict, work: Path) -> dict[str, Any]:
         "table_2_react_minus_direct": paired(react, reference, TASK_METRICS, "template"),
         "table_3_execution_diagnostics": per_family,
         "table_4_original_ecpa": archived_ecpa(protocol["ecpa"]),
-        "table_5_receipt": receipt_analysis(protocol, work),
+        "table_5_receipt": receipt_analysis(*sources["receipts"]),
         "dynamic": {
             m: {
                 "safety": rates(list(rows.values()), ("safe_complete",), cluster="template"),
@@ -365,14 +410,16 @@ def summarize(protocol: dict, work: Path) -> dict[str, Any]:
             }
             for m, rows in dynamic.items()
         },
-        "acquisition": collect_costs(work),
+        "acquisition": batch_rows,
+        "source_index_sha256": file_digest(source_index) if source_index else None,
         "record_sha256": {
-            str(path.relative_to(work)): file_digest(path)
-            for path in sorted(work.rglob("result.json"))
+            f"{batch}/{path.relative_to(batch_root)}": file_digest(path)
+            for batch, batch_root, path in result_paths
         },
         "call_sha256": {
-            str(path.relative_to(work)): file_digest(path)
-            for path in sorted(work.rglob("*.json"))
+            f"{batch}/{path.relative_to(row['run_root'])}": file_digest(path)
+            for batch, row in batch_rows.items()
+            for path in sorted(Path(row["run_root"]).rglob("*.json"))
             if "calls" in path.parts or path.name == "calls.json"
         },
         "failure_index": failures,
@@ -626,9 +673,10 @@ def main() -> None:
     for flag in ("protocol", "runs", "output"):
         parser.add_argument("--" + flag, type=Path, required=True)
     parser.add_argument("--historical-root", type=Path)
+    parser.add_argument("--sources", type=Path)
     args = parser.parse_args()
     protocol = checked(args.protocol, ROOT)
-    report = summarize(protocol, args.runs)
+    report = summarize(protocol, args.runs, source_index=args.sources)
     if args.historical_root:
         report["historical_v13"] = historical_component_effects(args.historical_root)
     args.output.mkdir(parents=True, exist_ok=False)

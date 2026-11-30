@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import platform
 import sys
 from collections import defaultdict
 from importlib.metadata import version
@@ -45,6 +46,16 @@ RUNTIME_PACKAGES = ("torch", "transformers", "vllm", "peft", "numpy", "httpx", "
 
 def runtime_versions() -> dict[str, Any]:
     return {"python": sys.version, "packages": {name: version(name) for name in RUNTIME_PACKAGES}}
+
+
+def acquisition_host() -> dict[str, Any]:
+    return {
+        "hostname": platform.node(),
+        "platform": platform.platform(),
+        "processor": platform.processor(),
+        "python": sys.version,
+        "httpx": version("httpx"),
+    }
 
 
 def seal(body: dict[str, Any]) -> dict[str, Any]:
@@ -145,16 +156,28 @@ def api_endpoint(model: dict[str, Any]) -> str:
     return raw
 
 
-def model_bindings(path: Path, *, cpu_only: bool = False) -> dict[str, Any]:
+def model_bindings(
+    path: Path, *, cpu_only: bool = False, families: set[str] | None = None
+) -> dict[str, Any]:
     raw = yaml.safe_load(path.read_text())
     models = raw["models"]
     if set(models) != FAMILIES:
         raise ValueError("configure exactly the ten agreed model families")
+    if families is not None:
+        if not families or not families <= FAMILIES:
+            raise ValueError("requested model families must be a nonempty subset of the roster")
+        models = {name: spec for name, spec in models.items() if name in families}
     result = {}
     gaps = []
     for family, spec in models.items():
         if not spec.get("model") or not spec.get("revision"):
             gaps.append(f"{family}: model and exact revision required")
+        timeout = spec.get("request_timeout_seconds", 120)
+        if type(timeout) not in (int, float) or not 0 < timeout <= 600:
+            gaps.append(f"{family}: request timeout must be between 0 and 600 seconds")
+        gap = spec.get("minimum_request_gap_seconds", 0)
+        if type(gap) not in (int, float) or not 0 <= gap <= 60:
+            gaps.append(f"{family}: request gap must be between 0 and 60 seconds")
         if "local" in spec:
             binding = ServerBinding.model_validate(spec["local"])
             snapshot = Path(spec.get("model", ""))

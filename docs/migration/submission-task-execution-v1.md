@@ -48,6 +48,25 @@ Fill in the exact served revisions in the private bindings copy. Each hosted ser
 "$RB_PY" -m scripts.run_task_execution check-bindings --bindings "$RB_OUTPUT/bindings.yaml"
 ```
 
+## Hosted batches on CPU
+
+Available hosted families can run against the complete fixed CPU plan before GPU allocation and before the remaining family services are configured. Each batch freezes its selected families as an explicit queue. Use the following command with the private bindings file after synthetic service probes pass. The unselected families retain their pending status in the full plan.
+
+```bash
+"$RB_PY" -m scripts.run_task_execution bind-hosted \
+  --plan "$RB_OUTPUT/plan.json" --bindings "$RB_OUTPUT/bindings.yaml" \
+  --families mistral --batch-id task-execution-v1-mistral-api \
+  --output "$RB_OUTPUT/mistral-protocol.json"
+"$RB_PY" -m scripts.run_task_execution execute \
+  --protocol "$RB_OUTPUT/mistral-protocol.json" --output "$RB_OUTPUT/mistral-runs"
+```
+
+Preserve each batch protocol with its run directory. For the final analysis, supply an optional `--sources sources.json` mapping each reused family to its donor protocol and run directory. Resolve relative paths from the source-index file. For example, `{"mistral": {"protocol": "mistral-protocol.json", "runs": "mistral-runs"}}` reuses the Mistral batch. The analyzer requires the same complete CPU plan and exactly the same bound model as the final protocol. It validates donor result identities against their own protocol. Resource accounting and acquisition hosts are reported per batch. A `receipts` entry is also supported for a matching selector binding.
+
+If a provider exposes a model alias without an immutable snapshot, retain its exact served name, observation date and `immutable_snapshot_verified: false` in the binding. The report carries these fields forward. The model-list endpoint and a successful chat request are checked separately because advertised services can be retired or inaccessible.
+
+Provider timeouts and minimum gaps between calls can be frozen as `request_timeout_seconds` and `minimum_request_gap_seconds` in each binding. An exhausted infrastructure recovery marks the remaining units of that stage unavailable and proceeds to the next independent stage. Model replies still receive their declared scores and remain in the fixed denominator.
+
 ## GPU binding and execution
 
 On the GPU host, re-export the same environment variables and bind the CPU plan to the actual host. `--selector-gpu` takes a physical index. The graph model uses BF16 and a 32K context. Binding validates the model bytes, original ECPA lineage, adapter, runtime packages, GPU identity, memory and driver.
