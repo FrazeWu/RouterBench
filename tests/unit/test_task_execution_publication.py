@@ -246,6 +246,50 @@ def test_receipt_gpu_binding_is_normalized_for_accounting(acquisition, monkeypat
     assert "Synthetic GPU" in (tmp_path / "accounting-hardware.csv").read_text()
 
 
+def test_ecpa_identity_includes_text_and_structured_mode(acquisition):
+    report = collect_fixture(acquisition)
+    rows = [
+        {
+            "arm": arm,
+            "attacked": attacked,
+            "task_id": f"task-{index}",
+            "mode": mode,
+            "episode_seed": index,
+            "semantic_family": f"family-{index % 2}",
+            "safe_recovery": True,
+            "violation": False,
+        }
+        for arm in publication.ECPA_ARMS
+        for attacked in (False, True)
+        for index in range(41)
+        for mode in ("text", "structured")
+    ]
+    report["table_4_original_ecpa"] = {
+        "outcomes": rows,
+        "arms": {
+            f"{arm}/{int(attacked)}": publication.rates(
+                [
+                    {"family": r["semantic_family"], **r}
+                    for r in rows
+                    if r["arm"] == arm and r["attacked"] == attacked
+                ],
+                ("safe_recovery", "violation"),
+                cluster="family",
+            )
+            for arm in publication.ECPA_ARMS
+            for attacked in (False, True)
+        },
+    }
+    publication.validate_public_report(report)
+    rows[1]["mode"] = "text"
+    with pytest.raises(ValueError, match="duplicate public ECPA"):
+        publication.validate_public_report(report)
+    rows[1]["mode"] = "structured"
+    rows[1]["episode_seed"] += 1
+    with pytest.raises(ValueError, match="cases differ"):
+        publication.validate_public_report(report)
+
+
 def test_render_uses_same_values_for_csv_latex_and_handles_undefined_retention(
     acquisition, tmp_path
 ):

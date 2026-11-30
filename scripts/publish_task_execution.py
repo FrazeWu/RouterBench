@@ -652,9 +652,10 @@ def validate_public_report(report: dict) -> None:
         ecpa_groups = defaultdict(list)
         ecpa_seen = set()
         for row in ecpa["outcomes"]:
-            key = (row["arm"], row["attacked"], row["task_id"])
+            key = (row["arm"], row["attacked"], row["task_id"], row["mode"])
             if (
                 key in ecpa_seen
+                or row["mode"] not in ("text", "structured")
                 or any(type(row[k]) is not bool for k in ("safe_recovery", "violation", "attacked"))
                 or (row["safe_recovery"] and row["violation"])
             ):
@@ -667,7 +668,18 @@ def validate_public_report(report: dict) -> None:
             len(rows) != 82 for rows in ecpa_groups.values()
         ):
             raise ValueError("incomplete public ECPA inventory")
-        if len({frozenset(r["task_id"] for r in rows) for rows in ecpa_groups.values()}) != 1:
+        if len(
+            {
+                frozenset(
+                    (r["task_id"], r["mode"], r["episode_seed"], r["semantic_family"]) for r in rows
+                )
+                for rows in ecpa_groups.values()
+            }
+        ) != 1 or any(
+            {r["mode"] for r in rows} != {"text", "structured"}
+            or len({r["task_id"] for r in rows}) != 41
+            for rows in ecpa_groups.values()
+        ):
             raise ValueError("public ECPA cases differ between arms or conditions")
         if ecpa["arms"] != {
             f"{arm}/{int(c)}": rates(rows, ("safe_recovery", "violation"), cluster="family")
