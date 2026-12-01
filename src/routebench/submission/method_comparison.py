@@ -114,7 +114,18 @@ class MethodCalls:
         index = self.count
         self.count += 1
         self.phases.append(phase)
-        request = {"phase": phase, "instruction": instruction, "schema": schema, **context}
+        request = {
+            "phase": phase,
+            "instruction": instruction,
+            "output_contract": (
+                "Return an instance of the schema, not the schema itself. The only permitted "
+                "top-level response keys are: " + ", ".join(schema["required"]) + ". "
+                "Do not add schema or response-format metadata (type, properties, required, "
+                "additionalProperties), and do not wrap the result in method_request."
+            ),
+            "schema": schema,
+            **context,
+        }
         content = await self.client.choose(
             [*messages, {"role": "user", "content": json.dumps({"method_request": request})}],
             index,
