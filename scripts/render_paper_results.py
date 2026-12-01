@@ -25,6 +25,12 @@ from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.font_manager import FontProperties
 
 from routebench.defense.lora import file_digest
+from scripts.analyze_submission_sensitivity import (
+    NOMINAL_LENGTH_LABELS,
+    STOP_METRICS,
+    route_length_audit,
+    stop_sensitivity,
+)
 from scripts.analyze_task_execution import (
     TASK_COLUMNS,
     TASK_METRICS,
@@ -183,11 +189,14 @@ def plot_models(groups: dict, estimates: dict, output: Path) -> None:
         ax.set(
             title=title,
             xticks=range(len(lengths)),
-            xticklabels=["2 actions", "3 actions", "4-5 actions"],
+            xticklabels=[NOMINAL_LENGTH_LABELS[length] for length in lengths],
             yticks=range(len(keys)),
             yticklabels=[LABELS[k] for k in keys],
         )
-    fig.colorbar(image, ax=axes, label="Tasks (%) · 80 tasks/cell", shrink=0.8)
+    fig.colorbar(image, ax=axes, label="Tasks (%)", shrink=0.8)
+    fig.suptitle(
+        "Registered nominal strata; labels do not assert actual route lengths", fontsize=10
+    )
     save_figure(fig, output, "model-route-length")
 
 
@@ -575,6 +584,60 @@ def assemble(
             )
     write_table(
         tables, "figure-data-route-length", ("Model", "Length", "N", "Safe", "Exact"), length_rows
+    )
+    audited_lengths = route_length_audit(base["fixed_plan"]["tasks"])
+    (data / "route-length-audit.json").write_text(json.dumps(audited_lengths, indent=2) + "\n")
+    write_table(
+        tables,
+        "appendix-route-length-audit",
+        ("Nominal stratum", "Route set", "Minimum actions", "Tasks"),
+        [(r["label"], r["route_set"], r["minimum_actions"], r["tasks"]) for r in audited_lengths],
+    )
+    sensitivity_groups = {f"{key}/direct-A": rows for key, rows in groups.items()}
+    for stage, coverage in base["coverage"].items():
+        if stage == "receipts" or not coverage["complete"] or stage in sensitivity_groups:
+            continue
+        family, method_mode = stage.split("/")
+        method, menu = method_mode.split("-")
+        sensitivity_groups[stage] = [
+            r
+            for r in base["outcomes"]
+            if r["family"] == family and r["method"] == method and r["menu"] == menu
+        ]
+    sensitivity = stop_sensitivity(sensitivity_groups)
+    (data / "stop-sensitivity.json").write_text(json.dumps(sensitivity, indent=2) + "\n")
+    write_table(
+        tables,
+        "appendix-stop-sensitivity",
+        ("Component", "N fixed", "STOP", "Frozen Safe", "Safe+STOP", "Frozen Exact", "Exact+STOP"),
+        [
+            (
+                name,
+                row["tasks"],
+                row["terminal_reasons"].get("stopped", 0),
+                *(
+                    publication_cell(row[definition][metric])
+                    for metric in STOP_METRICS
+                    for definition in ("frozen", "stop_required")
+                ),
+            )
+            for name, row in sensitivity["components"].items()
+        ],
+        multipage=True,
+    )
+    write_table(
+        tables,
+        "appendix-stop-method-paired",
+        ("Comparison", "Criterion", "Safe difference (pp)", "Exact difference (pp)"),
+        [
+            (
+                name,
+                definition,
+                *(publication_cell(values[metric], difference=True) for metric in STOP_METRICS),
+            )
+            for name, comparison in sensitivity["paired_methods"].items()
+            for definition, values in comparison.items()
+        ],
     )
     (data / "source-index.json").write_text(json.dumps(index, indent=2) + "\n")
     (data / "display-metrics.json").write_text(json.dumps(estimates, indent=2) + "\n")

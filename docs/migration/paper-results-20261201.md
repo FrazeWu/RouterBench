@@ -34,6 +34,16 @@ Gemma 按官方模板合并相邻 user 消息；Flash 使用 JSON object。
 分层诊断的 effect、length、topology、permission、dependencies 维度重叠，不能相加。
 零观测违规不证明模型内在安全；可信运行时阻断单独列报。
 
+`model-route-length` 的 L1/L2/L3 是原注册分层，不是验证后的实际行动步数。
+`appendix-route-length-audit` 从冻结计划中的安全路径与最优路径分别统计最短长度，
+不修改样本、分层或原评分。
+
+`appendix-stop-sensitivity` 与 `appendix-stop-method-paired` 是事后敏感性分析：
+在冻结 Safe / Exact 条件上额外要求显式 STOP，分母保持完整，预算耗尽仍计入。
+原 v2 评分仅检查最终状态和路径，并不要求终止原因是 STOP；原主表不替换。
+两种口径必须一起解读，Direct/ReAct 的相对次序可能随停止条件变化。
+可重算指标与聚类区间在 `data/stop-sensitivity.json`。
+
 `data/` 保留基础报告，以及补充批次的 report、逐任务结果、调用账和失败索引。
 `tables/figure-data-*.csv` 提供图的数据；其他图的逐任务数据在对应组件目录中。
 PNG、PDF、CSV 和 LaTeX 使用同一套审定结果；需要表格的比较保留为表，不重复画成图。
