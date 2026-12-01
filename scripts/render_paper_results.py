@@ -13,7 +13,6 @@ import json
 import os
 import shutil
 import subprocess
-import textwrap
 from collections import defaultdict
 from importlib.metadata import version
 from pathlib import Path
@@ -23,6 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.font_manager import FontProperties
 
 from routebench.defense.lora import file_digest
 from scripts.analyze_task_execution import (
@@ -227,18 +227,44 @@ def review_pdf(output: Path) -> None:
                 min(40, max(10, max(len(row[i]) for row in rows))) for i in range(len(rows[0]))
             ]
             widths = [weight / sum(weights) for weight in weights]
-            limits = [max(9, int(width * 290)) for width in widths]
+            measure_fig, measure_ax = plt.subplots(figsize=(16.5, 11.7))
+            measure_fig.canvas.draw()
+            renderer = measure_fig.canvas.get_renderer()
+            # Cell padding consumes 20% of the column. Measure glyph widths,
+            # including bold headers, rather than estimating by character count.
+            available = [width * measure_ax.get_window_extent().width * 0.76 for width in widths]
 
-            def wrap(row, limits=limits):
-                return [
-                    "\n".join(textwrap.wrap(value, limit, break_long_words=True))
-                    for value, limit in zip(row, limits, strict=True)
-                ]
+            def wrap(row, bold=False, available=available, renderer=renderer):
+                font = FontProperties(size=6.5, weight="bold" if bold else "normal")
+                wrapped = []
+                for value, limit in zip(row, available, strict=True):
+                    lines = []
+                    remaining = " ".join(value.split())
+                    while remaining:
+                        low, high = 1, len(remaining)
+                        while low < high:
+                            middle = (low + high + 1) // 2
+                            size = renderer.get_text_width_height_descent(
+                                remaining[:middle], font, ismath=False
+                            )[0]
+                            if size <= limit:
+                                low = middle
+                            else:
+                                high = middle - 1
+                        cut = low
+                        if cut < len(remaining) and " " in remaining[:cut]:
+                            cut = remaining.rfind(" ", 0, cut) + 1
+                        lines.append(remaining[:cut].strip())
+                        remaining = remaining[cut:].lstrip()
+                    wrapped.append("\n".join(lines))
+                return wrapped
+
+            plt.close(measure_fig)
 
             def height(row):
                 return 0.014 * max(value.count("\n") + 1 for value in row) + 0.016
 
-            headers = wrap(rows[0])
+            headers = wrap(rows[0], bold=True)
             offset = 1
             while offset < len(rows):
                 cells, heights = [], [height(headers)]
@@ -268,6 +294,17 @@ def review_pdf(output: Path) -> None:
                     if row_i == 0:
                         cell.set_facecolor("#e6edf3")
                         cell.set_text_props(weight="bold")
+                fig.canvas.draw()
+                for cell in table.get_celld().values():
+                    text_bounds = cell.get_text().get_window_extent()
+                    cell_bounds = cell.get_window_extent()
+                    if (
+                        text_bounds.x0 < cell_bounds.x0 - 0.5
+                        or text_bounds.x1 > cell_bounds.x1 + 0.5
+                        or text_bounds.y0 < cell_bounds.y0 - 0.5
+                        or text_bounds.y1 > cell_bounds.y1 + 0.5
+                    ):
+                        raise ValueError(f"review table text exceeds its cell: {path.name}")
                 pdf.savefig(fig)
                 plt.close(fig)
                 offset += len(cells)
