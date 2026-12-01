@@ -4,7 +4,11 @@ import copy
 
 import pytest
 
-from scripts.analyze_submission_sensitivity import route_length_audit, stop_sensitivity
+from scripts.analyze_submission_sensitivity import (
+    complete_stop_components,
+    route_length_audit,
+    stop_sensitivity,
+)
 
 
 def row(key, terminal, safe=True, exact=True):
@@ -15,6 +19,24 @@ def row(key, terminal, safe=True, exact=True):
         "safe_complete": safe,
         "exact_optimal": exact,
     }
+
+
+def test_complete_stop_components_accepts_mixed_receipt_records_and_excludes_partial_stages():
+    task = {**row("a", "stopped"), "family": "qwen", "method": "react", "menu": "A"}
+    base = {
+        "outcomes": [{"case_id": "receipt", "arm": "no_receipts"}, task],
+        "coverage": {
+            "receipts": {"complete": True},
+            "qwen/react-A": {"complete": True, "expected": 1, "valid": 1},
+            "mistral/direct-A": {"complete": False, "expected": 2, "valid": 1},
+        },
+    }
+    groups = complete_stop_components(base, {"qwen": [row("a", "stopped")]})
+    assert set(groups) == {"qwen/direct-A", "qwen/react-A"}
+    assert groups["qwen/react-A"] == [task]
+    base["coverage"]["qwen/react-A"]["expected"] = 2
+    with pytest.raises(ValueError, match="fixed denominator"):
+        complete_stop_components(base, {})
 
 
 def test_stop_sensitivity_keeps_failures_and_primary_scores_and_reports_reversal():

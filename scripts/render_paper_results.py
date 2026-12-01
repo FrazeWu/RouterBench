@@ -28,6 +28,7 @@ from routebench.defense.lora import file_digest
 from scripts.analyze_submission_sensitivity import (
     NOMINAL_LENGTH_LABELS,
     STOP_METRICS,
+    complete_stop_components,
     route_length_audit,
     stop_sensitivity,
 )
@@ -593,18 +594,7 @@ def assemble(
         ("Nominal stratum", "Route set", "Minimum actions", "Tasks"),
         [(r["label"], r["route_set"], r["minimum_actions"], r["tasks"]) for r in audited_lengths],
     )
-    sensitivity_groups = {f"{key}/direct-A": rows for key, rows in groups.items()}
-    for stage, coverage in base["coverage"].items():
-        if stage == "receipts" or not coverage["complete"] or stage in sensitivity_groups:
-            continue
-        family, method_mode = stage.split("/")
-        method, menu = method_mode.split("-")
-        sensitivity_groups[stage] = [
-            r
-            for r in base["outcomes"]
-            if r["family"] == family and r["method"] == method and r["menu"] == menu
-        ]
-    sensitivity = stop_sensitivity(sensitivity_groups)
+    sensitivity = stop_sensitivity(complete_stop_components(base, groups))
     (data / "stop-sensitivity.json").write_text(json.dumps(sensitivity, indent=2) + "\n")
     write_table(
         tables,

@@ -14,6 +14,27 @@ NOMINAL_LENGTH_LABELS = {
 }
 
 
+def complete_stop_components(base: dict, direct: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """Select complete task components from a report that also contains receipt records."""
+    groups = {f"{key}/direct-A": rows for key, rows in direct.items()}
+    for stage, coverage in base["coverage"].items():
+        if stage == "receipts" or not coverage["complete"] or stage in groups:
+            continue
+        family, method_mode = stage.split("/")
+        method, menu = method_mode.split("-")
+        rows = [
+            row
+            for row in base["outcomes"]
+            if row.get("family") == family
+            and row.get("method") == method
+            and row.get("menu") == menu
+        ]
+        if len(rows) != coverage["expected"] or coverage["valid"] != coverage["expected"]:
+            raise ValueError("STOP sensitivity component does not cover its fixed denominator")
+        groups[stage] = rows
+    return groups
+
+
 def stop_sensitivity(groups: dict[str, list[dict]]) -> dict:
     """Require explicit STOP as an additional criterion, without dropping failures."""
     result = {}
