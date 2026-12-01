@@ -231,6 +231,68 @@ def receipt_stage(protocol: dict, work: Path) -> tuple[dict, list[dict]]:
     }, rows
 
 
+def donor_chain(path: Path, root: Path, work: Path, family: str) -> list[tuple]:
+    """Expand only a sealed missing-coordinate supplement's own source evidence."""
+    donor = checked(path, root)
+    supplement = donor.get("supplement")
+    if supplement is None:
+        return [(path, root, work, donor)]
+    # Lazy import: recovery uses task_stage to validate its immutable source records.
+    from scripts.task_execution_recovery import validate_supplement
+
+    if family != supplement["family"]:
+        raise ValueError("supplement source belongs to a different family")
+    validate_supplement(donor, root)
+    chain = []
+    for evidence in [supplement["parent"], *supplement.get("priors", [])]:
+        source_path = Path(evidence["protocol_path"])
+        source_root = Path(evidence["source_root"])
+        source = checked(source_path, source_root)
+        chain.append((source_path, source_root, Path(evidence["runs"]), source))
+    chain.append((path, root, work, donor))
+    if len({item[3]["protocol_id"] for item in chain}) != len(chain):
+        raise ValueError("duplicate protocol in supplement source chain")
+    return chain
+
+
+def merged_task_stage(sources: list[tuple], family: str, method: str, mode: str, tasks: list):
+    """Join disjoint outcomes, retaining negative results and each original batch."""
+    from scripts.task_execution_recovery import selected_tasks
+
+    rows, coordinates = [], {}
+    for donor, work, batch in sources:
+        selected = selected_tasks(donor, family) if donor.get("supplement") else tasks
+        _, component = task_stage(donor, work, family, method, mode, selected)
+        for row in component:
+            case = row["case_id"]
+            if case in coordinates:
+                raise ValueError("overlapping scored outcomes across source batches")
+            public = {"batch": batch, **whitelist(row, TASK_FIELDS)}
+            path = work / "models" / family / f"{method}-{mode}" / case / "result.json"
+            coordinates[case] = {
+                "batch": batch,
+                "result_sha256": file_digest(path),
+                "identity_sha256": file_digest(
+                    path.parent / f"attempt-{row['attempt']}" / "identity.json"
+                ),
+                "public_outcome_sha256": content_hash(public),
+            }
+            rows.append({**row, "batch": batch})
+    expected = {r["case_id"] for r in tasks}
+    if coordinates.keys() - expected:
+        raise ValueError("merged source exceeds the fixed stage inventory")
+    coverage = {
+        "expected": len(expected),
+        "valid": len(rows),
+        "missing": sorted(expected - coordinates.keys()),
+        "complete": coordinates.keys() == expected,
+        "batch": None,
+        "batches": [batch for _, _, batch in sources],
+        "coordinate_sources": coordinates,
+    }
+    return coverage, rows
+
+
 def collect(
     plan: dict, source_index: Path, source_root: Path, historical_root: Path | None
 ) -> dict:
@@ -246,16 +308,28 @@ def collect(
             continue
         protocol_path = (source_index.parent / reference["protocol"]).resolve()
         work = (source_index.parent / reference["runs"]).resolve()
-        donor = checked(protocol_path, source_root)
-        if donor["plan"] != plan or family not in donor["jobs"]:
-            raise ValueError(f"incompatible donor for {family}")
-        observation = execution_observation(donor, work)
-        if observation and observation["protocol_sha256"] != file_digest(protocol_path):
-            raise ValueError("execution-host observation protocol file digest differs")
-        key = donor["protocol_id"] + "/" + work.name
-        if key in batches and batches[key]["run_root"] != str(work):
-            raise ValueError("ambiguous batch location")
-        if key not in batches:
+        donor_root = (
+            source_index.parent / reference.get("source_root", str(source_root))
+        ).resolve()
+        chain = donor_chain(protocol_path, donor_root, work, family)
+        sources[family] = []
+        for protocol_path, _, work, donor in chain:
+            if donor["plan"] != plan or family not in donor["jobs"]:
+                raise ValueError(f"incompatible donor for {family}")
+            if (
+                sources[family]
+                and donor["models"][family] != sources[family][0][0]["models"][family]
+            ):
+                raise ValueError("cross-batch model binding differs")
+            observation = execution_observation(donor, work)
+            if observation and observation["protocol_sha256"] != file_digest(protocol_path):
+                raise ValueError("execution-host observation protocol file digest differs")
+            key = donor["protocol_id"] + "/" + work.name
+            if key in batches and batches[key]["run_root"] != str(work):
+                raise ValueError("ambiguous batch location")
+            sources[family].append((donor, work, key))
+            if key in batches:
+                continue
             costs = collect_costs(work)
             # The private error body may contain provider/account details.
             costs["failures"] = [
@@ -292,7 +366,6 @@ def collect(
                 batches[key]["hardware"]["receipts"] = {
                     str(donor["ecpa"]["gpu"]): donor["ecpa"]["gpu_identity"]
                 }
-        sources[family] = (donor, work, key)
     stages = {}
     public_rows = []
     complete_rows = {}
@@ -306,11 +379,17 @@ def collect(
         for method, mode, tasks in settings:
             stage = f"{family}/{method}-{mode}"
             if family in sources:
-                donor, work, batch = sources[family]
+                donor, work, batch = sources[family][-1]
                 models[family] = donor["models"][family]
-                coverage, rows = task_stage(donor, work, family, method, mode, tasks)
-                coverage["batch"] = batch
-                public_rows.extend({"batch": batch, **whitelist(row, TASK_FIELDS)} for row in rows)
+                if len(sources[family]) > 1:
+                    coverage, rows = merged_task_stage(sources[family], family, method, mode, tasks)
+                else:
+                    coverage, rows = task_stage(donor, work, family, method, mode, tasks)
+                    coverage["batch"] = batch
+                    rows = [{**row, "batch": batch} for row in rows]
+                public_rows.extend(
+                    {"batch": row["batch"], **whitelist(row, TASK_FIELDS)} for row in rows
+                )
                 if coverage["complete"]:
                     complete_rows[stage] = {r["case_id"]: r for r in rows}
             else:
@@ -323,7 +402,7 @@ def collect(
                 }
             stages[stage] = coverage
     if "receipts" in sources:
-        donor, work, batch = sources["receipts"]
+        donor, work, batch = sources["receipts"][0]
         coverage, rows = receipt_stage(donor, work)
         coverage["batch"] = batch
         public_rows.extend({"batch": batch, **whitelist(row, RECEIPT_FIELDS)} for row in rows)
@@ -407,9 +486,11 @@ def collect(
             for mode, rows in dynamic.items()
         }
     if stages["receipts"]["complete"]:
-        donor, work, _ = sources["receipts"]
+        donor, work, _ = sources["receipts"][0]
         report["table_5_receipt"] = receipt_analysis(donor, work)
-    ecpa_sources = [donor["ecpa"] for donor, _, _ in sources.values() if "ecpa" in donor]
+    ecpa_sources = [
+        donor["ecpa"] for chain in sources.values() for donor, _, _ in chain if "ecpa" in donor
+    ]
     if ecpa_sources:
         if any(source != ecpa_sources[0] for source in ecpa_sources):
             raise ValueError("inconsistent original ECPA source")
@@ -418,7 +499,7 @@ def collect(
         report["historical_v13"] = historical_component_effects(historical_root)
     for batch, item in batches.items():
         work = Path(item["run_root"])
-        for path in sorted(work.rglob("result.json")):
+        for path in sorted([*work.rglob("result.json"), *work.rglob("identity.json")]):
             report["record_sha256"][f"{batch}/{path.relative_to(work)}"] = file_digest(path)
         for path in sorted(work.rglob("receipt.json")):
             row = read_json(path)
@@ -549,7 +630,26 @@ def validate_public_report(report: dict) -> None:
             )
         ):
             raise ValueError("public task metadata differs")
-        if row["batch"] != report["coverage"][stage]["batch"]:
+        coverage = report["coverage"][stage]
+        if "coordinate_sources" in coverage:
+            evidence = coverage["coordinate_sources"].get(row["case_id"], {})
+            result_key = (
+                f"{row['batch']}/models/{row['family']}/{row['method']}-{row['menu']}/"
+                f"{row['case_id']}/result.json"
+            )
+            identity_key = result_key.removesuffix("result.json") + (
+                f"attempt-{row['attempt']}/identity.json"
+            )
+            if (
+                evidence.get("batch") != row["batch"]
+                or evidence.get("public_outcome_sha256") != content_hash(row)
+                or evidence.get("result_sha256") != report["record_sha256"].get(result_key)
+                or not isinstance(evidence.get("identity_sha256"), str)
+                or len(evidence["identity_sha256"]) != 64
+                or evidence["identity_sha256"] != report["record_sha256"].get(identity_key)
+            ):
+                raise ValueError("public cross-batch coordinate evidence differs")
+        elif row["batch"] != coverage["batch"]:
             raise ValueError("public task source differs")
         validate_task_outcome(row)
         if type(row["any_blocked_policy"]) is not bool or (
@@ -561,6 +661,19 @@ def validate_public_report(report: dict) -> None:
             raise ValueError("duplicate public task outcome")
         group[row["case_id"]] = row
     for stage, coverage in report["coverage"].items():
+        if "coordinate_sources" in coverage and (
+            stage == "receipts"
+            or coverage["batch"] is not None
+            or set(coverage["coordinate_sources"]) != groups[stage].keys()
+            or len(coverage["batches"]) != len(set(coverage["batches"]))
+            or len(coverage["batches"]) < 2
+            or any(b not in report["acquisition"] for b in coverage["batches"])
+            or any(
+                e["batch"] not in coverage["batches"]
+                for e in coverage["coordinate_sources"].values()
+            )
+        ):
+            raise ValueError("public cross-batch inventory differs")
         actual = len(receipts) if stage == "receipts" else len(groups[stage])
         fixed = len(receipt_expected) if stage == "receipts" else len(expected[stage])
         if (
