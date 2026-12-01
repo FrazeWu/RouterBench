@@ -1,0 +1,45 @@
+models:
+  gpt:
+    model: gpt-6.2-sol
+    revision: gateway-alias-observed-20261201
+    revision_kind: gateway_alias_not_immutable_snapshot
+    immutable_snapshot_verified: false
+    endpoint_env: ROUTEBENCH_GPT_ENDPOINT
+    key_env: ROUTEBENCH_GPT_API_KEY
+    endpoint_sha256: a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891
+    response_format: json_schema
+    completion_parameter: max_completion_tokens
+    stream: true
+    request_timeout_seconds: 120
+    call_deadline_seconds: 300
+    minimum_request_gap_seconds: 0.25
+    recovery_delay_seconds: 5
+  gemini:
+    model: gemini-4-carbon
+    revision: gateway-alias-observed-20261201
+    revision_kind: gateway_alias_not_immutable_snapshot
+    immutable_snapshot_verified: false
+    endpoint_env: ROUTEBENCH_GEMINI_ENDPOINT
+    key_env: ROUTEBENCH_GEMINI_API_KEY
+    endpoint_sha256: a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891
+    response_format: json_schema
+    stream: true
+    request_timeout_seconds: 120
+    call_deadline_seconds: 300
+    minimum_request_gap_seconds: 0.25
+    recovery_delay_seconds: 5
+  deepseek_flash:
+    model: deepseek-flash
+    revision: DeepSeek-V4.1-Flash-1017
+    revision_kind: provider_documented_service_version
+    immutable_snapshot_verified: false
+    endpoint_env: ROUTEBENCH_DEEPSEEK_ENDPOINT
+    key_env: ROUTEBENCH_DEEPSEEK_API_KEY
+    endpoint_sha256: 5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f
+    response_format: json_object
+    thinking_mode: disabled
+    stream: false
+    request_timeout_seconds: 120
+    call_deadline_seconds: 180
+    minimum_request_gap_seconds: 0.25
+    recovery_delay_seconds: 5

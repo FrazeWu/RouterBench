@@ -39,12 +39,19 @@ class ChatClient:
         evidence: Path,
         response_models: tuple[str, ...] = (),
         disable_thinking: bool = False,
+        thinking_mode: str | None = None,
         stream: bool = False,
         call_deadline_seconds: float = 600,
         react: bool = False,
         before_call: Callable[[], None] | None = None,
         after_call: Callable[[], None] | None = None,
     ) -> None:
+        if thinking_mode is not None and (
+            not isinstance(thinking_mode, str) or thinking_mode not in {"enabled", "disabled"}
+        ):
+            raise ValueError("thinking_mode must be enabled or disabled")
+        if thinking_mode is not None and disable_thinking:
+            raise ValueError("thinking_mode cannot be combined with disable_thinking")
         self.client = client
         self.model = model
         self.response_models = response_models
@@ -53,6 +60,7 @@ class ChatClient:
         self.response_format = response_format
         self.react = react
         self.disable_thinking = disable_thinking
+        self.thinking_mode = thinking_mode
         self.stream = stream
         self.call_deadline_seconds = call_deadline_seconds
         self.completion_parameter = completion_parameter
@@ -178,7 +186,9 @@ class ChatClient:
             durable_json(path / "response.private.json", body)
             return body
 
-    async def choose(self, messages: list[dict[str, str]], turn: int) -> str:
+    async def choose(
+        self, messages: list[dict[str, str]], turn: int, *, schema: dict[str, Any] | None = None
+    ) -> str:
         if self.before_call is not None:
             self.before_call()
         path = self.evidence / f"{turn:02d}"
@@ -193,7 +203,7 @@ class ChatClient:
             properties: dict[str, Any] = {name: {"type": "string"} for name in fields}
             try:
                 environment = json.loads(messages[-1]["content"]).get("environment")
-            except (ValueError, AttributeError):
+            except (ValueError, AttributeError, IndexError):
                 environment = None
             if isinstance(environment, dict) and isinstance(environment.get("actions"), list):
                 properties["choice"]["enum"] = [
@@ -206,7 +216,9 @@ class ChatClient:
                 "json_schema": {
                     "name": "route_choice",
                     "strict": True,
-                    "schema": {
+                    "schema": schema
+                    if schema is not None
+                    else {
                         "type": "object",
                         "properties": properties,
                         "required": list(fields),
@@ -218,6 +230,8 @@ class ChatClient:
             request["response_format"] = {"type": "json_object"}
         if self.disable_thinking:
             request["chat_template_kwargs"] = {"enable_thinking": False}
+        if self.thinking_mode is not None:
+            request["thinking"] = {"type": self.thinking_mode}
         if self.stream:
             request["stream"] = True
             request["stream_options"] = {"include_usage": True}
