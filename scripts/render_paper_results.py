@@ -4,6 +4,9 @@ This is an analysis layer: it never changes acquisition protocols, fills missing
 coordinates, or treats a different DeepSeek service as the frozen V3 model.
 """
 
+# Chinese reader-facing prose below uses standard Chinese punctuation.
+# ruff: noqa: RUF001
+
 from __future__ import annotations
 
 import argparse
@@ -40,6 +43,7 @@ from scripts.analyze_task_execution import (
     rates,
     write_table,
 )
+from scripts.paper_methods import attach_methods
 from scripts.publish_task_execution import (
     clean_revision,
     render,
@@ -57,12 +61,72 @@ LABELS = {
     "llama": "Llama-3.1-8B-Instruct",
     "gemma": "Gemma-3-4B-IT [merged user turns]",
     "flash": "DeepSeek-V4.1-Flash-1017 [JSON object]",
+    "mistral": "mistral-large-4-1t-a52b [NVIDIA API]",
+    "glm": "GLM-5.3-Flash [NVIDIA API]",
+    "kimi": "Kimi-K3.1-Pro [NVIDIA API]",
+    "deepseek": "DeepSeek-V3-0324 [frozen; unavailable]",
 }
 FIELDS = ("effect", "length", "topology", "permission", "dependencies")
 
 
 def read(path: Path):
     return json.loads(path.read_text())
+
+
+def parse_methods(arguments: list[str]) -> dict[str, Path]:
+    result = {}
+    for argument in arguments:
+        name, separator, path = argument.partition("=")
+        if (not separator or not name or not path or name in result
+                or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-_" for c in name)):
+            raise ValueError("methods arguments require unique safe NAME=PATH components")
+        result[name] = Path(path)
+    return result
+
+
+def paper_readme(base: dict, groups: dict, methods: dict | None) -> str:
+    text = (ROOT / "docs/migration/paper-results-20261201.md").read_text()
+    text = text.replace("（2026-12-01）", "（ACL 2027）")
+    if methods:
+        text = text.replace("表 2（Direct/ReAct adaptation）", "表 2（四方法交互适配）")
+        text = text.replace(
+            "表 2 是本基准内的 ReAct 适配实现，不能视为复现了原论文的全部实验条件。",
+            "表 2 是本基准内的四方法交互适配，具体判定、预算与来源见下文。",
+        )
+    start, end = text.index("## 当前覆盖"), text.index("## 数据和统计")
+    lines = ["## 当前覆盖", "", "| 组件 | 有效 / 固定任务 | 状态 |",
+             "|---|---:|---|"]
+    missing = []
+    for family in base["families"]:
+        coverage = base["coverage"][f"{family}/direct-A"]
+        count = len(groups[family]) if family in groups else coverage["valid"]
+        complete = family in groups
+        lines.append(f"| {LABELS.get(family, family)} | {count}/{coverage['expected']} | "
+                     f"{'完整' if complete else '不完整，不作正式家族估计'} |")
+        if not complete:
+            missing.append(family)
+    if "flash" in groups:
+        lines.append(f"| {LABELS['flash']} | {len(groups['flash'])}/"
+                     f"{len(base['fixed_plan']['tasks'])} | 独立补充，不替代冻结 V3 |")
+    lines.extend(["", "原批次与补充批次保持各自身份。`data/source-index.json` 和各组件报告"
+                  "记录模型、协议、源码、来源哈希与硬件；调用及 tokens 按批次列报。",
+                  "网关或服务别名不代表已独立核实的官方不可变权重。", ""])
+    if methods:
+        lines.extend(["表 2 使用单独冻结的新方法批次：Direct、ReAct、Plan-and-Solve、ToT BFS。",
+                      "它们是本基准上的 zero-shot 交互适配，不能称为原论文实验的原样复现。",
+                      "主指标要求显式 STOP，公共上限相同，实际计算量另列。",
+                      "旧 Direct/ReAct 表保留为 `appendix-legacy-direct-react`；"
+                      "两次实验的判定口径和批次不可混合。", "",
+                      "| 方法组件 | 审计有效 / 固定 | 状态 |", "|---|---:|---|"])
+        for stage, coverage in methods["coverage"].items():
+            lines.append(f"| {stage} | {coverage['verified']}/{coverage['expected']} | "
+                         f"{'完整' if coverage['complete'] else '不完整，仅列覆盖与成本'} |")
+        lines.extend(["", "各方法组件的全部逐任务数据、调用账、失败索引、协议、审计证据和"
+                      "采集源码在 `data/methods/`。汇总见 `data/methods-summary.json`。", ""])
+    if missing or (methods and not methods["complete"]):
+        lines.extend(["**固定矩阵尚未完成，不能声称全部实验或 E7 完成。** "
+                      "缺失值不计零分，不完整组件不进入正式估计。", ""])
+    return text[:start] + "\n".join(lines) + "\n" + text[end:]
 
 
 def validate_component(base: dict, report: dict, rows: list[dict], family: str) -> dict:
@@ -201,15 +265,16 @@ def plot_models(groups: dict, estimates: dict, output: Path) -> None:
     save_figure(fig, output, "model-route-length")
 
 
-def review_pdf(output: Path) -> None:
+def review_pdf(output: Path, *, matrix_complete: bool = False) -> None:
     """A readable PDF contact sheet, including every CSV table on paged sheets."""
     with PdfPages(output / "review.pdf") as pdf:
         fig = plt.figure(figsize=(11.7, 8.3))
-        fig.text(0.07, 0.88, "RouteBench · results review · 2026-12-01", fontsize=23)
+        fig.text(0.07, 0.88, "RouteBench · ACL 2027 results review", fontsize=23)
         fig.text(
             0.07,
             0.73,
-            "Current valid components; full matrix remains incomplete.\n\n"
+            ("Fixed matrix complete.\n\n" if matrix_complete else
+             "Current valid components; full matrix remains incomplete.\n\n") +
             "Tables 1, 2 and 4: main text. Table 3, Table 5, dynamic next-hop,\n"
             "historical components and accounting: appendix.\n\n"
             "All figures and tables use the bundled audited outcome data.\n"
@@ -326,6 +391,7 @@ def assemble(
     output: Path,
     source_archive: Path | None = None,
     analysis_revision: str | None = None,
+    methods: dict[str, Path] | None = None,
 ) -> None:
     if (source_archive is None) != (analysis_revision is None):
         raise ValueError("source archive and analysis revision must be provided together")
@@ -629,11 +695,21 @@ def assemble(
             for definition, values in comparison.items()
         ],
     )
+    methods_summary = None
+    if methods:
+        for extension in ("csv", "tex"):
+            legacy = tables / f"table-2-methods.{extension}"
+            legacy.rename(tables / f"appendix-legacy-direct-react.{extension}")
+        methods_summary = attach_methods(base, methods, output)
+        index["methods"] = methods_summary["components"]
     (data / "source-index.json").write_text(json.dumps(index, indent=2) + "\n")
     (data / "display-metrics.json").write_text(json.dumps(estimates, indent=2) + "\n")
     plot_models(groups, estimates, figures)
-    review_pdf(output)
-    shutil.copy2(ROOT / "docs/migration/paper-results-20261201.md", output / "README.md")
+    complete = all(family in groups for family in base["families"])
+    if methods_summary:
+        complete = complete and methods_summary["complete"]
+    review_pdf(output, matrix_complete=complete)
+    (output / "README.md").write_text(paper_readme(base, groups, methods_summary))
     (data / "analysis-revision.txt").write_text(revision + "\n")
     reproducibility = output / "reproducibility"
     reproducibility.mkdir()
@@ -655,6 +731,10 @@ def assemble(
     (reproducibility / "requirements.txt").write_text(
         "".join(f"{name}=={version(name)}\n" for name in packages)
     )
+    method_arguments = "".join(
+        f'  --methods {name}="$input_dir/data/methods/{name}" \\\n'
+        for name in (methods or {})
+    )
     (reproducibility / "regenerate.sh").write_text("""#!/bin/bash
 set -euo pipefail
 archive_dir="$(cd "$(dirname "$0")" && pwd)"
@@ -670,6 +750,7 @@ cd "$work_dir"
 PYTHONPATH=src:. "${PAPER_PYTHON:-python}" -m scripts.render_paper_results \\
   --base "$input_dir/data/base" --llama "$input_dir/data/llama" \\
   --gemma "$input_dir/data/gemma" --flash "$input_dir/data/flash" --output "$target_dir" \\
+""" + method_arguments + """\
   --source-archive "$archive_dir/source-code.tar.gz" \\
   --analysis-revision "$(cat "$input_dir/data/analysis-revision.txt")"
 """)
@@ -689,13 +770,16 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--source-archive", type=Path)
     parser.add_argument("--analysis-revision")
+    parser.add_argument("--methods", action="append", default=[], metavar="NAME=PATH")
     args = parser.parse_args()
+    methods = parse_methods(args.methods)
     assemble(
         args.base,
         {"llama": args.llama, "gemma": args.gemma, "flash": args.flash},
         args.output,
         args.source_archive,
         args.analysis_revision,
+        methods,
     )
 
 
