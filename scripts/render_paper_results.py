@@ -84,6 +84,19 @@ def parse_methods(arguments: list[str]) -> dict[str, Path]:
     return result
 
 
+def parse_method_families(arguments: list[str]) -> dict[str, list[str]]:
+    result = {}
+    for argument in arguments:
+        name, separator, value = argument.partition("=")
+        families = value.split(",")
+        if (not separator or name in result or len(families) != len(set(families))
+                or any(not item or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-_"
+                                      for c in item) for item in (name, *families))):
+            raise ValueError("methods family selections require unique NAME=FAMILY[,FAMILY]")
+        result[name] = families
+    return result
+
+
 def paper_readme(base: dict, groups: dict, methods: dict | None) -> str:
     text = (ROOT / "docs/migration/paper-results-20261201.md").read_text()
     text = text.replace("（2026-12-01）", "（ACL 2027）")
@@ -122,7 +135,13 @@ def paper_readme(base: dict, groups: dict, methods: dict | None) -> str:
             lines.append(f"| {stage} | {coverage['verified']}/{coverage['expected']} | "
                          f"{'完整' if coverage['complete'] else '不完整，仅列覆盖与成本'} |")
         lines.extend(["", "各方法组件的全部逐任务数据、调用账、失败索引、协议、审计证据和"
-                      "采集源码在 `data/methods/`。汇总见 `data/methods-summary.json`。", ""])
+                      "采集源码在 `data/methods/`。汇总见 `data/methods-summary.json`。",
+                      "跨批补测逐条保留原始来源；采集源码和客户端硬件分别列于 "
+                      "`appendix-methods-acquisition-sources`，各批全部尝试的成本列于 "
+                      "`appendix-methods-batch-accounting`。主表与图使用相同的审计结果。", ""])
+        for name, component in methods.get("components", {}).items():
+            lines.append(f"展示来源 `{name}`：{', '.join(component['included_families'])}；"
+                         "完整原始审计组件保留在压缩包内。")
     if missing or (methods and not methods["complete"]):
         lines.extend(["**固定矩阵尚未完成，不能声称全部实验或 E7 完成。** "
                       "缺失值不计零分，不完整组件不进入正式估计。", ""])
@@ -392,9 +411,12 @@ def assemble(
     source_archive: Path | None = None,
     analysis_revision: str | None = None,
     methods: dict[str, Path] | None = None,
+    method_families: dict[str, list[str]] | None = None,
 ) -> None:
     if (source_archive is None) != (analysis_revision is None):
         raise ValueError("source archive and analysis revision must be provided together")
+    if method_families and not method_families.keys() <= (methods or {}).keys():
+        raise ValueError("methods family selection names an unknown component")
     revision = analysis_revision if source_archive else clean_revision(ROOT)
     base = read(base_path / "report.json")
     validate_public_report(base)
@@ -700,7 +722,7 @@ def assemble(
         for extension in ("csv", "tex"):
             legacy = tables / f"table-2-methods.{extension}"
             legacy.rename(tables / f"appendix-legacy-direct-react.{extension}")
-        methods_summary = attach_methods(base, methods, output)
+        methods_summary = attach_methods(base, methods, output, method_families)
         index["methods"] = methods_summary["components"]
     (data / "source-index.json").write_text(json.dumps(index, indent=2) + "\n")
     (data / "display-metrics.json").write_text(json.dumps(estimates, indent=2) + "\n")
@@ -734,6 +756,10 @@ def assemble(
     method_arguments = "".join(
         f'  --methods {name}="$input_dir/data/methods/{name}" \\\n'
         for name in (methods or {})
+    )
+    method_arguments += "".join(
+        f'  --methods-families {name}={",".join(families)} \\\n'
+        for name, families in (method_families or {}).items()
     )
     (reproducibility / "regenerate.sh").write_text("""#!/bin/bash
 set -euo pipefail
@@ -771,6 +797,8 @@ def main() -> None:
     parser.add_argument("--source-archive", type=Path)
     parser.add_argument("--analysis-revision")
     parser.add_argument("--methods", action="append", default=[], metavar="NAME=PATH")
+    parser.add_argument("--methods-families", action="append", default=[],
+                        metavar="NAME=FAMILY[,FAMILY]")
     args = parser.parse_args()
     methods = parse_methods(args.methods)
     assemble(
@@ -780,6 +808,7 @@ def main() -> None:
         args.source_archive,
         args.analysis_revision,
         methods,
+        parse_method_families(args.methods_families),
     )
 
 
