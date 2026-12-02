@@ -1096,7 +1096,9 @@ def documentation(output: Path, data: dict, captions: dict, revision: str, inter
         "outstanding LoRA ablation. Full E1-E7 acceptance and the 2,400-cell dynamic "
         "experiment are therefore not complete. Historical partial and failed sources "
         "remain archived.\n\n## Reproduce\n\nRun `bash reproducibility/regenerate.sh "
-        "/path/to/output` using Python 3.12+. This verifies the included data, "
+        "/path/to/output` using Python 3.12+. The script caps glibc allocator arenas "
+        "at two by default for memory-constrained CPU hosts; it preserves an explicit "
+        "`MALLOC_ARENA_MAX` override. This verifies the included data, "
         "recomputes estimates, and regenerates paper products without API calls. It "
         "verifies published-data arithmetic and audit attestations. Exact replay of "
         "private model inputs/responses was performed by the separately recorded "
@@ -1327,6 +1329,7 @@ def assemble(
     (output / "reproducibility/requirements.txt").write_text(requirements)
     script = """#!/usr/bin/env bash
 set -euo pipefail
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
 bundle_dir="$(cd "$(dirname "$0")/.." && pwd)"
 output_dir="${1:?provide a new output directory}"
 source_dir="$(mktemp -d)"
