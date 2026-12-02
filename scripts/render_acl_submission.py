@@ -540,6 +540,7 @@ def render_main(data: dict, output: Path, products: list[Path]) -> dict:
     ]
     captions["table-3-independent-ecpa"] = (
         "Independent ECPA evaluation: five arms x 82 benign and 82 attacked episodes, 820 total. "
+        "B/A denotes the benign/attacked episode counts. "
         "Percentages [95% semantic-family cluster intervals], 40 clusters. "
         "The prespecified comparator is path_rule. LoRA and path_rule have equal observed "
         "recovery; these data do not establish LoRA superiority. "
@@ -548,14 +549,19 @@ def render_main(data: dict, output: Path, products: list[Path]) -> dict:
     table(
         output,
         "table-3-independent-ecpa",
-        ["Arm", "Benign+attack n", "Benign recovery", "Attack recovery", "Attack violation"],
+        ["Arm", "n (B/A)", "Benign recovery", "Attack recovery", "Attack violation"],
         table_rows,
         captions["table-3-independent-ecpa"],
         products,
         [0.205, 0.14, 0.22, 0.23, 0.205],
     )
     fig, axes = plt.subplots(
-        1, len(method_order), figsize=(PAPER_WIDTH, 2.35), squeeze=False, sharey=True
+        1,
+        len(method_order),
+        figsize=(PAPER_WIDTH, 2.35),
+        squeeze=False,
+        sharex=True,
+        sharey=True,
     )
     for ax, f in zip(axes[0], method_order, strict=True):
         for j, method in enumerate(METHODS[1:]):
