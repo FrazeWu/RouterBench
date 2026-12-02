@@ -15,10 +15,20 @@ An unexplained partial donor attempt blocks freezing until diagnosed.
 
 The new protocol records a distinct batch, revision, host, synthetic preflight,
 explicit queue, per-method expected new counts and cross-batch source index.
-Every method must pass an unscored synthetic preflight using exactly the original
-binding at the new clean checkpoint. There is at most one infrastructure recovery
+Every method with new queued coordinates must pass an unscored synthetic preflight
+using exactly the original binding at the new clean checkpoint. All four preflight
+outcomes, including failures for methods whose full donor results are retained,
+remain bound as evidence. An empty method queue neither executes nor requires a
+new behavioral success. There is at most one infrastructure recovery
 per new family-method stage; both attempts and all donor costs remain recorded.
 Scored refusals, invalid output and exhausted budgets are never rerun.
+
+The supplement's `probe` command exercises the original method planners on an
+unscored read-observe-STOP task with `read_policy` and `stop` publicly displayed
+as controls. The donor probe omitted these controls from its displayed menu
+despite admitting them in its response schema. The synthetic policy explicitly
+permits that synthetic artifact read. Formal prompts, tasks, methods, transport
+and donor outcomes are unchanged. Earlier probe failures remain archived.
 
 `scripts/method_comparison_recovery.py freeze` seals the protocol, and `run`
 validates it before invoking the unchanged original durable runner. The runner's

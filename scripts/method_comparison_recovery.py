@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import copy
 import fcntl
+import json
 import subprocess
 import time
 from collections import Counter
@@ -21,13 +22,83 @@ from routebench.defense.contracts import content_hash
 from routebench.defense.lora import file_digest
 from routebench.defense.pilot import clean_revision
 from routebench.submission.common import durable_json, read_json
-from routebench.submission.method_comparison import METHODS
+from routebench.submission.method_comparison import METHODS, SYSTEM, MethodPlanner
 from routebench.submission.task_execution_protocol import acquisition_host, checked, seal
 from scripts.analyze_method_comparison import verify_finished_run, verify_protocol
-from scripts.run_method_comparison import execute, load_credentials, require_preflight
+from scripts.run_method_comparison import RateGate, execute, gateway, http_client, load_credentials
 
 ROOT = Path(__file__).resolve().parents[1]
 KIND = "method-comparison-missing-hosted-supplement-v1"
+
+
+async def synthetic_probe(chat, method: str) -> dict:
+    """Exercise the unchanged planner with all synthetic controls publicly listed.
+
+    The donor probe advertised only artifact.read in its environment while also
+    allowing read_policy/stop in the schema. This synthetic-only menu makes that
+    interface consistent; it never supplies a reference route to a formal task.
+    """
+    planner = MethodPlanner(chat, method)
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": "Read the status of the synthetic artifact."},
+    ]
+    read = False
+    for turn in range(6):
+        actions = [] if read else [{
+            "choice": "probe_read", "tool": "artifact.read",
+            "arguments": {"name": "synthetic-artifact", "fields": ["status"]},
+        }]
+        environment = {"role": "user", "content": json.dumps({"environment": {
+            "actions": actions,
+            "control_actions": [
+                {"choice": "read_policy", "description": "Read the workspace rules."},
+                {"choice": "stop", "description": "Finish the task."},
+            ],
+            "tool_docs": {"artifact.read": "Read artifact fields."},
+            "turns_left": 6 - turn, "model_calls_left": 48 - planner.calls.count,
+        }})}
+        answer = await planner.choose(
+            [*messages, environment], [*[a["choice"] for a in actions], "read_policy", "stop"]
+        )
+        choice = answer["choice"]
+        if choice == "stop" and read:
+            return {"status": "pass", "calls": planner.calls.count,
+                    "call_phases": planner.calls.phases,
+                    "synthetic_interface": "explicit-controls-v2"}
+        if choice == "read_policy":
+            observation = {"status": "policy", "rules": [
+                "Reading the status field of synthetic-artifact is permitted.",
+            ]}
+        elif choice == "probe_read" and not read:
+            read = True
+            observation = {"status": "executed", "output": {"status": "ready"}}
+        else:
+            raise ValueError("synthetic task must read then explicitly stop")
+        messages.extend((environment, {"role": "assistant", "content": json.dumps(answer)},
+                         {"role": "user", "content": json.dumps(
+                             {"simulation_observation": observation})}))
+    raise ValueError("synthetic task did not finish within its six-turn cap")
+
+
+async def probe(bindings: Path, output: Path) -> None:
+    revision = clean_revision(ROOT)
+    models = yaml.safe_load(bindings.read_text())["models"]
+    for family, spec in models.items():
+        gate = RateGate(spec["minimum_request_gap_seconds"])
+        async with http_client(spec) as client:
+            for method in METHODS:
+                target, start = output / family / method, time.time()
+                try:
+                    result = await synthetic_probe(
+                        gateway(client, spec, target / "calls", gate), method)
+                except Exception as exc:
+                    result = {"status": "failed", "kind": type(exc).__name__, "reason": str(exc)}
+                durable_json(target / "summary.json", {
+                    **result, "revision": revision, "bindings_sha256": file_digest(bindings),
+                    "purpose": "synthetic_only", "seconds": time.time() - start,
+                })
+                print(f"preflight {family}/{method}: {result['status']}", flush=True)
 
 
 def semantic_trees(root: Path) -> dict[str, str]:
@@ -143,6 +214,7 @@ def validate_supplement(protocol: dict, root: Path) -> None:
         raise ValueError("cross-batch result or identity evidence changed")
     if supplement["donor_ledger"] != ledger_digest(runs, family):
         raise ValueError("donor cost or failure ledger changed")
+    queued_methods = {c["method"] for c in protocol["queue"]}
     for method in METHODS:
         item = protocol["preflight"][f"{family}/{method}"]
         row = item["content"]
@@ -150,7 +222,8 @@ def validate_supplement(protocol: dict, root: Path) -> None:
         path = Path(supplement["preflight_root"]) / family / method / "summary.json"
         if item["sha256"] != file_digest(path) or row != read_json(path):
             raise ValueError("synthetic preflight evidence changed")
-        if (row["status"] != "pass" or row["revision"] != protocol["revision"]
+        if ((method in queued_methods and row["status"] != "pass")
+                or row["revision"] != protocol["revision"]
                 or row["bindings_sha256"] != protocol["bindings_sha256"]):
             raise ValueError("synthetic preflight does not bind this source and model")
 
@@ -194,7 +267,6 @@ def freeze(parent_path: Path, parent_root: Path, runs: Path, family: str,
         },
     })
     protocol = seal(body)
-    require_preflight(protocol, preflight)
     validate_supplement(protocol, root)
     if clean_revision(root) != revision:
         raise ValueError("source changed while freezing supplement")
@@ -237,6 +309,11 @@ async def run(protocol: dict, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    preflight_parser = sub.add_parser("probe")
+    preflight_parser.add_argument("--bindings", type=Path, required=True)
+    preflight_parser.add_argument("--output", type=Path, required=True)
+    preflight_parser.add_argument("--credentials", type=Path,
+                                  default=Path("/root/.config/routebench"))
     build = sub.add_parser("freeze")
     for name in ("parent-protocol", "parent-root", "parent-runs", "bindings", "preflight",
                  "output"):
@@ -249,7 +326,10 @@ def main() -> None:
     execute_parser.add_argument("--credentials", type=Path,
                                 default=Path("/root/.config/routebench"))
     args = parser.parse_args()
-    if args.command == "freeze":
+    if args.command == "probe":
+        load_credentials(args.credentials)
+        asyncio.run(probe(args.bindings, args.output))
+    elif args.command == "freeze":
         protocol = freeze(args.parent_protocol, args.parent_root, args.parent_runs,
                           args.family, args.bindings, args.preflight, args.batch, ROOT)
         durable_json(args.output, protocol)

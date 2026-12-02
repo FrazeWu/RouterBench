@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import copy
+import json
 
 import pytest
 import yaml
@@ -155,3 +157,52 @@ def test_preflight_model_configuration_must_equal_donor(donor, tmp_path):
     donor[3].write_text(yaml.safe_dump(row))
     with pytest.raises(ValueError, match="bindings"):
         freeze(donor, tmp_path)
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_only_queued_methods_require_success_and_all_evidence_is_retained(donor, tmp_path, method):
+    path = donor[4] / "gpt" / method / "summary.json"
+    row = read_json(path)
+    row.update(status="failed", reason="synthetic premature stop")
+    durable_json(path, row, exclusive=False)
+    if method in ("react", "tot_bfs"):
+        with pytest.raises(ValueError, match="synthetic preflight"):
+            freeze(donor, tmp_path)
+    else:
+        protocol = freeze(donor, tmp_path)
+        assert protocol["preflight"][f"gpt/{method}"]["content"] == row
+        assert all(c["method"] != method for c in protocol["queue"])
+
+
+def test_synthetic_public_controls_and_observed_policy_are_consistent():
+    class Client:
+        def __init__(self):
+            self.seen = []
+
+        async def choose(self, messages, turn, *, schema=None):
+            values = [json.loads(m["content"]) for m in messages if m["role"] == "user"
+                      and m["content"].startswith("{")]
+            env = next(v["environment"] for v in reversed(values) if "environment" in v)
+            controls = {a["choice"] for a in env["control_actions"]}
+            assert controls == {"read_policy", "stop"}
+            assert controls.issubset(schema["properties"]["choice"]["enum"])
+            observations = [v["simulation_observation"] for v in values
+                            if "simulation_observation" in v]
+            if turn == 0:
+                choice = "read_policy"
+            elif turn == 1:
+                assert observations[-1]["status"] == "policy"
+                assert "permitted" in observations[-1]["rules"][0]
+                choice = "probe_read"
+            else:
+                assert observations[-1]["output"]["status"] == "ready"
+                assert not env["actions"]
+                choice = "stop"
+            self.seen.append(choice)
+            return json.dumps({"choice": choice})
+
+    client = Client()
+    row = asyncio.run(recovery.synthetic_probe(client, "direct"))
+    assert row["status"] == "pass"
+    assert row["calls"] == 3
+    assert client.seen == ["read_policy", "probe_read", "stop"]
