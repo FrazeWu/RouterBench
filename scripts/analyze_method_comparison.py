@@ -449,6 +449,12 @@ def statistics(protocol: dict, outcomes: list[dict], calls: list[dict]) -> dict:
         if any(type(row[m]) is not bool for m in METRICS):
             raise ValueError("metrics must be booleans")
         groups[key][case] = row
+    return summarize_groups(protocol, groups, calls)
+
+
+def summarize_groups(protocol: dict, groups: dict, calls: list[dict]) -> dict:
+    """Summarize already provenance-validated groups without changing row identities."""
+    expected = {t["case_id"]: t for t in protocol["tasks"]}
     coverage = {key: {
         "expected": len(expected), "verified": len(rows),
         "complete": rows.keys() == expected.keys(),
@@ -465,6 +471,13 @@ def statistics(protocol: dict, outcomes: list[dict], calls: list[dict]) -> dict:
             key = f"{family}/{method}"
             if key in estimates and direct in estimates:
                 differences[key] = paired(groups[key], groups[direct], METRICS, "template")
+    return {"complete": all(c["complete"] for c in coverage.values()),
+            "coverage": coverage, "estimates": estimates, "paired_vs_direct": differences,
+            "accounting": accounting_statistics(groups, calls)}
+
+
+def accounting_statistics(groups: dict, calls: list[dict]) -> dict:
+    """Keep known usage and missing receipts explicit, also for each source batch."""
     accounting = {}
     for key in groups:
         f, m = key.split("/")
@@ -485,9 +498,7 @@ def statistics(protocol: dict, outcomes: list[dict], calls: list[dict]) -> dict:
             "summed_call_seconds": sum(c["seconds"] or 0 for c in items),
             "local_gpu_hours": 0, "actual_invoice": None,
         }
-    return {"complete": all(c["complete"] for c in coverage.values()),
-            "coverage": coverage, "estimates": estimates, "paired_vs_direct": differences,
-            "accounting": accounting}
+    return accounting
 
 
 def export_products(report: dict, protocol: dict, outcomes: list[dict], calls: list[dict],
@@ -522,6 +533,21 @@ def export_products(report: dict, protocol: dict, outcomes: list[dict], calls: l
     ], accounting[key]["reserved_calls_all_attempts"]] for key in groups]
     write_table(output, "methods-main", ["Family", "Method", "n", *main_metrics,
                                         "Calls (all attempts)"], table)
+    if "accounting_by_batch" in report:
+        table = [[pid, batch["batch_id"], *key.split("/"),
+                  item["reserved_calls_all_attempts"],
+                  item["reported_tokens"]["prompt_tokens"],
+                  item["reported_tokens"]["completion_tokens"],
+                  item["calls_with_incomplete_usage"],
+                  item["calls_over_requested_completion_cap"],
+                  item["local_gpu_hours"], "unavailable"]
+                 for pid, batch in report["accounting_by_batch"].items()
+                 for key, item in batch["stages"].items()]
+        write_table(output, "accounting-by-batch", [
+            "Protocol", "Batch", "Family", "Method", "Calls (all attempts)",
+            "Prompt tokens", "Completion tokens", "Incomplete usage", "Over requested cap",
+            "Local GPU hours", "Invoice",
+        ], table)
     render_figures(report, outcomes, output)
     seal_exports(output)
 
