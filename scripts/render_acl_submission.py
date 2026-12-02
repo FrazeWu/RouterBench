@@ -346,6 +346,24 @@ def batch_accounting(components: dict) -> dict:
             for c in rows(Path(component["source"]) / "calls.jsonl")
             if c["family"] in component["selected"]
         ]
+        # The original single-acquisition export omitted redundant call IDs.
+        # Bind those rows to its verified enclosing protocol only; a union or
+        # completion must retain each call's explicit acquisition identity.
+        if not component["completion"] and len(hosts) == 1:
+            for call in calls:
+                if (
+                    call.get("protocol_id", p["protocol_id"]) != p["protocol_id"]
+                    or call.get("batch_id", p["batch_id"]) != p["batch_id"]
+                ):
+                    raise ValueError("single-batch call acquisition identity differs")
+            calls = [
+                {"protocol_id": p["protocol_id"], "batch_id": p["batch_id"], **c}
+                for c in calls
+            ]
+        if any("protocol_id" not in c or "batch_id" not in c for c in calls):
+            raise ValueError("cross-batch call lacks acquisition identity")
+        if any(c["protocol_id"] not in hosts for c in calls):
+            raise ValueError("call references an unknown acquisition")
         for pid, bid in sorted({(c["protocol_id"], c["batch_id"]) for c in calls}):
             selected = [c for c in calls if (c["protocol_id"], c["batch_id"]) == (pid, bid)]
             groups = {f"{c['family']}/{c['method']}": {} for c in selected}

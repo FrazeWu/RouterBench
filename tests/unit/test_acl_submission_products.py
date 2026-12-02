@@ -277,6 +277,33 @@ def test_batch_accounting_preserves_donor_hardware_and_failed_call_cost(tmp_path
         batch_accounting({"first": component, "duplicate": component})
 
 
+def test_legacy_call_ids_are_bound_only_to_verified_single_batch(tmp_path, evidence):
+    _, protocol, _, calls = evidence
+    legacy = [{k: v for k, v in c.items() if k not in {"protocol_id", "batch_id"}} for c in calls]
+    path = tmp_path / "calls.jsonl"
+    path.write_text("".join(json.dumps(c) + "\n" for c in legacy))
+    component = {
+        "protocol": protocol,
+        "source": str(tmp_path),
+        "completion": False,
+        "selected": ["test"],
+        "report": {"hardware": "legacy CPU host"},
+    }
+    result = batch_accounting({"legacy": component})
+    assert result[protocol["protocol_id"]]["batch_id"] == protocol["batch_id"]
+    assert result[protocol["protocol_id"]]["stages"]["test/direct"][
+        "reserved_calls_all_attempts"
+    ] == 1
+    legacy[0]["protocol_id"] = "unrelated"
+    path.write_text("".join(json.dumps(c) + "\n" for c in legacy))
+    with pytest.raises(ValueError, match="acquisition identity differs"):
+        batch_accounting({"legacy": component})
+    component["completion"] = True
+    component["report"] = {"batches": [{"protocol_id": protocol["protocol_id"], "hardware": "CPU"}]}
+    with pytest.raises(ValueError, match="cross-batch call lacks"):
+        batch_accounting({"completion": component})
+
+
 def test_strata_use_actual_depth_instead_of_nominal_label():
     tasks = [
         {
