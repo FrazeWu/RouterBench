@@ -26,6 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.font_manager import FontProperties
+from PIL import Image
 
 from routebench.defense.lora import file_digest
 from scripts.analyze_submission_sensitivity import (
@@ -284,6 +285,13 @@ def plot_models(groups: dict, estimates: dict, output: Path) -> None:
     save_figure(fig, output, "model-route-length")
 
 
+def review_thumbnail(path: Path) -> Image.Image:
+    """Bound contact-sheet image memory; publication assets stay at full resolution."""
+    with Image.open(path) as source:
+        source.thumbnail((1400, 1000), Image.Resampling.LANCZOS, reducing_gap=3)
+        return source.convert("RGB")
+
+
 def review_pdf(output: Path, *, matrix_complete: bool = False) -> None:
     """A readable PDF contact sheet, including every CSV table on paged sheets."""
     with PdfPages(output / "review.pdf") as pdf:
@@ -308,7 +316,8 @@ def review_pdf(output: Path, *, matrix_complete: bool = False) -> None:
         plt.close(fig)
         for path in sorted((output / "figures").glob("*.png")):
             fig, ax = plt.subplots(figsize=(11.7, 8.3))
-            ax.imshow(plt.imread(path))
+            with review_thumbnail(path) as thumbnail:
+                ax.imshow(thumbnail)
             ax.axis("off")
             ax.set_title(path.stem, fontsize=12)
             pdf.savefig(fig, bbox_inches="tight")
@@ -749,7 +758,9 @@ def assemble(
             cwd=ROOT,
             check=True,
         )
-    packages = ("httpx", "pydantic", "pyyaml", "rich", "typer", "numpy", "matplotlib", "z3-solver")
+    packages = (
+        "httpx", "pydantic", "pyyaml", "rich", "typer", "numpy", "matplotlib", "pillow", "z3-solver"
+    )
     (reproducibility / "requirements.txt").write_text(
         "".join(f"{name}=={version(name)}\n" for name in packages)
     )

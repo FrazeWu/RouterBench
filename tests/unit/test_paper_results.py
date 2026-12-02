@@ -3,9 +3,25 @@ from __future__ import annotations
 import copy
 
 import pytest
+from PIL import Image
 
 from scripts.analyze_task_execution import TASK_METRICS, outcomes, rates
-from scripts.render_paper_results import validate_component
+from scripts.render_paper_results import review_thumbnail, validate_component
+
+
+@pytest.mark.parametrize("size", [(3600, 1800), (1000, 3200), (80, 40)])
+def test_review_thumbnail_bounds_memory_without_changing_publication_asset(tmp_path, size):
+    path = tmp_path / "publication.png"
+    with Image.new("RGBA", size, (42, 85, 127, 255)) as source:
+        source.save(path)
+    original = path.read_bytes()
+    with review_thumbnail(path) as thumbnail:
+        assert thumbnail.mode == "RGB"
+        assert thumbnail.width <= 1400 and thumbnail.height <= 1000
+        assert thumbnail.width <= size[0] and thumbnail.height <= size[1]
+        assert abs(thumbnail.width / thumbnail.height - size[0] / size[1]) < 0.01
+        assert thumbnail.getpixel((0, 0)) == (42, 85, 127)
+    assert path.read_bytes() == original
 
 
 @pytest.fixture
