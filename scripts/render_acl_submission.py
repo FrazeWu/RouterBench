@@ -399,6 +399,7 @@ def table(
     caption: str,
     products: list[Path],
     widths: list[float] | None = None,
+    note: str | None = None,
 ) -> None:
     """CSV, TeX, PNG and PDF all use the same already-formatted cell matrix."""
     with (output / "tables" / f"{name}.csv").open("w") as stream:
@@ -453,6 +454,8 @@ def table(
             item.visible_edges = "B"
             item.set_edgecolor("#222222")
             item.set_linewidth(0.7)
+    if note:
+        fig.text(0, -0.04, note, ha="left", va="top", fontsize=7)
     save(fig, output / "tables", name, products)
 
 
@@ -480,11 +483,13 @@ def render_main(data: dict, output: Path, products: list[Path]) -> dict:
     table(
         output,
         "table-1-families",
-        ["Model binding", "n", "Safe (%)", "Optimal (%)", "Violation (%)"],
+        ["Model binding", "n", "Safe goal (%)", "Optimal goal (%)", "Violation (%)"],
         table_rows,
         captions["table-1-families"],
         products,
         [0.25, 0.055, 0.235, 0.235, 0.225],
+        note="Safe goal: task completed with no policy violation; STOP is not required.\n"
+        "Cells: percentage [95% workflow-cluster interval]. Provider model aliases are unverified.",
     )
     method_order = [
         f
@@ -519,6 +524,8 @@ def render_main(data: dict, output: Path, products: list[Path]) -> dict:
         captions["table-2-methods"],
         products,
         [0.205, 0.16, 0.22, 0.22, 0.195],
+        note="Safe+STOP: safe goal completion followed by explicit STOP; 240 tasks per row.\n"
+        "Cells: percentage [95% workflow-cluster interval]. Scoring differs from Table 1.",
     )
     ecpa = data["base"]["table_4_original_ecpa"]
     arms = {
