@@ -45,6 +45,10 @@ def load_protocol(path: Path, *, model_key: str | None = None) -> dict[str, Any]
     for receipt in (protocol["migration_model_manifest"], *protocol["engineering_probes"].values()):
         if file_digest(Path(receipt["path"])) != receipt["sha256"]:
             raise ValueError("a frozen migration or engineering receipt changed")
+    if "independent_next_hop" in protocol:
+        receipt = protocol["independent_next_hop"]["parent"]
+        if file_digest(Path(receipt["path"])) != receipt["sha256"]:
+            raise ValueError("the independent next-hop parent provenance changed")
     adapter = protocol["seed29_adapter"]
     for name, key in (
         ("manifest.json", "manifest_sha256"),

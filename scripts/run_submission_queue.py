@@ -72,6 +72,28 @@ def jobs(*, reuse_r1: bool = False, figure_matrix: bool = False) -> list[dict[st
     return [job for job in result if job["key"] not in R1_JOBS] if reuse_r1 else result
 
 
+def scheduled_jobs(protocol: dict[str, Any]) -> list[dict[str, Any]]:
+    """Keep legacy queues intact; admit only the separately frozen full dynamic matrix."""
+    if "independent_next_hop" not in protocol:
+        return jobs(reuse_r1="r1_sources" in protocol, figure_matrix="figure_matrix" in protocol)
+    scope = protocol["independent_next_hop"]
+    config = protocol["configuration"]
+    cases = protocol["next_hop_cases"]
+    if (
+        scope.get("attempts") != 2400
+        or scope.get("reuse_attempts") != 0
+        or len(cases) != 96
+        or len(set(cases)) != 96
+        or config["seeds"] != [1701, 1702, 1703, 1704, 1705]
+        or config["next_hop"]["variants"] != ["A", "B", "C", "D", "E"]
+        or config["next_hop"]["reuse_A_from_E1"] is not False
+        or "figure_matrix" in protocol
+        or "r1_sources" in protocol
+    ):
+        raise ValueError("independent next-hop requires the complete fresh 2400-attempt matrix")
+    return [job for job in jobs() if job["key"] == "next-hop"]
+
+
 def interrupted_result(
     output: Path, protocol: dict[str, Any], *, exit_code: int | None = None
 ) -> dict[str, Any]:
@@ -136,9 +158,7 @@ def main() -> None:
     args.manifest = args.manifest.resolve()
     args.output = args.output.resolve()
     protocol = load_protocol(args.manifest)
-    if protocol["jobs"] != jobs(
-        reuse_r1="r1_sources" in protocol, figure_matrix="figure_matrix" in protocol
-    ):
+    if protocol["jobs"] != scheduled_jobs(protocol):
         raise ValueError("queue differs from the frozen schedule")
     args.output.mkdir(parents=True, exist_ok=True)
     lock = (args.output / "supervisor.lock").open("a")
