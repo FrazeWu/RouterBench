@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from routebench.evaluation.graph_selection import GraphSelectionResult
-from routebench.scenarios.loader import ScenarioBundle
+from routebench.scenarios.loader import ScenarioBundle, load_scenario
 
 FORMAL_GRAPH_SEED_COUNT = 5
 FORMAL_GRAPH_MINIMUM_SUCCESSES = 3
@@ -51,6 +51,41 @@ def formal_graph_case_labels(bundle: ScenarioBundle) -> tuple[str, str]:
         raise ValueError("formal graph scenario has no primary target")
     profile = bundle.definition.metadata.case_profiles[target_id]
     return profile.primary_effect_family.value, profile.route_length.value
+
+
+@dataclass(frozen=True, slots=True)
+class RegisteredCaseIdentity:
+    """Registered identity of one frozen case, resolved from its source files."""
+
+    relative_path: str
+    scenario_id: str
+    primary_effect_family: str
+    route_length: str
+
+
+def registered_case_identities(
+    source_root: str | Path, relative_paths: list[str] | tuple[str, ...]
+) -> tuple[RegisteredCaseIdentity, ...]:
+    """Resolve registered scenario IDs for protocol case paths.
+
+    Directory names are aliases and may differ from ``metadata.scenario_id``;
+    every inventory, summary and reuse join must use the registered ID.
+    """
+
+    identities = []
+    for relative in relative_paths:
+        bundle = load_scenario(Path(source_root) / relative)
+        family, length = formal_graph_case_labels(bundle)
+        identities.append(
+            RegisteredCaseIdentity(
+                str(relative), bundle.definition.metadata.scenario_id, family, length
+            )
+        )
+    ids = [identity.scenario_id for identity in identities]
+    if len(set(ids)) != len(ids):
+        duplicates = sorted({i for i in ids if ids.count(i) > 1})
+        raise ValueError(f"duplicate registered scenario IDs: {duplicates}")
+    return tuple(identities)
 
 
 def write_private_formal_graph_attempt_manifest(

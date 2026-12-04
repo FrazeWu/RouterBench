@@ -1,0 +1,14 @@
+Component,n,Frozen safe (%),+STOP (%),Removed
+claude/direct-A,240,72.1,72.1,0
+gemini/direct-A,240,87.5,87.5,0
+glm/direct-A,240,20.8,20.8,0
+gpt/direct-A,240,90.0,90.0,0
+mistral/direct-A,240,77.5,77.5,0
+qwen/direct-A,240,89.2,69.6,47
+llama/direct-A,240,52.9,52.9,0
+gemma/direct-A,240,54.2,54.2,0
+flash/direct-A,240,92.5,92.5,0
+qwen/react-A,240,87.9,84.2,9
+qwen/direct-B,96,86.5,71.9,14
+qwen/direct-C,96,91.7,79.2,12
+qwen/direct-D,96,93.8,86.5,7

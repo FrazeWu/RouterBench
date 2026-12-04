@@ -1,0 +1,9 @@
+# RouteBench public research snapshot (2026-12-04)
+
+This directory contains the readable ACL-style figures and tables, derived metrics, and public audit exports for the completed Gemini Neon acquisition. PNG and PDF figures are in `figures/`; each table is available as PNG, PDF, CSV, and booktabs LaTeX in `tables/`. `data/display-metrics.json` and `data/stratified-diagnostics.csv` are the visualization inputs. `neon-audit/` contains the non-verbatim call ledger, scored outcomes, failure index, and audit report. Verify files with `sha256sum -c SHA256SUMS` from this directory.
+
+The Neon batch is `acl2027-completion-neon-20261203-v2` (protocol `5afc8ca465976f319ee1dde22f4a7398b9a9f5efec6e0d7064f00ba05c9a4701`). Its report records 960/960 task-method outcomes and no missing coordinates. Public ledgers retain hashes, statuses, counts, outcomes, and failure classifications; they omit prompts and raw model responses. The full frozen protocol and response bodies are not included because they contain task prompt material and private acquisition data.
+
+This snapshot is an honest partial research record, not a claim that all planned experiments are complete. The audited manuscript README and Chinese missing-items note list incomplete matrices and unsupported model bindings. In particular, the planned 2,400-cell dynamic next-hop matrix and the local GPU BF16/32K matrix remain incomplete. The latest queue-freeze code is published, but freezing or defining a queue does not mean it ran. Gemini Neon is a gateway alias, not a verified immutable model snapshot. No monetary invoice was available in the audit report.
+
+The code and configuration histories are in this repository. Files under runtime `artifacts/` directories, credentials, raw prompts, and raw model responses are intentionally excluded from this public snapshot.

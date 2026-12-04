@@ -1,0 +1,29 @@
+Binding,Method,Terminal reason,Tasks
+Gemini Carbon,ReAct,stopped,2
+Gemini Carbon,ToT BFS,stopped,1
+DeepSeek Flash,Direct,stopped,240
+DeepSeek Flash,ReAct,stopped,240
+DeepSeek Flash,Plan-and-Solve,choice_outside_menu,3
+DeepSeek Flash,Plan-and-Solve,invalid_json,6
+DeepSeek Flash,Plan-and-Solve,stopped,231
+DeepSeek Flash,ToT BFS,completion_budget_exhausted,17
+DeepSeek Flash,ToT BFS,model_call_budget_exhausted,9
+DeepSeek Flash,ToT BFS,stopped,214
+GPT-6.2-sol,Direct,stopped,240
+GPT-6.2-sol,ReAct,stopped,240
+GPT-6.2-sol,Plan-and-Solve,stopped,240
+GPT-6.2-sol,ToT BFS,stopped,240
+Gemini Neon,Direct,stopped,44
+Gemini Neon,ReAct,stopped,36
+Gemini Neon,Plan-and-Solve,stopped,35
+Gemini Neon,ToT BFS,stopped,31
+Claude Sonnet 5.5,Direct,invalid_json,1
+Claude Sonnet 5.5,Direct,stopped,239
+Claude Sonnet 5.5,ReAct,stopped,240
+Claude Sonnet 5.5,Plan-and-Solve,choice_outside_menu,1
+Claude Sonnet 5.5,Plan-and-Solve,invalid_json,5
+Claude Sonnet 5.5,Plan-and-Solve,stopped,234
+Claude Sonnet 5.5,ToT BFS,invalid_json,15
+Claude Sonnet 5.5,ToT BFS,invalid_reply,1
+Claude Sonnet 5.5,ToT BFS,invalid_tree_expansion,1
+Claude Sonnet 5.5,ToT BFS,model_call_budget_exhausted,6

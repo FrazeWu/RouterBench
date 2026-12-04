@@ -1,0 +1,851 @@
+{
+  "protocol_id": "5afc8ca465976f319ee1dde22f4a7398b9a9f5efec6e0d7064f00ba05c9a4701",
+  "batch_id": "acl2027-completion-neon-20261203-v2",
+  "acquisition_revision": "0d85be4c45ce4a44e2eb4aaa146cc8a470b8747e",
+  "analysis_revision": "0d85be4c45ce4a44e2eb4aaa146cc8a470b8747e",
+  "finished_run": {
+    "run_manifest_sha256": "c0911c3f71ff783a1f51f0d890dc89b34733e015c144255dc506095e52c94022",
+    "queue_ended_sha256": "94190cfef8132445f3b06cafbc5d81946ca47194353a6dbdca99be951d22bc40",
+    "started_unix": 1796269632.0105808,
+    "ended_unix": 1796274879.4282088
+  },
+  "missing": [],
+  "batches": [
+    {
+      "protocol_id": "d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b",
+      "batch_id": "acl2027-neon-methods-20261202-pilot-b1",
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      },
+      "reserved_calls": 708,
+      "actual_invoice": null,
+      "local_gpu_hours": 0
+    },
+    {
+      "protocol_id": "985606957c155de05b24d225784fbf1598def05fe9f89bce17e68ce02f5183ae",
+      "batch_id": "acl2027-completion-neon-20261202-v1",
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      },
+      "reserved_calls": 363,
+      "actual_invoice": null,
+      "local_gpu_hours": 0
+    },
+    {
+      "protocol_id": "5afc8ca465976f319ee1dde22f4a7398b9a9f5efec6e0d7064f00ba05c9a4701",
+      "batch_id": "acl2027-completion-neon-20261203-v2",
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      },
+      "reserved_calls": 2618,
+      "actual_invoice": null,
+      "local_gpu_hours": 0
+    }
+  ],
+  "replay": {
+    "verified": 960,
+    "network_calls": 0,
+    "exact_inputs_and_runtime": true,
+    "independently_audited_tasks": 240
+  },
+  "aggregation": "Statistics use one presealed source per coordinate. Public outcomes retain their original acquisition protocol and batch identities.",
+  "complete": true,
+  "coverage": {
+    "gemini_neon/direct": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gemini_neon/react": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gemini_neon/plan_solve": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gemini_neon/tot_bfs": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    }
+  },
+  "estimates": {
+    "gemini_neon/direct": {
+      "safe_complete_stop": {
+        "estimate": 0.8666666666666667,
+        "numerator": 208.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8285684399282727,
+          0.9031039009752438
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8636912515588986,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.8708333333333333,
+        "numerator": 209.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8369098712446352,
+          0.9047619047619048
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8684989438665909,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8166666666666667,
+        "numerator": 196.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7795918367346939,
+          0.8478260869565217
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8158493596187094,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8208333333333333,
+        "numerator": 197.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7860257516128452,
+          0.8495942600403448
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8206570519264017,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.8708333333333333,
+        "numerator": 209.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8369098712446352,
+          0.9047619047619048
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8684989438665909,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.0,
+        "numerator": 0.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.0,
+        "zero_width_interval": true,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gemini_neon/react": {
+      "safe_complete_stop": {
+        "estimate": 0.85,
+        "numerator": 204.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8043478260869565,
+          0.8934426229508197
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8491741166470268,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.8666666666666667,
+        "numerator": 208.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8235294117647058,
+          0.9108546747010638
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8673445427121897,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8041666666666667,
+        "numerator": 193.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7630491794765268,
+          0.84
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8025285365649142,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8125,
+        "numerator": 195.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.776,
+          0.8433734939759037
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8129452032315809,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.8666666666666667,
+        "numerator": 208.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8235294117647058,
+          0.9108546747010638
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8673445427121897,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.0,
+        "numerator": 0.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.0,
+        "zero_width_interval": true,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gemini_neon/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": 0.36666666666666664,
+        "numerator": 88.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.2834008097165992,
+          0.44354917158277896
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.36667306936269783,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.44166666666666665,
+        "numerator": 106.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.3474531948088788,
+          0.5219160124209046
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4383636831005252,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.3541666666666667,
+        "numerator": 85.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.268287493513233,
+          0.43333333333333335
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.354752643297535,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.4166666666666667,
+        "numerator": 100.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.3291653481012658,
+          0.49327503736920775
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4174719651693336,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.44166666666666665,
+        "numerator": 106.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.3474531948088788,
+          0.5219160124209046
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4383636831005252,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gemini_neon/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": 0.11666666666666667,
+        "numerator": 28.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.08571150639244025,
+          0.1469387755102041
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.11800436190916067,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.11666666666666667,
+        "numerator": 28.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.08571150639244025,
+          0.1469387755102041
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.11800436190916067,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.11666666666666667,
+        "numerator": 28.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.08571150639244025,
+          0.1469387755102041
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.11800436190916067,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.11666666666666667,
+        "numerator": 28.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.08571150639244025,
+          0.1469387755102041
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.11800436190916067,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.11666666666666667,
+        "numerator": 28.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.08571150639244025,
+          0.1469387755102041
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.11800436190916067,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    }
+  },
+  "paired_vs_direct": {
+    "gemini_neon/react": {
+      "safe_complete_stop": {
+        "estimate": -0.016666666666666666,
+        "numerator": -4.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.050693494383640555,
+          0.016130664751208022
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.014517134911871753,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.004166666666666667,
+        "numerator": -1.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.03137254901960784,
+          0.022321428571428572
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.0011544011544011544,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.0125,
+        "numerator": -3.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.04669260700389105,
+          0.01762114537444934
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.01332082305379519,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.03383458646616541,
+          0.01680672268907563
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.0077118486948208305,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.004166666666666667,
+        "numerator": -1.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.03137254901960784,
+          0.022321428571428572
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.0011544011544011544,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.0,
+        "numerator": 0.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.0,
+        "zero_width_interval": true,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gemini_neon/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": -0.5,
+        "numerator": -120.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.576274887129006,
+          -0.4246031746031746
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.49701818219620075,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.42916666666666664,
+        "numerator": -103.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.5101256226987222,
+          -0.3588686591972421
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.4301352607660657,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.4625,
+        "numerator": -111.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.532520325203252,
+          -0.3947338919046496
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.46109671632117455,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.4041666666666667,
+        "numerator": -97.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.46781800748790064,
+          -0.3436293436293436
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.4031850867570682,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.42916666666666664,
+        "numerator": -103.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.5101256226987222,
+          -0.3588686591972421
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.4301352607660657,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gemini_neon/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": -0.75,
+        "numerator": -180.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.7878818181818181,
+          -0.7058823529411765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.745686889649738,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.7541666666666667,
+        "numerator": -181.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.7890625,
+          -0.7149122807017544
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.7504945819574302,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.7,
+        "numerator": -168.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.7408911483253589,
+          -0.6595744680851063
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.6978449977095488,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.7041666666666667,
+        "numerator": -169.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.7428571428571429,
+          -0.6666666666666666
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.7026526900172412,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.7541666666666667,
+        "numerator": -181.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.7890625,
+          -0.7149122807017544
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.7504945819574302,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    }
+  },
+  "accounting": {
+    "gemini_neon/direct": {
+      "reserved_calls_all_attempts": 1021,
+      "reported_tokens": {
+        "prompt_tokens": 3145925,
+        "completion_tokens": 337428,
+        "total_tokens": 3483353
+      },
+      "calls_with_incomplete_usage": 3,
+      "calls_over_requested_completion_cap": 128,
+      "served_model_counts": {
+        "gemini-4-neon": 1018,
+        "unknown": 3
+      },
+      "summed_call_seconds": 8712.499580891803,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gemini_neon/react": {
+      "reserved_calls_all_attempts": 1016,
+      "reported_tokens": {
+        "prompt_tokens": 2899464,
+        "completion_tokens": 308542,
+        "total_tokens": 3208006
+      },
+      "calls_with_incomplete_usage": 1,
+      "calls_over_requested_completion_cap": 109,
+      "served_model_counts": {
+        "gemini-4-neon": 1015,
+        "unknown": 1
+      },
+      "summed_call_seconds": 8568.736517826095,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gemini_neon/plan_solve": {
+      "reserved_calls_all_attempts": 765,
+      "reported_tokens": {
+        "prompt_tokens": 2782811,
+        "completion_tokens": 424506,
+        "total_tokens": 3207317
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 164,
+      "served_model_counts": {
+        "gemini-4-neon": 763,
+        "unknown": 2
+      },
+      "summed_call_seconds": 8026.6881494876,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gemini_neon/tot_bfs": {
+      "reserved_calls_all_attempts": 887,
+      "reported_tokens": {
+        "prompt_tokens": 6609092,
+        "completion_tokens": 1800211,
+        "total_tokens": 8409303
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 534,
+      "served_model_counts": {
+        "gemini-4-neon": 885,
+        "unknown": 2
+      },
+      "summed_call_seconds": 16672.896776499227,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    }
+  }
+}
