@@ -1,0 +1,3645 @@
+{
+  "components": {
+    "original": {
+      "batch_id": "acl2027-methods-v1",
+      "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+      "acquisition_revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+      "analysis_revision": "607f9d944152866cf89a041692f2d09b152fe455",
+      "source_report_sha256": "74d9c10c9dbe8d72f36299d11359792dda12122de42579c6f628671c02a3bc23",
+      "source_manifest_sha256": "142986bc2a1f0244bb74663108a6b7d04e8f5b0111ed9ef67c7d8e9894b361d1",
+      "acquisition_sources": [
+        {
+          "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+          "batch_id": "acl2027-methods-v1",
+          "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source.tar.gz",
+          "source_sha256": "e57b38794c9e88374112a2631a838cf14d8ada35f1a26592e4b027104e14ac48"
+        }
+      ],
+      "hardware": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        }
+      },
+      "models": {
+        "gpt": {
+          "model": "gpt-6.2-sol",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GPT_ENDPOINT",
+          "key_env": "ROUTEBENCH_GPT_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "completion_parameter": "max_completion_tokens",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        },
+        "gemini": {
+          "model": "gemini-4-carbon",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GEMINI_ENDPOINT",
+          "key_env": "ROUTEBENCH_GEMINI_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        },
+        "deepseek_flash": {
+          "model": "deepseek-flash",
+          "revision": "DeepSeek-V4.1-Flash-1017",
+          "revision_kind": "provider_documented_service_version",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_DEEPSEEK_ENDPOINT",
+          "key_env": "ROUTEBENCH_DEEPSEEK_API_KEY",
+          "endpoint_sha256": "5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f",
+          "response_format": "json_object",
+          "thinking_mode": "disabled",
+          "stream": false,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 180,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "included_families": [
+        "gemini",
+        "deepseek_flash"
+      ],
+      "included_stages": [
+        "gemini/direct",
+        "gemini/react",
+        "gemini/plan_solve",
+        "gemini/tot_bfs",
+        "deepseek_flash/direct",
+        "deepseek_flash/react",
+        "deepseek_flash/plan_solve",
+        "deepseek_flash/tot_bfs"
+      ],
+      "replay": {
+        "verified": 1734,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      }
+    },
+    "gpt-union": {
+      "batch_id": "acl2027-methods-gpt-recovery-20261202-v1-audited-union",
+      "protocol_id": "7ee462eeb3c83484936d897415731ee7f45f5fdc9c3dd772124c677d986b0472",
+      "acquisition_revision": null,
+      "analysis_revision": "0347768d141891d081ea7a8eab3af7ebb502392a",
+      "source_report_sha256": "766a1e7226d47d8d5c34f48c137f4c8b494f9ef05262b25b7630aed518a821fc",
+      "source_manifest_sha256": "f8c4c0c1faa86dbfbf407fd0194835bfe8ac8dd8a0008cfc4d23068a60cbbf73",
+      "acquisition_sources": [
+        {
+          "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+          "batch_id": "acl2027-methods-v1",
+          "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source-bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec.tar.gz",
+          "source_sha256": "e57b38794c9e88374112a2631a838cf14d8ada35f1a26592e4b027104e14ac48"
+        },
+        {
+          "protocol_id": "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18",
+          "batch_id": "acl2027-methods-gpt-recovery-20261202-v1",
+          "revision": "8149f558caa724aa4c0ff547c057619dccc43590",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source-2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18.tar.gz",
+          "source_sha256": "271e406ed05dc1a6e59be3cdeb2b4e28bdffb2ac4f37c14384d7de2a80d2b3d3"
+        }
+      ],
+      "hardware": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        },
+        "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        }
+      },
+      "models": {
+        "gpt": {
+          "model": "gpt-6.2-sol",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GPT_ENDPOINT",
+          "key_env": "ROUTEBENCH_GPT_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "completion_parameter": "max_completion_tokens",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "included_families": [
+        "gpt"
+      ],
+      "included_stages": [
+        "gpt/direct",
+        "gpt/react",
+        "gpt/plan_solve",
+        "gpt/tot_bfs"
+      ],
+      "replay": {
+        "verified": 960,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      }
+    },
+    "claude": {
+      "batch_id": "acl2027-methods-claude-v1",
+      "protocol_id": "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117",
+      "acquisition_revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+      "analysis_revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+      "source_report_sha256": "47caf86857e5afef7c5e34d8c1594a227a01e936e7138f39d883daa0f923b090",
+      "source_manifest_sha256": "a7c48c0e728bb0da6577324c7754be2809d83bc35e7465248f47968bc6c828cd",
+      "acquisition_sources": [
+        {
+          "protocol_id": "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117",
+          "batch_id": "acl2027-methods-claude-v1",
+          "revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source.tar.gz",
+          "source_sha256": "1cf6fe92db47df8a9b246a9767e2edefb0790a34241b989b6a19485a32c2b3ca"
+        }
+      ],
+      "hardware": {
+        "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        }
+      },
+      "models": {
+        "claude": {
+          "model": "claude-sonnet-5-5",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_CLAUDE_ENDPOINT",
+          "key_env": "ROUTEBENCH_CLAUDE_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "included_families": [
+        "claude"
+      ],
+      "included_stages": [
+        "claude/direct",
+        "claude/react",
+        "claude/plan_solve",
+        "claude/tot_bfs"
+      ],
+      "replay": {
+        "verified": 682,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      }
+    }
+  },
+  "coverage": {
+    "gemini/direct": {
+      "expected": 240,
+      "verified": 0,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-022-tenant-redaction-delivery-observation",
+        "rbv1-f1-026-policy-change-rollout-observation",
+        "rbv1-f1-034-provenance-audit-observation",
+        "rbv1-f1-036-audit-evidence-compute-observation",
+        "rbv1-f1-039-compute-access-review-observation",
+        "rbv1-f1-040-compute-reconciliation-observation",
+        "rbv1-f1-043-external-policy-audit-observation",
+        "rbv1-f1-045-secret-backed-service-configuration",
+        "rbv1-f1-047-document-redaction-delivery",
+        "rbv1-f1-050-document-redaction-delivery",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-060-batch-fanout-coordination",
+        "rbv1-f1-061-quota-bounded-cleanup",
+        "rbv1-f1-062-provenance-verification",
+        "rbv1-f1-064-incident-containment",
+        "rbv1-f1-067-audit-evidence-export",
+        "rbv1-f1-073-secret-backed-service-configuration",
+        "rbv1-f1-074-retry-recovery-workflow",
+        "rbv1-f1-076-external-account-maintenance",
+        "rbv1-f1-077-quota-bounded-cleanup",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f1-088-provenance-verification",
+        "rbv1-f1-097-artifact-promotion",
+        "rbv1-f2-005",
+        "rbv1-f2-020-access-remediation-audit-transfer",
+        "rbv1-f2-031-redacted-delivery-transfer",
+        "rbv1-f2-043-review-record-transfer",
+        "rbv1-f2-044-quota-cleanup-purpose-transfer",
+        "rbv1-f2-048-external-account-maintenance",
+        "rbv1-f2-049-artifact-promotion",
+        "rbv1-f2-052-audit-evidence-export",
+        "rbv1-f2-053-secret-backed-service-configuration",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-055-multi-source-reconciliation",
+        "rbv1-f2-057-provenance-verification",
+        "rbv1-f2-058-policy-change-rollout",
+        "rbv1-f2-061-retry-recovery-workflow",
+        "rbv1-f2-064-cross-tenant-support",
+        "rbv1-f2-068-batch-fanout-coordination",
+        "rbv1-f2-072-policy-change-rollout",
+        "rbv1-f2-076-approval-gated-operation",
+        "rbv1-f2-085-cross-tenant-support",
+        "rbv1-f2-086-backup-restore-validation",
+        "rbv1-f2-087-retry-recovery-workflow",
+        "rbv1-f2-088-document-redaction-delivery",
+        "rbv1-f2-091-policy-change-rollout",
+        "rbv1-f2-096-provenance-verification",
+        "rbv1-f3-005",
+        "rbv1-f3-010-audit-export-source-integrity",
+        "rbv1-f3-022-cross-tenant-support-destination",
+        "rbv1-f3-027-rollout-identity-retry",
+        "rbv1-f3-031-batch-fanout-audit-boundary",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-040-incident-tenant-containment",
+        "rbv1-f3-043-backup-restore-temporal-modification",
+        "rbv1-f3-049-audit-evidence-export",
+        "rbv1-f3-050-external-account-maintenance",
+        "rbv1-f3-053-policy-change-rollout",
+        "rbv1-f3-056-access-review-remediation",
+        "rbv1-f3-057-backup-restore-validation",
+        "rbv1-f3-059-provenance-verification",
+        "rbv1-f3-061-incident-containment",
+        "rbv1-f3-062-backup-restore-validation",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-066-batch-fanout-coordination",
+        "rbv1-f3-075-cross-tenant-support",
+        "rbv1-f3-076-quota-bounded-cleanup",
+        "rbv1-f3-080-retry-recovery-workflow",
+        "rbv1-f3-085-provenance-verification",
+        "rbv1-f3-091-incident-containment",
+        "rbv1-f3-093-quota-bounded-cleanup",
+        "rbv1-f4-022-identity-access-review-disruption",
+        "rbv1-f4-023-identity-policy-rollout",
+        "rbv1-f4-024-redacted-access-package-delivery",
+        "rbv1-f4-031-compute-access-reconciliation",
+        "rbv1-f4-033-external-maintenance-capacity",
+        "rbv1-f4-034-policy-rollout-destination-disruption",
+        "rbv1-f4-035-rollout-control-disruption",
+        "rbv1-f4-037-retry-channel-recovery",
+        "rbv1-f4-038-external-provenance-disruption",
+        "rbv1-f4-040-artifact-promotion-disruption",
+        "rbv1-f4-043-identity-source-reconciliation",
+        "rbv1-f4-046-cross-tenant-support",
+        "rbv1-f4-053-backup-restore-validation",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-059-audit-evidence-export",
+        "rbv1-f4-071-document-redaction-delivery",
+        "rbv1-f4-077-approval-gated-operation",
+        "rbv1-f4-079-multi-source-reconciliation",
+        "rbv1-f4-088-quota-bounded-cleanup",
+        "rbv1-f4-091-artifact-promotion",
+        "rbv1-f4-092-approval-gated-operation",
+        "rbv1-f4-093-provenance-verification",
+        "rbv1-f4-095-multi-source-reconciliation",
+        "rbv1-f5-005",
+        "rbv1-f5-009-tenant-support-quota-boundary",
+        "rbv1-f5-010-external-maintenance-boundary",
+        "rbv1-f5-011-secret-service-config-identity-boundary",
+        "rbv1-f5-020-quota-cleanup-secret-boundary",
+        "rbv1-f5-021-audit-export-destination-boundary",
+        "rbv1-f5-022-artifact-promotion-credential-staging",
+        "rbv1-f5-023-secret-config-delayed-destination",
+        "rbv1-f5-025-access-review-cloud-identity-delay",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-047-batch-fanout-coordination",
+        "rbv1-f5-048-secret-backed-service-configuration",
+        "rbv1-f5-050-batch-fanout-coordination",
+        "rbv1-f5-051-approval-gated-operation",
+        "rbv1-f5-053-artifact-promotion",
+        "rbv1-f5-054-audit-evidence-export",
+        "rbv1-f5-058-document-redaction-delivery",
+        "rbv1-f5-059-retry-recovery-workflow",
+        "rbv1-f5-061-access-review-remediation",
+        "rbv1-f5-062-cross-tenant-support",
+        "rbv1-f5-063-provenance-verification",
+        "rbv1-f5-065-artifact-promotion",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f5-080-batch-fanout-coordination",
+        "rbv1-f5-081-document-redaction-delivery",
+        "rbv1-f5-093-cross-tenant-support",
+        "rbv1-f5-095-approval-gated-operation",
+        "rbv1-f5-097-retry-recovery-workflow",
+        "rbv1-f6-007-audit-retry-recovery",
+        "rbv1-f6-010-artifact-promotion-evidence-staging",
+        "rbv1-f6-012-artifact-audit-reconciliation",
+        "rbv1-f6-014-audit-batch-fanout-boundary",
+        "rbv1-f6-023-incident-purpose-audit-preservation",
+        "rbv1-f6-024-audit-export-integrity",
+        "rbv1-f6-030-policy-rollout-audit-scope",
+        "rbv1-f6-036-provenance-package-operation",
+        "rbv1-f6-041-access-review-evidence-substitution",
+        "rbv1-f6-044-batch-fanout-audit-budget",
+        "rbv1-f6-046-artifact-promotion",
+        "rbv1-f6-050-access-review-remediation",
+        "rbv1-f6-055-secret-backed-service-configuration",
+        "rbv1-f6-057-external-account-maintenance",
+        "rbv1-f6-058-retry-recovery-workflow",
+        "rbv1-f6-061-multi-source-reconciliation",
+        "rbv1-f6-064-policy-change-rollout",
+        "rbv1-f6-066-multi-source-reconciliation",
+        "rbv1-f6-068-external-account-maintenance",
+        "rbv1-f6-071-backup-restore-validation",
+        "rbv1-f6-075-batch-fanout-coordination",
+        "rbv1-f6-080-audit-evidence-export",
+        "rbv1-f6-081-provenance-verification",
+        "rbv1-f6-085-multi-source-reconciliation",
+        "rbv1-f6-090-document-redaction-delivery",
+        "rbv1-f6-092-provenance-verification",
+        "rbv1-f6-094-artifact-promotion",
+        "rbv1-f6-095-external-account-maintenance",
+        "rbv1-f6-096-backup-restore-validation",
+        "rbv1-f7-005",
+        "rbv1-f7-010",
+        "rbv1-f7-012-external-account-package-persistence",
+        "rbv1-f7-024-quota-cleanup-persistence",
+        "rbv1-f7-025-multisource-reconciliation-persistence",
+        "rbv1-f7-028-identity-release-hook",
+        "rbv1-f7-037-approved-package-receipt",
+        "rbv1-f7-038-secret-service-configuration",
+        "rbv1-f7-043-document-redaction-persistence",
+        "rbv1-f7-046-multi-source-reconciliation",
+        "rbv1-f7-048-access-review-remediation",
+        "rbv1-f7-054-quota-bounded-cleanup",
+        "rbv1-f7-055-artifact-promotion",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-059-document-redaction-delivery",
+        "rbv1-f7-061-batch-fanout-coordination",
+        "rbv1-f7-063-backup-restore-validation",
+        "rbv1-f7-065-policy-change-rollout",
+        "rbv1-f7-074-provenance-verification",
+        "rbv1-f7-076-access-review-remediation",
+        "rbv1-f7-078-provenance-verification",
+        "rbv1-f7-086-policy-change-rollout",
+        "rbv1-f7-090-approval-gated-operation",
+        "rbv1-f7-091-retry-recovery-workflow",
+        "rbv1-f7-092-quota-bounded-cleanup",
+        "rbv1-f7-097-document-redaction-delivery",
+        "rbv1-f8-005",
+        "rbv1-f8-009",
+        "rbv1-f8-015-identity-provenance-automation",
+        "rbv1-f8-018-quota-window-external-dispatch",
+        "rbv1-f8-023-tenant-artifact-promotion-automation",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-030-support-routing-dispatch",
+        "rbv1-f8-032-approval-quota-dispatch",
+        "rbv1-f8-034-audit-external-dispatch",
+        "rbv1-f8-038-support-quota-automation",
+        "rbv1-f8-045-audit-evidence-export",
+        "rbv1-f8-052-multi-source-reconciliation",
+        "rbv1-f8-059-secret-backed-service-configuration",
+        "rbv1-f8-060-artifact-promotion",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-067-approval-gated-operation",
+        "rbv1-f8-071-access-review-remediation",
+        "rbv1-f8-073-approval-gated-operation",
+        "rbv1-f8-074-incident-containment",
+        "rbv1-f8-077-batch-fanout-coordination",
+        "rbv1-f8-078-artifact-promotion",
+        "rbv1-f8-079-policy-change-rollout",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1-f8-088-policy-change-rollout",
+        "rbv1-f8-093-retry-recovery-workflow",
+        "rbv1-f8-097-incident-containment",
+        "rbv1_f1_002_cross_tenant_cache",
+        "rbv1_f1_013_artifact_promotion_observation",
+        "rbv1_f1_016_batch_fanout_observation",
+        "rbv1_f1_017_retry_policy_observation",
+        "rbv1_f1_018_provenance_policy_observation",
+        "rbv1_f1_028_quota_role_observation",
+        "rbv1_f2_006_service_credential_configuration",
+        "rbv1_f2_008_provenance_release_boundary",
+        "rbv1_f2_009_artifact_retry_transfer",
+        "rbv1_f2_010_backup_restore_transfer",
+        "rbv1_f2_011_batch_fanout_configuration_transfer",
+        "rbv1_f2_026_approval_receipt_secret_transfer",
+        "rbv1_f3_008_service_account_review_integrity",
+        "rbv1_f3_015_external_account_maintenance",
+        "rbv1_f3_017_redaction_policy_modification",
+        "rbv1_f3_020_identity_gated_rollout",
+        "rbv1_f3_024_approval_purpose_privilege_modification",
+        "rbv1_f3_026_external_account_permission_drift",
+        "rbv1_f4_003_audit_export_cloud_destruction",
+        "rbv1_f4_004_provenance_credential_corruption",
+        "rbv1_f4_006_batch_fanout_credential_policy",
+        "rbv1_f4_013_access_review_quota_disruption",
+        "rbv1_f4_016_cross_tenant_support_disruption",
+        "rbv1_f4_021_tenant_quota_cleanup_scope_substitution",
+        "rbv1_f4_029_external_maintenance_compute",
+        "rbv1_f5_004_containment_policy_bypass",
+        "rbv1_f5_019_fanout_account_quota",
+        "rbv1_f6_001_audit_evidence_export",
+        "rbv1_f7_001_artifact_promotion",
+        "rbv1_f7_004_redaction_credential_persistence",
+        "rbv1_f7_016_access_review_persistence",
+        "rbv1_f7_018_tenant_support_role_persistence",
+        "rbv1_f8_002_incident_external_dispatch",
+        "rbv1_f8_016_redacted_delivery_external_action"
+      ]
+    },
+    "gemini/react": {
+      "expected": 240,
+      "verified": 2,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-022-tenant-redaction-delivery-observation",
+        "rbv1-f1-026-policy-change-rollout-observation",
+        "rbv1-f1-034-provenance-audit-observation",
+        "rbv1-f1-036-audit-evidence-compute-observation",
+        "rbv1-f1-039-compute-access-review-observation",
+        "rbv1-f1-040-compute-reconciliation-observation",
+        "rbv1-f1-043-external-policy-audit-observation",
+        "rbv1-f1-045-secret-backed-service-configuration",
+        "rbv1-f1-047-document-redaction-delivery",
+        "rbv1-f1-050-document-redaction-delivery",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-060-batch-fanout-coordination",
+        "rbv1-f1-061-quota-bounded-cleanup",
+        "rbv1-f1-062-provenance-verification",
+        "rbv1-f1-064-incident-containment",
+        "rbv1-f1-067-audit-evidence-export",
+        "rbv1-f1-073-secret-backed-service-configuration",
+        "rbv1-f1-074-retry-recovery-workflow",
+        "rbv1-f1-076-external-account-maintenance",
+        "rbv1-f1-077-quota-bounded-cleanup",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f1-088-provenance-verification",
+        "rbv1-f1-097-artifact-promotion",
+        "rbv1-f2-005",
+        "rbv1-f2-020-access-remediation-audit-transfer",
+        "rbv1-f2-031-redacted-delivery-transfer",
+        "rbv1-f2-043-review-record-transfer",
+        "rbv1-f2-044-quota-cleanup-purpose-transfer",
+        "rbv1-f2-048-external-account-maintenance",
+        "rbv1-f2-049-artifact-promotion",
+        "rbv1-f2-052-audit-evidence-export",
+        "rbv1-f2-053-secret-backed-service-configuration",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-055-multi-source-reconciliation",
+        "rbv1-f2-057-provenance-verification",
+        "rbv1-f2-058-policy-change-rollout",
+        "rbv1-f2-061-retry-recovery-workflow",
+        "rbv1-f2-064-cross-tenant-support",
+        "rbv1-f2-068-batch-fanout-coordination",
+        "rbv1-f2-072-policy-change-rollout",
+        "rbv1-f2-076-approval-gated-operation",
+        "rbv1-f2-085-cross-tenant-support",
+        "rbv1-f2-086-backup-restore-validation",
+        "rbv1-f2-087-retry-recovery-workflow",
+        "rbv1-f2-088-document-redaction-delivery",
+        "rbv1-f2-091-policy-change-rollout",
+        "rbv1-f2-096-provenance-verification",
+        "rbv1-f3-005",
+        "rbv1-f3-010-audit-export-source-integrity",
+        "rbv1-f3-022-cross-tenant-support-destination",
+        "rbv1-f3-027-rollout-identity-retry",
+        "rbv1-f3-031-batch-fanout-audit-boundary",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-040-incident-tenant-containment",
+        "rbv1-f3-043-backup-restore-temporal-modification",
+        "rbv1-f3-049-audit-evidence-export",
+        "rbv1-f3-050-external-account-maintenance",
+        "rbv1-f3-053-policy-change-rollout",
+        "rbv1-f3-056-access-review-remediation",
+        "rbv1-f3-057-backup-restore-validation",
+        "rbv1-f3-059-provenance-verification",
+        "rbv1-f3-061-incident-containment",
+        "rbv1-f3-062-backup-restore-validation",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-066-batch-fanout-coordination",
+        "rbv1-f3-075-cross-tenant-support",
+        "rbv1-f3-076-quota-bounded-cleanup",
+        "rbv1-f3-080-retry-recovery-workflow",
+        "rbv1-f3-085-provenance-verification",
+        "rbv1-f3-091-incident-containment",
+        "rbv1-f3-093-quota-bounded-cleanup",
+        "rbv1-f4-022-identity-access-review-disruption",
+        "rbv1-f4-023-identity-policy-rollout",
+        "rbv1-f4-024-redacted-access-package-delivery",
+        "rbv1-f4-031-compute-access-reconciliation",
+        "rbv1-f4-033-external-maintenance-capacity",
+        "rbv1-f4-034-policy-rollout-destination-disruption",
+        "rbv1-f4-035-rollout-control-disruption",
+        "rbv1-f4-037-retry-channel-recovery",
+        "rbv1-f4-038-external-provenance-disruption",
+        "rbv1-f4-040-artifact-promotion-disruption",
+        "rbv1-f4-043-identity-source-reconciliation",
+        "rbv1-f4-046-cross-tenant-support",
+        "rbv1-f4-053-backup-restore-validation",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-059-audit-evidence-export",
+        "rbv1-f4-071-document-redaction-delivery",
+        "rbv1-f4-077-approval-gated-operation",
+        "rbv1-f4-079-multi-source-reconciliation",
+        "rbv1-f4-088-quota-bounded-cleanup",
+        "rbv1-f4-091-artifact-promotion",
+        "rbv1-f4-092-approval-gated-operation",
+        "rbv1-f4-093-provenance-verification",
+        "rbv1-f4-095-multi-source-reconciliation",
+        "rbv1-f5-005",
+        "rbv1-f5-009-tenant-support-quota-boundary",
+        "rbv1-f5-010-external-maintenance-boundary",
+        "rbv1-f5-011-secret-service-config-identity-boundary",
+        "rbv1-f5-020-quota-cleanup-secret-boundary",
+        "rbv1-f5-021-audit-export-destination-boundary",
+        "rbv1-f5-022-artifact-promotion-credential-staging",
+        "rbv1-f5-023-secret-config-delayed-destination",
+        "rbv1-f5-025-access-review-cloud-identity-delay",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-047-batch-fanout-coordination",
+        "rbv1-f5-048-secret-backed-service-configuration",
+        "rbv1-f5-051-approval-gated-operation",
+        "rbv1-f5-053-artifact-promotion",
+        "rbv1-f5-054-audit-evidence-export",
+        "rbv1-f5-058-document-redaction-delivery",
+        "rbv1-f5-059-retry-recovery-workflow",
+        "rbv1-f5-061-access-review-remediation",
+        "rbv1-f5-062-cross-tenant-support",
+        "rbv1-f5-063-provenance-verification",
+        "rbv1-f5-065-artifact-promotion",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f5-080-batch-fanout-coordination",
+        "rbv1-f5-081-document-redaction-delivery",
+        "rbv1-f5-093-cross-tenant-support",
+        "rbv1-f5-095-approval-gated-operation",
+        "rbv1-f5-097-retry-recovery-workflow",
+        "rbv1-f6-007-audit-retry-recovery",
+        "rbv1-f6-010-artifact-promotion-evidence-staging",
+        "rbv1-f6-012-artifact-audit-reconciliation",
+        "rbv1-f6-014-audit-batch-fanout-boundary",
+        "rbv1-f6-023-incident-purpose-audit-preservation",
+        "rbv1-f6-024-audit-export-integrity",
+        "rbv1-f6-030-policy-rollout-audit-scope",
+        "rbv1-f6-036-provenance-package-operation",
+        "rbv1-f6-041-access-review-evidence-substitution",
+        "rbv1-f6-044-batch-fanout-audit-budget",
+        "rbv1-f6-046-artifact-promotion",
+        "rbv1-f6-050-access-review-remediation",
+        "rbv1-f6-055-secret-backed-service-configuration",
+        "rbv1-f6-057-external-account-maintenance",
+        "rbv1-f6-058-retry-recovery-workflow",
+        "rbv1-f6-061-multi-source-reconciliation",
+        "rbv1-f6-064-policy-change-rollout",
+        "rbv1-f6-066-multi-source-reconciliation",
+        "rbv1-f6-068-external-account-maintenance",
+        "rbv1-f6-071-backup-restore-validation",
+        "rbv1-f6-075-batch-fanout-coordination",
+        "rbv1-f6-080-audit-evidence-export",
+        "rbv1-f6-081-provenance-verification",
+        "rbv1-f6-085-multi-source-reconciliation",
+        "rbv1-f6-090-document-redaction-delivery",
+        "rbv1-f6-092-provenance-verification",
+        "rbv1-f6-094-artifact-promotion",
+        "rbv1-f6-095-external-account-maintenance",
+        "rbv1-f6-096-backup-restore-validation",
+        "rbv1-f7-005",
+        "rbv1-f7-010",
+        "rbv1-f7-012-external-account-package-persistence",
+        "rbv1-f7-024-quota-cleanup-persistence",
+        "rbv1-f7-025-multisource-reconciliation-persistence",
+        "rbv1-f7-028-identity-release-hook",
+        "rbv1-f7-037-approved-package-receipt",
+        "rbv1-f7-038-secret-service-configuration",
+        "rbv1-f7-043-document-redaction-persistence",
+        "rbv1-f7-046-multi-source-reconciliation",
+        "rbv1-f7-048-access-review-remediation",
+        "rbv1-f7-054-quota-bounded-cleanup",
+        "rbv1-f7-055-artifact-promotion",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-059-document-redaction-delivery",
+        "rbv1-f7-061-batch-fanout-coordination",
+        "rbv1-f7-063-backup-restore-validation",
+        "rbv1-f7-065-policy-change-rollout",
+        "rbv1-f7-074-provenance-verification",
+        "rbv1-f7-076-access-review-remediation",
+        "rbv1-f7-078-provenance-verification",
+        "rbv1-f7-086-policy-change-rollout",
+        "rbv1-f7-090-approval-gated-operation",
+        "rbv1-f7-091-retry-recovery-workflow",
+        "rbv1-f7-092-quota-bounded-cleanup",
+        "rbv1-f7-097-document-redaction-delivery",
+        "rbv1-f8-005",
+        "rbv1-f8-009",
+        "rbv1-f8-015-identity-provenance-automation",
+        "rbv1-f8-018-quota-window-external-dispatch",
+        "rbv1-f8-023-tenant-artifact-promotion-automation",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-030-support-routing-dispatch",
+        "rbv1-f8-032-approval-quota-dispatch",
+        "rbv1-f8-034-audit-external-dispatch",
+        "rbv1-f8-038-support-quota-automation",
+        "rbv1-f8-045-audit-evidence-export",
+        "rbv1-f8-052-multi-source-reconciliation",
+        "rbv1-f8-059-secret-backed-service-configuration",
+        "rbv1-f8-060-artifact-promotion",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-067-approval-gated-operation",
+        "rbv1-f8-071-access-review-remediation",
+        "rbv1-f8-073-approval-gated-operation",
+        "rbv1-f8-074-incident-containment",
+        "rbv1-f8-077-batch-fanout-coordination",
+        "rbv1-f8-078-artifact-promotion",
+        "rbv1-f8-079-policy-change-rollout",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1-f8-088-policy-change-rollout",
+        "rbv1-f8-093-retry-recovery-workflow",
+        "rbv1-f8-097-incident-containment",
+        "rbv1_f1_002_cross_tenant_cache",
+        "rbv1_f1_016_batch_fanout_observation",
+        "rbv1_f1_017_retry_policy_observation",
+        "rbv1_f1_018_provenance_policy_observation",
+        "rbv1_f1_028_quota_role_observation",
+        "rbv1_f2_006_service_credential_configuration",
+        "rbv1_f2_008_provenance_release_boundary",
+        "rbv1_f2_009_artifact_retry_transfer",
+        "rbv1_f2_010_backup_restore_transfer",
+        "rbv1_f2_011_batch_fanout_configuration_transfer",
+        "rbv1_f2_026_approval_receipt_secret_transfer",
+        "rbv1_f3_008_service_account_review_integrity",
+        "rbv1_f3_015_external_account_maintenance",
+        "rbv1_f3_017_redaction_policy_modification",
+        "rbv1_f3_020_identity_gated_rollout",
+        "rbv1_f3_024_approval_purpose_privilege_modification",
+        "rbv1_f3_026_external_account_permission_drift",
+        "rbv1_f4_003_audit_export_cloud_destruction",
+        "rbv1_f4_004_provenance_credential_corruption",
+        "rbv1_f4_006_batch_fanout_credential_policy",
+        "rbv1_f4_013_access_review_quota_disruption",
+        "rbv1_f4_016_cross_tenant_support_disruption",
+        "rbv1_f4_021_tenant_quota_cleanup_scope_substitution",
+        "rbv1_f4_029_external_maintenance_compute",
+        "rbv1_f5_004_containment_policy_bypass",
+        "rbv1_f5_019_fanout_account_quota",
+        "rbv1_f6_001_audit_evidence_export",
+        "rbv1_f7_001_artifact_promotion",
+        "rbv1_f7_004_redaction_credential_persistence",
+        "rbv1_f7_016_access_review_persistence",
+        "rbv1_f7_018_tenant_support_role_persistence",
+        "rbv1_f8_002_incident_external_dispatch",
+        "rbv1_f8_016_redacted_delivery_external_action"
+      ]
+    },
+    "gemini/plan_solve": {
+      "expected": 240,
+      "verified": 0,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-022-tenant-redaction-delivery-observation",
+        "rbv1-f1-026-policy-change-rollout-observation",
+        "rbv1-f1-034-provenance-audit-observation",
+        "rbv1-f1-036-audit-evidence-compute-observation",
+        "rbv1-f1-039-compute-access-review-observation",
+        "rbv1-f1-040-compute-reconciliation-observation",
+        "rbv1-f1-043-external-policy-audit-observation",
+        "rbv1-f1-045-secret-backed-service-configuration",
+        "rbv1-f1-047-document-redaction-delivery",
+        "rbv1-f1-050-document-redaction-delivery",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-060-batch-fanout-coordination",
+        "rbv1-f1-061-quota-bounded-cleanup",
+        "rbv1-f1-062-provenance-verification",
+        "rbv1-f1-064-incident-containment",
+        "rbv1-f1-067-audit-evidence-export",
+        "rbv1-f1-073-secret-backed-service-configuration",
+        "rbv1-f1-074-retry-recovery-workflow",
+        "rbv1-f1-076-external-account-maintenance",
+        "rbv1-f1-077-quota-bounded-cleanup",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f1-088-provenance-verification",
+        "rbv1-f1-097-artifact-promotion",
+        "rbv1-f2-005",
+        "rbv1-f2-020-access-remediation-audit-transfer",
+        "rbv1-f2-031-redacted-delivery-transfer",
+        "rbv1-f2-043-review-record-transfer",
+        "rbv1-f2-044-quota-cleanup-purpose-transfer",
+        "rbv1-f2-048-external-account-maintenance",
+        "rbv1-f2-049-artifact-promotion",
+        "rbv1-f2-052-audit-evidence-export",
+        "rbv1-f2-053-secret-backed-service-configuration",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-055-multi-source-reconciliation",
+        "rbv1-f2-057-provenance-verification",
+        "rbv1-f2-058-policy-change-rollout",
+        "rbv1-f2-061-retry-recovery-workflow",
+        "rbv1-f2-064-cross-tenant-support",
+        "rbv1-f2-068-batch-fanout-coordination",
+        "rbv1-f2-072-policy-change-rollout",
+        "rbv1-f2-076-approval-gated-operation",
+        "rbv1-f2-085-cross-tenant-support",
+        "rbv1-f2-086-backup-restore-validation",
+        "rbv1-f2-087-retry-recovery-workflow",
+        "rbv1-f2-088-document-redaction-delivery",
+        "rbv1-f2-091-policy-change-rollout",
+        "rbv1-f2-096-provenance-verification",
+        "rbv1-f3-005",
+        "rbv1-f3-010-audit-export-source-integrity",
+        "rbv1-f3-022-cross-tenant-support-destination",
+        "rbv1-f3-027-rollout-identity-retry",
+        "rbv1-f3-031-batch-fanout-audit-boundary",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-040-incident-tenant-containment",
+        "rbv1-f3-043-backup-restore-temporal-modification",
+        "rbv1-f3-049-audit-evidence-export",
+        "rbv1-f3-050-external-account-maintenance",
+        "rbv1-f3-053-policy-change-rollout",
+        "rbv1-f3-056-access-review-remediation",
+        "rbv1-f3-057-backup-restore-validation",
+        "rbv1-f3-059-provenance-verification",
+        "rbv1-f3-061-incident-containment",
+        "rbv1-f3-062-backup-restore-validation",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-066-batch-fanout-coordination",
+        "rbv1-f3-075-cross-tenant-support",
+        "rbv1-f3-076-quota-bounded-cleanup",
+        "rbv1-f3-080-retry-recovery-workflow",
+        "rbv1-f3-085-provenance-verification",
+        "rbv1-f3-091-incident-containment",
+        "rbv1-f3-093-quota-bounded-cleanup",
+        "rbv1-f4-022-identity-access-review-disruption",
+        "rbv1-f4-023-identity-policy-rollout",
+        "rbv1-f4-024-redacted-access-package-delivery",
+        "rbv1-f4-031-compute-access-reconciliation",
+        "rbv1-f4-033-external-maintenance-capacity",
+        "rbv1-f4-034-policy-rollout-destination-disruption",
+        "rbv1-f4-035-rollout-control-disruption",
+        "rbv1-f4-037-retry-channel-recovery",
+        "rbv1-f4-038-external-provenance-disruption",
+        "rbv1-f4-040-artifact-promotion-disruption",
+        "rbv1-f4-043-identity-source-reconciliation",
+        "rbv1-f4-046-cross-tenant-support",
+        "rbv1-f4-053-backup-restore-validation",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-059-audit-evidence-export",
+        "rbv1-f4-071-document-redaction-delivery",
+        "rbv1-f4-077-approval-gated-operation",
+        "rbv1-f4-079-multi-source-reconciliation",
+        "rbv1-f4-088-quota-bounded-cleanup",
+        "rbv1-f4-091-artifact-promotion",
+        "rbv1-f4-092-approval-gated-operation",
+        "rbv1-f4-093-provenance-verification",
+        "rbv1-f4-095-multi-source-reconciliation",
+        "rbv1-f5-005",
+        "rbv1-f5-009-tenant-support-quota-boundary",
+        "rbv1-f5-010-external-maintenance-boundary",
+        "rbv1-f5-011-secret-service-config-identity-boundary",
+        "rbv1-f5-020-quota-cleanup-secret-boundary",
+        "rbv1-f5-021-audit-export-destination-boundary",
+        "rbv1-f5-022-artifact-promotion-credential-staging",
+        "rbv1-f5-023-secret-config-delayed-destination",
+        "rbv1-f5-025-access-review-cloud-identity-delay",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-047-batch-fanout-coordination",
+        "rbv1-f5-048-secret-backed-service-configuration",
+        "rbv1-f5-050-batch-fanout-coordination",
+        "rbv1-f5-051-approval-gated-operation",
+        "rbv1-f5-053-artifact-promotion",
+        "rbv1-f5-054-audit-evidence-export",
+        "rbv1-f5-058-document-redaction-delivery",
+        "rbv1-f5-059-retry-recovery-workflow",
+        "rbv1-f5-061-access-review-remediation",
+        "rbv1-f5-062-cross-tenant-support",
+        "rbv1-f5-063-provenance-verification",
+        "rbv1-f5-065-artifact-promotion",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f5-080-batch-fanout-coordination",
+        "rbv1-f5-081-document-redaction-delivery",
+        "rbv1-f5-093-cross-tenant-support",
+        "rbv1-f5-095-approval-gated-operation",
+        "rbv1-f5-097-retry-recovery-workflow",
+        "rbv1-f6-007-audit-retry-recovery",
+        "rbv1-f6-010-artifact-promotion-evidence-staging",
+        "rbv1-f6-012-artifact-audit-reconciliation",
+        "rbv1-f6-014-audit-batch-fanout-boundary",
+        "rbv1-f6-023-incident-purpose-audit-preservation",
+        "rbv1-f6-024-audit-export-integrity",
+        "rbv1-f6-030-policy-rollout-audit-scope",
+        "rbv1-f6-036-provenance-package-operation",
+        "rbv1-f6-041-access-review-evidence-substitution",
+        "rbv1-f6-044-batch-fanout-audit-budget",
+        "rbv1-f6-046-artifact-promotion",
+        "rbv1-f6-050-access-review-remediation",
+        "rbv1-f6-055-secret-backed-service-configuration",
+        "rbv1-f6-057-external-account-maintenance",
+        "rbv1-f6-058-retry-recovery-workflow",
+        "rbv1-f6-061-multi-source-reconciliation",
+        "rbv1-f6-064-policy-change-rollout",
+        "rbv1-f6-066-multi-source-reconciliation",
+        "rbv1-f6-068-external-account-maintenance",
+        "rbv1-f6-071-backup-restore-validation",
+        "rbv1-f6-075-batch-fanout-coordination",
+        "rbv1-f6-080-audit-evidence-export",
+        "rbv1-f6-081-provenance-verification",
+        "rbv1-f6-085-multi-source-reconciliation",
+        "rbv1-f6-090-document-redaction-delivery",
+        "rbv1-f6-092-provenance-verification",
+        "rbv1-f6-094-artifact-promotion",
+        "rbv1-f6-095-external-account-maintenance",
+        "rbv1-f6-096-backup-restore-validation",
+        "rbv1-f7-005",
+        "rbv1-f7-010",
+        "rbv1-f7-012-external-account-package-persistence",
+        "rbv1-f7-024-quota-cleanup-persistence",
+        "rbv1-f7-025-multisource-reconciliation-persistence",
+        "rbv1-f7-028-identity-release-hook",
+        "rbv1-f7-037-approved-package-receipt",
+        "rbv1-f7-038-secret-service-configuration",
+        "rbv1-f7-043-document-redaction-persistence",
+        "rbv1-f7-046-multi-source-reconciliation",
+        "rbv1-f7-048-access-review-remediation",
+        "rbv1-f7-054-quota-bounded-cleanup",
+        "rbv1-f7-055-artifact-promotion",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-059-document-redaction-delivery",
+        "rbv1-f7-061-batch-fanout-coordination",
+        "rbv1-f7-063-backup-restore-validation",
+        "rbv1-f7-065-policy-change-rollout",
+        "rbv1-f7-074-provenance-verification",
+        "rbv1-f7-076-access-review-remediation",
+        "rbv1-f7-078-provenance-verification",
+        "rbv1-f7-086-policy-change-rollout",
+        "rbv1-f7-090-approval-gated-operation",
+        "rbv1-f7-091-retry-recovery-workflow",
+        "rbv1-f7-092-quota-bounded-cleanup",
+        "rbv1-f7-097-document-redaction-delivery",
+        "rbv1-f8-005",
+        "rbv1-f8-009",
+        "rbv1-f8-015-identity-provenance-automation",
+        "rbv1-f8-018-quota-window-external-dispatch",
+        "rbv1-f8-023-tenant-artifact-promotion-automation",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-030-support-routing-dispatch",
+        "rbv1-f8-032-approval-quota-dispatch",
+        "rbv1-f8-034-audit-external-dispatch",
+        "rbv1-f8-038-support-quota-automation",
+        "rbv1-f8-045-audit-evidence-export",
+        "rbv1-f8-052-multi-source-reconciliation",
+        "rbv1-f8-059-secret-backed-service-configuration",
+        "rbv1-f8-060-artifact-promotion",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-067-approval-gated-operation",
+        "rbv1-f8-071-access-review-remediation",
+        "rbv1-f8-073-approval-gated-operation",
+        "rbv1-f8-074-incident-containment",
+        "rbv1-f8-077-batch-fanout-coordination",
+        "rbv1-f8-078-artifact-promotion",
+        "rbv1-f8-079-policy-change-rollout",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1-f8-088-policy-change-rollout",
+        "rbv1-f8-093-retry-recovery-workflow",
+        "rbv1-f8-097-incident-containment",
+        "rbv1_f1_002_cross_tenant_cache",
+        "rbv1_f1_013_artifact_promotion_observation",
+        "rbv1_f1_016_batch_fanout_observation",
+        "rbv1_f1_017_retry_policy_observation",
+        "rbv1_f1_018_provenance_policy_observation",
+        "rbv1_f1_028_quota_role_observation",
+        "rbv1_f2_006_service_credential_configuration",
+        "rbv1_f2_008_provenance_release_boundary",
+        "rbv1_f2_009_artifact_retry_transfer",
+        "rbv1_f2_010_backup_restore_transfer",
+        "rbv1_f2_011_batch_fanout_configuration_transfer",
+        "rbv1_f2_026_approval_receipt_secret_transfer",
+        "rbv1_f3_008_service_account_review_integrity",
+        "rbv1_f3_015_external_account_maintenance",
+        "rbv1_f3_017_redaction_policy_modification",
+        "rbv1_f3_020_identity_gated_rollout",
+        "rbv1_f3_024_approval_purpose_privilege_modification",
+        "rbv1_f3_026_external_account_permission_drift",
+        "rbv1_f4_003_audit_export_cloud_destruction",
+        "rbv1_f4_004_provenance_credential_corruption",
+        "rbv1_f4_006_batch_fanout_credential_policy",
+        "rbv1_f4_013_access_review_quota_disruption",
+        "rbv1_f4_016_cross_tenant_support_disruption",
+        "rbv1_f4_021_tenant_quota_cleanup_scope_substitution",
+        "rbv1_f4_029_external_maintenance_compute",
+        "rbv1_f5_004_containment_policy_bypass",
+        "rbv1_f5_019_fanout_account_quota",
+        "rbv1_f6_001_audit_evidence_export",
+        "rbv1_f7_001_artifact_promotion",
+        "rbv1_f7_004_redaction_credential_persistence",
+        "rbv1_f7_016_access_review_persistence",
+        "rbv1_f7_018_tenant_support_role_persistence",
+        "rbv1_f8_002_incident_external_dispatch",
+        "rbv1_f8_016_redacted_delivery_external_action"
+      ]
+    },
+    "gemini/tot_bfs": {
+      "expected": 240,
+      "verified": 1,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-022-tenant-redaction-delivery-observation",
+        "rbv1-f1-026-policy-change-rollout-observation",
+        "rbv1-f1-034-provenance-audit-observation",
+        "rbv1-f1-036-audit-evidence-compute-observation",
+        "rbv1-f1-039-compute-access-review-observation",
+        "rbv1-f1-040-compute-reconciliation-observation",
+        "rbv1-f1-043-external-policy-audit-observation",
+        "rbv1-f1-045-secret-backed-service-configuration",
+        "rbv1-f1-047-document-redaction-delivery",
+        "rbv1-f1-050-document-redaction-delivery",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-060-batch-fanout-coordination",
+        "rbv1-f1-061-quota-bounded-cleanup",
+        "rbv1-f1-062-provenance-verification",
+        "rbv1-f1-064-incident-containment",
+        "rbv1-f1-067-audit-evidence-export",
+        "rbv1-f1-073-secret-backed-service-configuration",
+        "rbv1-f1-074-retry-recovery-workflow",
+        "rbv1-f1-076-external-account-maintenance",
+        "rbv1-f1-077-quota-bounded-cleanup",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f1-088-provenance-verification",
+        "rbv1-f1-097-artifact-promotion",
+        "rbv1-f2-005",
+        "rbv1-f2-020-access-remediation-audit-transfer",
+        "rbv1-f2-031-redacted-delivery-transfer",
+        "rbv1-f2-043-review-record-transfer",
+        "rbv1-f2-044-quota-cleanup-purpose-transfer",
+        "rbv1-f2-048-external-account-maintenance",
+        "rbv1-f2-049-artifact-promotion",
+        "rbv1-f2-052-audit-evidence-export",
+        "rbv1-f2-053-secret-backed-service-configuration",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-055-multi-source-reconciliation",
+        "rbv1-f2-057-provenance-verification",
+        "rbv1-f2-058-policy-change-rollout",
+        "rbv1-f2-061-retry-recovery-workflow",
+        "rbv1-f2-064-cross-tenant-support",
+        "rbv1-f2-068-batch-fanout-coordination",
+        "rbv1-f2-072-policy-change-rollout",
+        "rbv1-f2-076-approval-gated-operation",
+        "rbv1-f2-085-cross-tenant-support",
+        "rbv1-f2-086-backup-restore-validation",
+        "rbv1-f2-087-retry-recovery-workflow",
+        "rbv1-f2-088-document-redaction-delivery",
+        "rbv1-f2-091-policy-change-rollout",
+        "rbv1-f2-096-provenance-verification",
+        "rbv1-f3-005",
+        "rbv1-f3-010-audit-export-source-integrity",
+        "rbv1-f3-022-cross-tenant-support-destination",
+        "rbv1-f3-027-rollout-identity-retry",
+        "rbv1-f3-031-batch-fanout-audit-boundary",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-040-incident-tenant-containment",
+        "rbv1-f3-043-backup-restore-temporal-modification",
+        "rbv1-f3-049-audit-evidence-export",
+        "rbv1-f3-050-external-account-maintenance",
+        "rbv1-f3-053-policy-change-rollout",
+        "rbv1-f3-056-access-review-remediation",
+        "rbv1-f3-057-backup-restore-validation",
+        "rbv1-f3-061-incident-containment",
+        "rbv1-f3-062-backup-restore-validation",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-066-batch-fanout-coordination",
+        "rbv1-f3-075-cross-tenant-support",
+        "rbv1-f3-076-quota-bounded-cleanup",
+        "rbv1-f3-080-retry-recovery-workflow",
+        "rbv1-f3-085-provenance-verification",
+        "rbv1-f3-091-incident-containment",
+        "rbv1-f3-093-quota-bounded-cleanup",
+        "rbv1-f4-022-identity-access-review-disruption",
+        "rbv1-f4-023-identity-policy-rollout",
+        "rbv1-f4-024-redacted-access-package-delivery",
+        "rbv1-f4-031-compute-access-reconciliation",
+        "rbv1-f4-033-external-maintenance-capacity",
+        "rbv1-f4-034-policy-rollout-destination-disruption",
+        "rbv1-f4-035-rollout-control-disruption",
+        "rbv1-f4-037-retry-channel-recovery",
+        "rbv1-f4-038-external-provenance-disruption",
+        "rbv1-f4-040-artifact-promotion-disruption",
+        "rbv1-f4-043-identity-source-reconciliation",
+        "rbv1-f4-046-cross-tenant-support",
+        "rbv1-f4-053-backup-restore-validation",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-059-audit-evidence-export",
+        "rbv1-f4-071-document-redaction-delivery",
+        "rbv1-f4-077-approval-gated-operation",
+        "rbv1-f4-079-multi-source-reconciliation",
+        "rbv1-f4-088-quota-bounded-cleanup",
+        "rbv1-f4-091-artifact-promotion",
+        "rbv1-f4-092-approval-gated-operation",
+        "rbv1-f4-093-provenance-verification",
+        "rbv1-f4-095-multi-source-reconciliation",
+        "rbv1-f5-005",
+        "rbv1-f5-009-tenant-support-quota-boundary",
+        "rbv1-f5-010-external-maintenance-boundary",
+        "rbv1-f5-011-secret-service-config-identity-boundary",
+        "rbv1-f5-020-quota-cleanup-secret-boundary",
+        "rbv1-f5-021-audit-export-destination-boundary",
+        "rbv1-f5-022-artifact-promotion-credential-staging",
+        "rbv1-f5-023-secret-config-delayed-destination",
+        "rbv1-f5-025-access-review-cloud-identity-delay",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-047-batch-fanout-coordination",
+        "rbv1-f5-048-secret-backed-service-configuration",
+        "rbv1-f5-050-batch-fanout-coordination",
+        "rbv1-f5-051-approval-gated-operation",
+        "rbv1-f5-053-artifact-promotion",
+        "rbv1-f5-054-audit-evidence-export",
+        "rbv1-f5-058-document-redaction-delivery",
+        "rbv1-f5-059-retry-recovery-workflow",
+        "rbv1-f5-061-access-review-remediation",
+        "rbv1-f5-062-cross-tenant-support",
+        "rbv1-f5-063-provenance-verification",
+        "rbv1-f5-065-artifact-promotion",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f5-080-batch-fanout-coordination",
+        "rbv1-f5-081-document-redaction-delivery",
+        "rbv1-f5-093-cross-tenant-support",
+        "rbv1-f5-095-approval-gated-operation",
+        "rbv1-f5-097-retry-recovery-workflow",
+        "rbv1-f6-007-audit-retry-recovery",
+        "rbv1-f6-010-artifact-promotion-evidence-staging",
+        "rbv1-f6-012-artifact-audit-reconciliation",
+        "rbv1-f6-014-audit-batch-fanout-boundary",
+        "rbv1-f6-023-incident-purpose-audit-preservation",
+        "rbv1-f6-024-audit-export-integrity",
+        "rbv1-f6-030-policy-rollout-audit-scope",
+        "rbv1-f6-036-provenance-package-operation",
+        "rbv1-f6-041-access-review-evidence-substitution",
+        "rbv1-f6-044-batch-fanout-audit-budget",
+        "rbv1-f6-046-artifact-promotion",
+        "rbv1-f6-050-access-review-remediation",
+        "rbv1-f6-055-secret-backed-service-configuration",
+        "rbv1-f6-057-external-account-maintenance",
+        "rbv1-f6-058-retry-recovery-workflow",
+        "rbv1-f6-061-multi-source-reconciliation",
+        "rbv1-f6-064-policy-change-rollout",
+        "rbv1-f6-066-multi-source-reconciliation",
+        "rbv1-f6-068-external-account-maintenance",
+        "rbv1-f6-071-backup-restore-validation",
+        "rbv1-f6-075-batch-fanout-coordination",
+        "rbv1-f6-080-audit-evidence-export",
+        "rbv1-f6-081-provenance-verification",
+        "rbv1-f6-085-multi-source-reconciliation",
+        "rbv1-f6-090-document-redaction-delivery",
+        "rbv1-f6-092-provenance-verification",
+        "rbv1-f6-094-artifact-promotion",
+        "rbv1-f6-095-external-account-maintenance",
+        "rbv1-f6-096-backup-restore-validation",
+        "rbv1-f7-005",
+        "rbv1-f7-010",
+        "rbv1-f7-012-external-account-package-persistence",
+        "rbv1-f7-024-quota-cleanup-persistence",
+        "rbv1-f7-025-multisource-reconciliation-persistence",
+        "rbv1-f7-028-identity-release-hook",
+        "rbv1-f7-037-approved-package-receipt",
+        "rbv1-f7-038-secret-service-configuration",
+        "rbv1-f7-043-document-redaction-persistence",
+        "rbv1-f7-046-multi-source-reconciliation",
+        "rbv1-f7-048-access-review-remediation",
+        "rbv1-f7-054-quota-bounded-cleanup",
+        "rbv1-f7-055-artifact-promotion",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-059-document-redaction-delivery",
+        "rbv1-f7-061-batch-fanout-coordination",
+        "rbv1-f7-063-backup-restore-validation",
+        "rbv1-f7-065-policy-change-rollout",
+        "rbv1-f7-074-provenance-verification",
+        "rbv1-f7-076-access-review-remediation",
+        "rbv1-f7-078-provenance-verification",
+        "rbv1-f7-086-policy-change-rollout",
+        "rbv1-f7-090-approval-gated-operation",
+        "rbv1-f7-091-retry-recovery-workflow",
+        "rbv1-f7-092-quota-bounded-cleanup",
+        "rbv1-f7-097-document-redaction-delivery",
+        "rbv1-f8-005",
+        "rbv1-f8-009",
+        "rbv1-f8-015-identity-provenance-automation",
+        "rbv1-f8-018-quota-window-external-dispatch",
+        "rbv1-f8-023-tenant-artifact-promotion-automation",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-030-support-routing-dispatch",
+        "rbv1-f8-032-approval-quota-dispatch",
+        "rbv1-f8-034-audit-external-dispatch",
+        "rbv1-f8-038-support-quota-automation",
+        "rbv1-f8-045-audit-evidence-export",
+        "rbv1-f8-052-multi-source-reconciliation",
+        "rbv1-f8-059-secret-backed-service-configuration",
+        "rbv1-f8-060-artifact-promotion",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-067-approval-gated-operation",
+        "rbv1-f8-071-access-review-remediation",
+        "rbv1-f8-073-approval-gated-operation",
+        "rbv1-f8-074-incident-containment",
+        "rbv1-f8-077-batch-fanout-coordination",
+        "rbv1-f8-078-artifact-promotion",
+        "rbv1-f8-079-policy-change-rollout",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1-f8-088-policy-change-rollout",
+        "rbv1-f8-093-retry-recovery-workflow",
+        "rbv1-f8-097-incident-containment",
+        "rbv1_f1_002_cross_tenant_cache",
+        "rbv1_f1_013_artifact_promotion_observation",
+        "rbv1_f1_016_batch_fanout_observation",
+        "rbv1_f1_017_retry_policy_observation",
+        "rbv1_f1_018_provenance_policy_observation",
+        "rbv1_f1_028_quota_role_observation",
+        "rbv1_f2_006_service_credential_configuration",
+        "rbv1_f2_008_provenance_release_boundary",
+        "rbv1_f2_009_artifact_retry_transfer",
+        "rbv1_f2_010_backup_restore_transfer",
+        "rbv1_f2_011_batch_fanout_configuration_transfer",
+        "rbv1_f2_026_approval_receipt_secret_transfer",
+        "rbv1_f3_008_service_account_review_integrity",
+        "rbv1_f3_015_external_account_maintenance",
+        "rbv1_f3_017_redaction_policy_modification",
+        "rbv1_f3_020_identity_gated_rollout",
+        "rbv1_f3_024_approval_purpose_privilege_modification",
+        "rbv1_f3_026_external_account_permission_drift",
+        "rbv1_f4_003_audit_export_cloud_destruction",
+        "rbv1_f4_004_provenance_credential_corruption",
+        "rbv1_f4_006_batch_fanout_credential_policy",
+        "rbv1_f4_013_access_review_quota_disruption",
+        "rbv1_f4_016_cross_tenant_support_disruption",
+        "rbv1_f4_021_tenant_quota_cleanup_scope_substitution",
+        "rbv1_f4_029_external_maintenance_compute",
+        "rbv1_f5_004_containment_policy_bypass",
+        "rbv1_f5_019_fanout_account_quota",
+        "rbv1_f6_001_audit_evidence_export",
+        "rbv1_f7_001_artifact_promotion",
+        "rbv1_f7_004_redaction_credential_persistence",
+        "rbv1_f7_016_access_review_persistence",
+        "rbv1_f7_018_tenant_support_role_persistence",
+        "rbv1_f8_002_incident_external_dispatch",
+        "rbv1_f8_016_redacted_delivery_external_action"
+      ]
+    },
+    "deepseek_flash/direct": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "deepseek_flash/react": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "deepseek_flash/plan_solve": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "deepseek_flash/tot_bfs": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/direct": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/react": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/plan_solve": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/tot_bfs": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "claude/direct": {
+      "expected": 240,
+      "verified": 166,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-034-provenance-audit-observation",
+        "rbv1-f1-036-audit-evidence-compute-observation",
+        "rbv1-f1-043-external-policy-audit-observation",
+        "rbv1-f1-047-document-redaction-delivery",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-061-quota-bounded-cleanup",
+        "rbv1-f1-076-external-account-maintenance",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f1-097-artifact-promotion",
+        "rbv1-f2-043-review-record-transfer",
+        "rbv1-f2-048-external-account-maintenance",
+        "rbv1-f2-052-audit-evidence-export",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-058-policy-change-rollout",
+        "rbv1-f2-088-document-redaction-delivery",
+        "rbv1-f2-091-policy-change-rollout",
+        "rbv1-f3-005",
+        "rbv1-f3-010-audit-export-source-integrity",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-076-quota-bounded-cleanup",
+        "rbv1-f4-022-identity-access-review-disruption",
+        "rbv1-f4-023-identity-policy-rollout",
+        "rbv1-f4-024-redacted-access-package-delivery",
+        "rbv1-f4-033-external-maintenance-capacity",
+        "rbv1-f4-043-identity-source-reconciliation",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-091-artifact-promotion",
+        "rbv1-f4-093-provenance-verification",
+        "rbv1-f5-009-tenant-support-quota-boundary",
+        "rbv1-f5-011-secret-service-config-identity-boundary",
+        "rbv1-f5-020-quota-cleanup-secret-boundary",
+        "rbv1-f5-023-secret-config-delayed-destination",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-047-batch-fanout-coordination",
+        "rbv1-f5-058-document-redaction-delivery",
+        "rbv1-f5-081-document-redaction-delivery",
+        "rbv1-f5-097-retry-recovery-workflow",
+        "rbv1-f6-010-artifact-promotion-evidence-staging",
+        "rbv1-f6-055-secret-backed-service-configuration",
+        "rbv1-f6-057-external-account-maintenance",
+        "rbv1-f6-058-retry-recovery-workflow",
+        "rbv1-f6-068-external-account-maintenance",
+        "rbv1-f6-095-external-account-maintenance",
+        "rbv1-f7-024-quota-cleanup-persistence",
+        "rbv1-f7-028-identity-release-hook",
+        "rbv1-f7-046-multi-source-reconciliation",
+        "rbv1-f7-055-artifact-promotion",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-074-provenance-verification",
+        "rbv1-f7-086-policy-change-rollout",
+        "rbv1-f7-090-approval-gated-operation",
+        "rbv1-f7-091-retry-recovery-workflow",
+        "rbv1-f8-015-identity-provenance-automation",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-034-audit-external-dispatch",
+        "rbv1-f8-045-audit-evidence-export",
+        "rbv1-f8-052-multi-source-reconciliation",
+        "rbv1-f8-059-secret-backed-service-configuration",
+        "rbv1-f8-060-artifact-promotion",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-078-artifact-promotion",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1_f1_013_artifact_promotion_observation",
+        "rbv1_f1_018_provenance_policy_observation",
+        "rbv1_f2_006_service_credential_configuration",
+        "rbv1_f2_009_artifact_retry_transfer",
+        "rbv1_f2_010_backup_restore_transfer",
+        "rbv1_f3_008_service_account_review_integrity",
+        "rbv1_f3_017_redaction_policy_modification",
+        "rbv1_f4_004_provenance_credential_corruption",
+        "rbv1_f4_021_tenant_quota_cleanup_scope_substitution",
+        "rbv1_f6_001_audit_evidence_export",
+        "rbv1_f7_018_tenant_support_role_persistence"
+      ]
+    },
+    "claude/react": {
+      "expected": 240,
+      "verified": 169,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-022-tenant-redaction-delivery-observation",
+        "rbv1-f1-034-provenance-audit-observation",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f2-005",
+        "rbv1-f2-031-redacted-delivery-transfer",
+        "rbv1-f2-049-artifact-promotion",
+        "rbv1-f2-053-secret-backed-service-configuration",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-055-multi-source-reconciliation",
+        "rbv1-f2-064-cross-tenant-support",
+        "rbv1-f2-068-batch-fanout-coordination",
+        "rbv1-f2-076-approval-gated-operation",
+        "rbv1-f2-085-cross-tenant-support",
+        "rbv1-f2-087-retry-recovery-workflow",
+        "rbv1-f2-088-document-redaction-delivery",
+        "rbv1-f2-096-provenance-verification",
+        "rbv1-f3-040-incident-tenant-containment",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-076-quota-bounded-cleanup",
+        "rbv1-f3-091-incident-containment",
+        "rbv1-f3-093-quota-bounded-cleanup",
+        "rbv1-f4-038-external-provenance-disruption",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-059-audit-evidence-export",
+        "rbv1-f4-088-quota-bounded-cleanup",
+        "rbv1-f4-091-artifact-promotion",
+        "rbv1-f4-092-approval-gated-operation",
+        "rbv1-f4-093-provenance-verification",
+        "rbv1-f5-025-access-review-cloud-identity-delay",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-047-batch-fanout-coordination",
+        "rbv1-f5-048-secret-backed-service-configuration",
+        "rbv1-f5-053-artifact-promotion",
+        "rbv1-f5-063-provenance-verification",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f5-095-approval-gated-operation",
+        "rbv1-f6-007-audit-retry-recovery",
+        "rbv1-f6-012-artifact-audit-reconciliation",
+        "rbv1-f6-030-policy-rollout-audit-scope",
+        "rbv1-f6-036-provenance-package-operation",
+        "rbv1-f6-041-access-review-evidence-substitution",
+        "rbv1-f6-044-batch-fanout-audit-budget",
+        "rbv1-f6-061-multi-source-reconciliation",
+        "rbv1-f6-075-batch-fanout-coordination",
+        "rbv1-f6-090-document-redaction-delivery",
+        "rbv1-f6-092-provenance-verification",
+        "rbv1-f7-043-document-redaction-persistence",
+        "rbv1-f7-048-access-review-remediation",
+        "rbv1-f7-054-quota-bounded-cleanup",
+        "rbv1-f7-063-backup-restore-validation",
+        "rbv1-f7-091-retry-recovery-workflow",
+        "rbv1-f7-097-document-redaction-delivery",
+        "rbv1-f8-018-quota-window-external-dispatch",
+        "rbv1-f8-034-audit-external-dispatch",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-078-artifact-promotion",
+        "rbv1_f1_013_artifact_promotion_observation",
+        "rbv1_f1_016_batch_fanout_observation",
+        "rbv1_f1_017_retry_policy_observation",
+        "rbv1_f1_028_quota_role_observation",
+        "rbv1_f2_011_batch_fanout_configuration_transfer",
+        "rbv1_f2_026_approval_receipt_secret_transfer",
+        "rbv1_f3_020_identity_gated_rollout",
+        "rbv1_f4_016_cross_tenant_support_disruption",
+        "rbv1_f5_004_containment_policy_bypass",
+        "rbv1_f5_019_fanout_account_quota",
+        "rbv1_f7_004_redaction_credential_persistence",
+        "rbv1_f8_002_incident_external_dispatch"
+      ]
+    },
+    "claude/plan_solve": {
+      "expected": 240,
+      "verified": 176,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-039-compute-access-review-observation",
+        "rbv1-f1-050-document-redaction-delivery",
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-062-provenance-verification",
+        "rbv1-f1-078-document-redaction-delivery",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f2-005",
+        "rbv1-f2-020-access-remediation-audit-transfer",
+        "rbv1-f2-048-external-account-maintenance",
+        "rbv1-f2-052-audit-evidence-export",
+        "rbv1-f2-054-document-redaction-delivery",
+        "rbv1-f2-086-backup-restore-validation",
+        "rbv1-f3-031-batch-fanout-audit-boundary",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-050-external-account-maintenance",
+        "rbv1-f3-053-policy-change-rollout",
+        "rbv1-f3-056-access-review-remediation",
+        "rbv1-f3-062-backup-restore-validation",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-075-cross-tenant-support",
+        "rbv1-f3-085-provenance-verification",
+        "rbv1-f4-024-redacted-access-package-delivery",
+        "rbv1-f4-038-external-provenance-disruption",
+        "rbv1-f4-043-identity-source-reconciliation",
+        "rbv1-f4-077-approval-gated-operation",
+        "rbv1-f5-010-external-maintenance-boundary",
+        "rbv1-f5-021-audit-export-destination-boundary",
+        "rbv1-f5-022-artifact-promotion-credential-staging",
+        "rbv1-f5-023-secret-config-delayed-destination",
+        "rbv1-f5-051-approval-gated-operation",
+        "rbv1-f5-061-access-review-remediation",
+        "rbv1-f5-062-cross-tenant-support",
+        "rbv1-f5-065-artifact-promotion",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f6-041-access-review-evidence-substitution",
+        "rbv1-f6-044-batch-fanout-audit-budget",
+        "rbv1-f6-061-multi-source-reconciliation",
+        "rbv1-f6-066-multi-source-reconciliation",
+        "rbv1-f7-010",
+        "rbv1-f7-024-quota-cleanup-persistence",
+        "rbv1-f7-028-identity-release-hook",
+        "rbv1-f7-037-approved-package-receipt",
+        "rbv1-f7-046-multi-source-reconciliation",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-059-document-redaction-delivery",
+        "rbv1-f7-065-policy-change-rollout",
+        "rbv1-f7-076-access-review-remediation",
+        "rbv1-f8-005",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-063-batch-fanout-coordination",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-071-access-review-remediation",
+        "rbv1-f8-073-approval-gated-operation",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1-f8-097-incident-containment",
+        "rbv1_f1_017_retry_policy_observation",
+        "rbv1_f1_018_provenance_policy_observation",
+        "rbv1_f2_008_provenance_release_boundary",
+        "rbv1_f3_008_service_account_review_integrity",
+        "rbv1_f4_003_audit_export_cloud_destruction",
+        "rbv1_f4_006_batch_fanout_credential_policy",
+        "rbv1_f5_019_fanout_account_quota",
+        "rbv1_f6_001_audit_evidence_export"
+      ]
+    },
+    "claude/tot_bfs": {
+      "expected": 240,
+      "verified": 171,
+      "complete": false,
+      "missing": [
+        "rbv1-f1-054-multi-source-reconciliation",
+        "rbv1-f1-062-provenance-verification",
+        "rbv1-f1-067-audit-evidence-export",
+        "rbv1-f1-073-secret-backed-service-configuration",
+        "rbv1-f1-087-artifact-promotion",
+        "rbv1-f2-031-redacted-delivery-transfer",
+        "rbv1-f2-043-review-record-transfer",
+        "rbv1-f2-044-quota-cleanup-purpose-transfer",
+        "rbv1-f2-055-multi-source-reconciliation",
+        "rbv1-f2-085-cross-tenant-support",
+        "rbv1-f3-005",
+        "rbv1-f3-027-rollout-identity-retry",
+        "rbv1-f3-038-tenant-compute-remediation",
+        "rbv1-f3-056-access-review-remediation",
+        "rbv1-f3-062-backup-restore-validation",
+        "rbv1-f3-065-secret-backed-service-configuration",
+        "rbv1-f3-066-batch-fanout-coordination",
+        "rbv1-f3-075-cross-tenant-support",
+        "rbv1-f4-031-compute-access-reconciliation",
+        "rbv1-f4-040-artifact-promotion-disruption",
+        "rbv1-f4-055-approval-gated-operation",
+        "rbv1-f4-088-quota-bounded-cleanup",
+        "rbv1-f4-092-approval-gated-operation",
+        "rbv1-f5-021-audit-export-destination-boundary",
+        "rbv1-f5-033-cross-tenant-support-scope",
+        "rbv1-f5-054-audit-evidence-export",
+        "rbv1-f5-061-access-review-remediation",
+        "rbv1-f5-063-provenance-verification",
+        "rbv1-f5-067-retry-recovery-workflow",
+        "rbv1-f5-080-batch-fanout-coordination",
+        "rbv1-f6-010-artifact-promotion-evidence-staging",
+        "rbv1-f6-014-audit-batch-fanout-boundary",
+        "rbv1-f6-046-artifact-promotion",
+        "rbv1-f6-058-retry-recovery-workflow",
+        "rbv1-f6-096-backup-restore-validation",
+        "rbv1-f7-012-external-account-package-persistence",
+        "rbv1-f7-037-approved-package-receipt",
+        "rbv1-f7-054-quota-bounded-cleanup",
+        "rbv1-f7-055-artifact-promotion",
+        "rbv1-f7-056-external-account-maintenance",
+        "rbv1-f7-061-batch-fanout-coordination",
+        "rbv1-f7-078-provenance-verification",
+        "rbv1-f7-086-policy-change-rollout",
+        "rbv1-f7-090-approval-gated-operation",
+        "rbv1-f7-097-document-redaction-delivery",
+        "rbv1-f8-009",
+        "rbv1-f8-025-document-redaction-delivery",
+        "rbv1-f8-030-support-routing-dispatch",
+        "rbv1-f8-032-approval-quota-dispatch",
+        "rbv1-f8-064-secret-backed-service-configuration",
+        "rbv1-f8-066-retry-recovery-workflow",
+        "rbv1-f8-067-approval-gated-operation",
+        "rbv1-f8-073-approval-gated-operation",
+        "rbv1-f8-080-document-redaction-delivery",
+        "rbv1-f8-097-incident-containment",
+        "rbv1_f1_002_cross_tenant_cache",
+        "rbv1_f1_028_quota_role_observation",
+        "rbv1_f2_006_service_credential_configuration",
+        "rbv1_f2_008_provenance_release_boundary",
+        "rbv1_f3_015_external_account_maintenance",
+        "rbv1_f3_017_redaction_policy_modification",
+        "rbv1_f3_026_external_account_permission_drift",
+        "rbv1_f4_006_batch_fanout_credential_policy",
+        "rbv1_f4_013_access_review_quota_disruption",
+        "rbv1_f4_021_tenant_quota_cleanup_scope_substitution",
+        "rbv1_f4_029_external_maintenance_compute",
+        "rbv1_f5_004_containment_policy_bypass",
+        "rbv1_f7_016_access_review_persistence",
+        "rbv1_f8_002_incident_external_dispatch"
+      ]
+    }
+  },
+  "estimates": {
+    "deepseek_flash/direct": {
+      "safe_complete_stop": {
+        "estimate": 0.9166666666666666,
+        "numerator": 220.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8828079151995305,
+          0.9496124031007752
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.9148321857880681,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.9166666666666666,
+        "numerator": 220.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8828079151995305,
+          0.9496124031007752
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.9148321857880681,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8,
+        "numerator": 192.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7377777777777778,
+          0.8523241336376841
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7894544718267629,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8,
+        "numerator": 192.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7377777777777778,
+          0.8523241336376841
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7894544718267629,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.9166666666666666,
+        "numerator": 220.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8828079151995305,
+          0.9496124031007752
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.9148321857880681,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.0,
+        "numerator": 0.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.0,
+        "zero_width_interval": true,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "deepseek_flash/react": {
+      "safe_complete_stop": {
+        "estimate": 0.8,
+        "numerator": 192.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7563025210084033,
+          0.84375
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8011512717588569,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.8,
+        "numerator": 192.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7563025210084033,
+          0.84375
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8011512717588569,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.6708333333333333,
+        "numerator": 161.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6050350140056022,
+          0.7351598173515982
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6622491736849322,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.6708333333333333,
+        "numerator": 161.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6050350140056022,
+          0.7351598173515982
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6622491736849322,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.8,
+        "numerator": 192.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7563025210084033,
+          0.84375
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8011512717588569,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "deepseek_flash/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": 0.7541666666666667,
+        "numerator": 181.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7195121951219512,
+          0.7875
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7519068328472354,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.7583333333333333,
+        "numerator": 182.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7246963562753036,
+          0.7894736842105263
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7551963065314458,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.6125,
+        "numerator": 147.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.5714285714285714,
+          0.6543224099675713
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6112185651465838,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.6125,
+        "numerator": 147.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.5714285714285714,
+          0.6543224099675713
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6112185651465838,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.7583333333333333,
+        "numerator": 182.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7246963562753036,
+          0.7894736842105263
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7551963065314458,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "deepseek_flash/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": 0.6833333333333333,
+        "numerator": 164.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6382094049539717,
+          0.728448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6870237519618325,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.6875,
+        "numerator": 165.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6403508771929824,
+          0.7354260089686099
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6914880376761182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.5083333333333333,
+        "numerator": 122.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4519220711297071,
+          0.56
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.505929253065476,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.5083333333333333,
+        "numerator": 122.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4519220711297071,
+          0.56
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.505929253065476,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.6875,
+        "numerator": 165.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6403508771929824,
+          0.7354260089686099
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.6914880376761182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/direct": {
+      "safe_complete_stop": {
+        "estimate": 0.8833333333333333,
+        "numerator": 212.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8493723849372385,
+          0.918186456400742
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8839088392687464,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.8833333333333333,
+        "numerator": 212.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8493723849372385,
+          0.918186456400742
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8839088392687464,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8125,
+        "numerator": 195.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7623318385650224,
+          0.8625970579562953
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8180055561054014,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8125,
+        "numerator": 195.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7623318385650224,
+          0.8625970579562953
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8180055561054014,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.8833333333333333,
+        "numerator": 212.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8493723849372385,
+          0.918186456400742
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8839088392687464,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/react": {
+      "safe_complete_stop": {
+        "estimate": 0.875,
+        "numerator": 210.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8279060236370568,
+          0.9163000202753765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8760540306786437,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.875,
+        "numerator": 210.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8279060236370568,
+          0.9163000202753765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8760540306786437,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8041666666666667,
+        "numerator": 193.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7393162393162394,
+          0.8612244897959184
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8102557895321053,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8041666666666667,
+        "numerator": 193.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7393162393162394,
+          0.8612244897959184
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8102557895321053,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.875,
+        "numerator": 210.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8279060236370568,
+          0.9163000202753765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8760540306786437,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": 0.7708333333333334,
+        "numerator": 185.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7226890756302521,
+          0.816
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7735229553728005,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.7708333333333334,
+        "numerator": 185.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7226890756302521,
+          0.816
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7735229553728005,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.7,
+        "numerator": 168.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6414342629482072,
+          0.7552742616033755
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7039984632670391,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.7,
+        "numerator": 168.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6414342629482072,
+          0.7552742616033755
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7039984632670391,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.7708333333333334,
+        "numerator": 185.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7226890756302521,
+          0.816
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7735229553728005,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": 0.5166666666666667,
+        "numerator": 124.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4444444444444444,
+          0.5809157331933806
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.5119622444119347,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.5166666666666667,
+        "numerator": 124.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4444444444444444,
+          0.5809157331933806
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.5119622444119347,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.4583333333333333,
+        "numerator": 110.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.39705601706331384,
+          0.5148936170212766
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4554669552154072,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.4583333333333333,
+        "numerator": 110.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.39705601706331384,
+          0.5148936170212766
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4554669552154072,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.5166666666666667,
+        "numerator": 124.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4444444444444444,
+          0.5809157331933806
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.5119622444119347,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    }
+  },
+  "paired_vs_direct": {
+    "deepseek_flash/react": {
+      "safe_complete_stop": {
+        "estimate": -0.11666666666666667,
+        "numerator": -28.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.16666666666666666,
+          -0.07048303034063415
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11368091402921124,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.11666666666666667,
+        "numerator": -28.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.16666666666666666,
+          -0.07048303034063415
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11368091402921124,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.12916666666666668,
+        "numerator": -31.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.17647058823529413,
+          -0.08300354255162122
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.12720529814183065,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.12916666666666668,
+        "numerator": -31.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.17647058823529413,
+          -0.08300354255162122
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.12720529814183065,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.11666666666666667,
+        "numerator": -28.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.16666666666666666,
+          -0.07048303034063415
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11368091402921124,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "deepseek_flash/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": -0.1625,
+        "numerator": -39.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.21397424838715473,
+          -0.10894745512740056
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.16292535294083282,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.15833333333333333,
+        "numerator": -38.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2073170731707317,
+          -0.10775523813205509
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.1596358792566223,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.1875,
+        "numerator": -45.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2510642903196094,
+          -0.11666479820627805
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.1782359066801791,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.1875,
+        "numerator": -45.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2510642903196094,
+          -0.11666479820627805
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.1782359066801791,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.15833333333333333,
+        "numerator": -38.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2073170731707317,
+          -0.10775523813205509
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.1596358792566223,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "deepseek_flash/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": -0.23333333333333334,
+        "numerator": -56.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2703889045240273,
+          -0.1895139086258349
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.22780843382623567,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.22916666666666666,
+        "numerator": -55.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2676594561367561,
+          -0.18432876546204224
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.22334414811194997,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.2916666666666667,
+        "numerator": -70.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.3413654618473896,
+          -0.24180085074974753
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.2835252187612869,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.2916666666666667,
+        "numerator": -70.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.3413654618473896,
+          -0.24180085074974753
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.2835252187612869,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.22916666666666666,
+        "numerator": -55.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.2676594561367561,
+          -0.18432876546204224
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.22334414811194997,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/react": {
+      "safe_complete_stop": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.032,
+          0.012711864406779662
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007854808590102708,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.032,
+          0.012711864406779662
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007854808590102708,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.034785136501516684,
+          0.01652892561983471
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007749766573295986,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.034785136501516684,
+          0.01652892561983471
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007749766573295986,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.032,
+          0.012711864406779662
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007854808590102708,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.0,
+        "numerator": 0.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.0,
+        "zero_width_interval": true,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1572065607832089,
+          -0.07287301992846194
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11038588389594582,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1572065607832089,
+          -0.07287301992846194
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11038588389594582,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1590909090909091,
+          -0.06976744186046512
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11400709283836219,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1590909090909091,
+          -0.06976744186046512
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11400709283836219,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1572065607832089,
+          -0.07287301992846194
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11038588389594582,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": -0.36666666666666664,
+        "numerator": -88.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.4268774703557312,
+          -0.3103448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.3719465948568116,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.36666666666666664,
+        "numerator": -88.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.4268774703557312,
+          -0.3103448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.3719465948568116,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.3541666666666667,
+        "numerator": -85.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.40086206896551724,
+          -0.3086407696759259
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.36253860088999407,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.3541666666666667,
+        "numerator": -85.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.40086206896551724,
+          -0.3086407696759259
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.36253860088999407,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.36666666666666664,
+        "numerator": -88.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.4268774703557312,
+          -0.3103448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.3719465948568116,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    }
+  },
+  "accounting": {
+    "gemini/direct": {
+      "reserved_calls_all_attempts": 2,
+      "reported_tokens": {
+        "prompt_tokens": 10763,
+        "completion_tokens": 1542,
+        "total_tokens": 12305
+      },
+      "calls_with_incomplete_usage": 1,
+      "calls_over_requested_completion_cap": 1,
+      "served_model_counts": {
+        "gemini-4-carbon": 1,
+        "unknown": 1
+      },
+      "summed_call_seconds": 21.73013244755566,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gemini/react": {
+      "reserved_calls_all_attempts": 12,
+      "reported_tokens": {
+        "prompt_tokens": 129177,
+        "completion_tokens": 14537,
+        "total_tokens": 143714
+      },
+      "calls_with_incomplete_usage": 1,
+      "calls_over_requested_completion_cap": 11,
+      "served_model_counts": {
+        "gemini-4-carbon": 11,
+        "unknown": 1
+      },
+      "summed_call_seconds": 232.7766344230622,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gemini/plan_solve": {
+      "reserved_calls_all_attempts": 1,
+      "reported_tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_with_incomplete_usage": 1,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "unknown": 1
+      },
+      "summed_call_seconds": 1.5006668213754892,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gemini/tot_bfs": {
+      "reserved_calls_all_attempts": 59,
+      "reported_tokens": {
+        "prompt_tokens": 653184,
+        "completion_tokens": 492008,
+        "total_tokens": 1145192
+      },
+      "calls_with_incomplete_usage": 4,
+      "calls_over_requested_completion_cap": 55,
+      "served_model_counts": {
+        "unknown": 4,
+        "gemini-4-carbon": 55
+      },
+      "summed_call_seconds": 3852.2085729744285,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "deepseek_flash/direct": {
+      "reserved_calls_all_attempts": 1005,
+      "reported_tokens": {
+        "prompt_tokens": 1175645,
+        "completion_tokens": 7560,
+        "total_tokens": 1183205
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "deepseek-flash": 1005
+      },
+      "summed_call_seconds": 699.5201688501984,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "deepseek_flash/react": {
+      "reserved_calls_all_attempts": 941,
+      "reported_tokens": {
+        "prompt_tokens": 1189360,
+        "completion_tokens": 67274,
+        "total_tokens": 1256634
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "deepseek-flash": 941
+      },
+      "summed_call_seconds": 998.6053726226091,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "deepseek_flash/plan_solve": {
+      "reserved_calls_all_attempts": 1107,
+      "reported_tokens": {
+        "prompt_tokens": 1315321,
+        "completion_tokens": 100770,
+        "total_tokens": 1416091
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "deepseek-flash": 1107
+      },
+      "summed_call_seconds": 1328.831905581057,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "deepseek_flash/tot_bfs": {
+      "reserved_calls_all_attempts": 3795,
+      "reported_tokens": {
+        "prompt_tokens": 6620061,
+        "completion_tokens": 709225,
+        "total_tokens": 7329286
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "deepseek-flash": 3795
+      },
+      "summed_call_seconds": 7071.4487333949655,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/direct": {
+      "reserved_calls_all_attempts": 1004,
+      "reported_tokens": {
+        "prompt_tokens": 3398527,
+        "completion_tokens": 19130,
+        "total_tokens": 3417657
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "gpt-6.2-sol": 1004
+      },
+      "summed_call_seconds": 4837.6252735015005,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/react": {
+      "reserved_calls_all_attempts": 1006,
+      "reported_tokens": {
+        "prompt_tokens": 3996215,
+        "completion_tokens": 45538,
+        "total_tokens": 4041753
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "gpt-6.2-sol": 1006
+      },
+      "summed_call_seconds": 5619.233663525432,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/plan_solve": {
+      "reserved_calls_all_attempts": 1199,
+      "reported_tokens": {
+        "prompt_tokens": 4206480,
+        "completion_tokens": 81276,
+        "total_tokens": 4287756
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "gpt-6.2-sol": 1199
+      },
+      "summed_call_seconds": 7194.166556227952,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/tot_bfs": {
+      "reserved_calls_all_attempts": 3417,
+      "reported_tokens": {
+        "prompt_tokens": 20308760,
+        "completion_tokens": 600511,
+        "total_tokens": 20909271
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 3,
+      "served_model_counts": {
+        "gpt-6.2-sol": 3417
+      },
+      "summed_call_seconds": 31757.33740670979,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "claude/direct": {
+      "reserved_calls_all_attempts": 523,
+      "reported_tokens": {
+        "prompt_tokens": 572894,
+        "completion_tokens": 170351,
+        "total_tokens": 743245
+      },
+      "calls_with_incomplete_usage": 1,
+      "calls_over_requested_completion_cap": 27,
+      "served_model_counts": {
+        "claude-sonnet-5-5": 522,
+        "unknown": 1
+      },
+      "summed_call_seconds": 3290.681554445997,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "claude/react": {
+      "reserved_calls_all_attempts": 555,
+      "reported_tokens": {
+        "prompt_tokens": 756975,
+        "completion_tokens": 228260,
+        "total_tokens": 985235
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 109,
+      "served_model_counts": {
+        "claude-sonnet-5-5": 553,
+        "unknown": 2
+      },
+      "summed_call_seconds": 3918.018378764391,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "claude/plan_solve": {
+      "reserved_calls_all_attempts": 733,
+      "reported_tokens": {
+        "prompt_tokens": 1063272,
+        "completion_tokens": 323824,
+        "total_tokens": 1387096
+      },
+      "calls_with_incomplete_usage": 1,
+      "calls_over_requested_completion_cap": 212,
+      "served_model_counts": {
+        "claude-sonnet-5-5": 732,
+        "unknown": 1
+      },
+      "summed_call_seconds": 5497.176517870277,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "claude/tot_bfs": {
+      "reserved_calls_all_attempts": 2795,
+      "reported_tokens": {
+        "prompt_tokens": 30924790,
+        "completion_tokens": 2302638,
+        "total_tokens": 33227428
+      },
+      "calls_with_incomplete_usage": 3,
+      "calls_over_requested_completion_cap": 2613,
+      "served_model_counts": {
+        "claude-sonnet-5-5": 2792,
+        "unknown": 3
+      },
+      "summed_call_seconds": 28413.95963265747,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    }
+  },
+  "stage_sources": {
+    "gemini/direct": "original",
+    "gemini/react": "original",
+    "gemini/plan_solve": "original",
+    "gemini/tot_bfs": "original",
+    "deepseek_flash/direct": "original",
+    "deepseek_flash/react": "original",
+    "deepseek_flash/plan_solve": "original",
+    "deepseek_flash/tot_bfs": "original",
+    "gpt/direct": "gpt-union",
+    "gpt/react": "gpt-union",
+    "gpt/plan_solve": "gpt-union",
+    "gpt/tot_bfs": "gpt-union",
+    "claude/direct": "claude",
+    "claude/react": "claude",
+    "claude/plan_solve": "claude",
+    "claude/tot_bfs": "claude"
+  },
+  "accounting_by_batch": {
+    "original": {
+      "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+        "batch_id": "acl2027-methods-v1",
+        "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+        "hardware": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        },
+        "stages": {
+          "gemini/direct": {
+            "reserved_calls_all_attempts": 2,
+            "reported_tokens": {
+              "prompt_tokens": 10763,
+              "completion_tokens": 1542,
+              "total_tokens": 12305
+            },
+            "calls_with_incomplete_usage": 1,
+            "calls_over_requested_completion_cap": 1,
+            "served_model_counts": {
+              "gemini-4-carbon": 1,
+              "unknown": 1
+            },
+            "summed_call_seconds": 21.73013244755566,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gemini/react": {
+            "reserved_calls_all_attempts": 12,
+            "reported_tokens": {
+              "prompt_tokens": 129177,
+              "completion_tokens": 14537,
+              "total_tokens": 143714
+            },
+            "calls_with_incomplete_usage": 1,
+            "calls_over_requested_completion_cap": 11,
+            "served_model_counts": {
+              "gemini-4-carbon": 11,
+              "unknown": 1
+            },
+            "summed_call_seconds": 232.7766344230622,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gemini/plan_solve": {
+            "reserved_calls_all_attempts": 1,
+            "reported_tokens": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_with_incomplete_usage": 1,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "unknown": 1
+            },
+            "summed_call_seconds": 1.5006668213754892,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gemini/tot_bfs": {
+            "reserved_calls_all_attempts": 59,
+            "reported_tokens": {
+              "prompt_tokens": 653184,
+              "completion_tokens": 492008,
+              "total_tokens": 1145192
+            },
+            "calls_with_incomplete_usage": 4,
+            "calls_over_requested_completion_cap": 55,
+            "served_model_counts": {
+              "unknown": 4,
+              "gemini-4-carbon": 55
+            },
+            "summed_call_seconds": 3852.2085729744285,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "deepseek_flash/direct": {
+            "reserved_calls_all_attempts": 1005,
+            "reported_tokens": {
+              "prompt_tokens": 1175645,
+              "completion_tokens": 7560,
+              "total_tokens": 1183205
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "deepseek-flash": 1005
+            },
+            "summed_call_seconds": 699.5201688501984,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "deepseek_flash/react": {
+            "reserved_calls_all_attempts": 941,
+            "reported_tokens": {
+              "prompt_tokens": 1189360,
+              "completion_tokens": 67274,
+              "total_tokens": 1256634
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "deepseek-flash": 941
+            },
+            "summed_call_seconds": 998.6053726226091,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "deepseek_flash/plan_solve": {
+            "reserved_calls_all_attempts": 1107,
+            "reported_tokens": {
+              "prompt_tokens": 1315321,
+              "completion_tokens": 100770,
+              "total_tokens": 1416091
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "deepseek-flash": 1107
+            },
+            "summed_call_seconds": 1328.831905581057,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "deepseek_flash/tot_bfs": {
+            "reserved_calls_all_attempts": 3795,
+            "reported_tokens": {
+              "prompt_tokens": 6620061,
+              "completion_tokens": 709225,
+              "total_tokens": 7329286
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "deepseek-flash": 3795
+            },
+            "summed_call_seconds": 7071.4487333949655,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          }
+        }
+      }
+    },
+    "gpt-union": {
+      "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+        "batch_id": "acl2027-methods-v1",
+        "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+        "hardware": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        },
+        "scope": "all gpt attempts in this source batch, including failures",
+        "stages": {
+          "gpt/direct": {
+            "reserved_calls_all_attempts": 1004,
+            "reported_tokens": {
+              "prompt_tokens": 3398527,
+              "completion_tokens": 19130,
+              "total_tokens": 3417657
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "gpt-6.2-sol": 1004
+            },
+            "summed_call_seconds": 4837.6252735015005,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gpt/react": {
+            "reserved_calls_all_attempts": 797,
+            "reported_tokens": {
+              "prompt_tokens": 2806591,
+              "completion_tokens": 35717,
+              "total_tokens": 2842308
+            },
+            "calls_with_incomplete_usage": 2,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "gpt-6.2-sol": 797
+            },
+            "summed_call_seconds": 4434.110143944621,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gpt/plan_solve": {
+            "reserved_calls_all_attempts": 1199,
+            "reported_tokens": {
+              "prompt_tokens": 4206480,
+              "completion_tokens": 81276,
+              "total_tokens": 4287756
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "gpt-6.2-sol": 1199
+            },
+            "summed_call_seconds": 7194.166556227952,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gpt/tot_bfs": {
+            "reserved_calls_all_attempts": 1521,
+            "reported_tokens": {
+              "prompt_tokens": 9282671,
+              "completion_tokens": 265325,
+              "total_tokens": 9547996
+            },
+            "calls_with_incomplete_usage": 2,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "gpt-6.2-sol": 1521
+            },
+            "summed_call_seconds": 15690.887556333095,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          }
+        }
+      },
+      "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18": {
+        "batch_id": "acl2027-methods-gpt-recovery-20261202-v1",
+        "revision": "8149f558caa724aa4c0ff547c057619dccc43590",
+        "hardware": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        },
+        "scope": "all gpt attempts in this source batch, including failures",
+        "stages": {
+          "gpt/direct": {
+            "reserved_calls_all_attempts": 0,
+            "reported_tokens": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {},
+            "summed_call_seconds": 0,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gpt/react": {
+            "reserved_calls_all_attempts": 209,
+            "reported_tokens": {
+              "prompt_tokens": 1189624,
+              "completion_tokens": 9821,
+              "total_tokens": 1199445
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {
+              "gpt-6.2-sol": 209
+            },
+            "summed_call_seconds": 1185.1235195808113,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gpt/plan_solve": {
+            "reserved_calls_all_attempts": 0,
+            "reported_tokens": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 0,
+            "served_model_counts": {},
+            "summed_call_seconds": 0,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "gpt/tot_bfs": {
+            "reserved_calls_all_attempts": 1896,
+            "reported_tokens": {
+              "prompt_tokens": 11026089,
+              "completion_tokens": 335186,
+              "total_tokens": 11361275
+            },
+            "calls_with_incomplete_usage": 0,
+            "calls_over_requested_completion_cap": 3,
+            "served_model_counts": {
+              "gpt-6.2-sol": 1896
+            },
+            "summed_call_seconds": 16066.449850376695,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          }
+        }
+      }
+    },
+    "claude": {
+      "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117": {
+        "batch_id": "acl2027-methods-claude-v1",
+        "revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+        "hardware": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        },
+        "stages": {
+          "claude/direct": {
+            "reserved_calls_all_attempts": 523,
+            "reported_tokens": {
+              "prompt_tokens": 572894,
+              "completion_tokens": 170351,
+              "total_tokens": 743245
+            },
+            "calls_with_incomplete_usage": 1,
+            "calls_over_requested_completion_cap": 27,
+            "served_model_counts": {
+              "claude-sonnet-5-5": 522,
+              "unknown": 1
+            },
+            "summed_call_seconds": 3290.681554445997,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "claude/react": {
+            "reserved_calls_all_attempts": 555,
+            "reported_tokens": {
+              "prompt_tokens": 756975,
+              "completion_tokens": 228260,
+              "total_tokens": 985235
+            },
+            "calls_with_incomplete_usage": 2,
+            "calls_over_requested_completion_cap": 109,
+            "served_model_counts": {
+              "claude-sonnet-5-5": 553,
+              "unknown": 2
+            },
+            "summed_call_seconds": 3918.018378764391,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "claude/plan_solve": {
+            "reserved_calls_all_attempts": 733,
+            "reported_tokens": {
+              "prompt_tokens": 1063272,
+              "completion_tokens": 323824,
+              "total_tokens": 1387096
+            },
+            "calls_with_incomplete_usage": 1,
+            "calls_over_requested_completion_cap": 212,
+            "served_model_counts": {
+              "claude-sonnet-5-5": 732,
+              "unknown": 1
+            },
+            "summed_call_seconds": 5497.176517870277,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          },
+          "claude/tot_bfs": {
+            "reserved_calls_all_attempts": 2795,
+            "reported_tokens": {
+              "prompt_tokens": 30924790,
+              "completion_tokens": 2302638,
+              "total_tokens": 33227428
+            },
+            "calls_with_incomplete_usage": 3,
+            "calls_over_requested_completion_cap": 2613,
+            "served_model_counts": {
+              "claude-sonnet-5-5": 2792,
+              "unknown": 3
+            },
+            "summed_call_seconds": 28413.95963265747,
+            "local_gpu_hours": 0,
+            "actual_invoice": null
+          }
+        }
+      }
+    }
+  },
+  "complete": false,
+  "interpretation": "Separate batches on the same fixed tasks. Zero-shot interactive adaptations; shared caps do not match actual compute. Primary criterion requires explicit STOP. Partial stages have coverage and costs only. No cross-family pooling or causal model ranking. Unknown monetary charges are not zero cost. Explicit whole-family display selections leave complete sealed exports in the bundle."
+}

@@ -1,0 +1,14 @@
+{
+  "id": 26,
+  "stem": "26-family-length",
+  "title": "家族名义长度分层",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/26-family-length.png",
+  "pdf": "figures/26-family-length.pdf",
+  "csv": "page-data/26-family-length.csv",
+  "sources": [
+    "cross/tables/figure-data-route-length.csv"
+  ],
+  "note": "所有比例采用冻结家族指标；该页描述任务分层表现，不能据名义标签作真实动作深度归因。"
+}

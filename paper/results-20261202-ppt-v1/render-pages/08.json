@@ -1,0 +1,15 @@
+{
+  "id": 8,
+  "stem": "08-latest-pilots",
+  "title": "最新独立小批量",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/08-latest-pilots.png",
+  "pdf": "figures/08-latest-pilots.pdf",
+  "csv": "page-data/08-latest-pilots.csv",
+  "sources": [
+    "neon/audit.json",
+    "claude/audit.json"
+  ],
+  "note": "柱上数字为成功任务数 / 24；14 个 workflow 聚类；描述性小样本，不作方法排名的确认性结论。\nNeon 为网关模型别名，未独立核实不可变权重；Neon 各方法相同 3 个任务未安全完成。"
+}

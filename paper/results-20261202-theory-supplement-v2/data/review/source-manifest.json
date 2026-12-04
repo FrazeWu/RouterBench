@@ -1,0 +1,21 @@
+{
+  "files": {
+    "report.json": {
+      "sha256": "ad3dc94f277a9265ab13eb576ab3782946332520fbabafb5b0a3c34e0b956d50",
+      "bytes": 7424
+    },
+    "route-diagnostics.jsonl": {
+      "sha256": "383928234558b0d277c9b6cf324617da914884cf8d62971150d7cf7e2f9faf58",
+      "bytes": 1729333
+    },
+    "stop-domain-sensitivity.csv": {
+      "sha256": "9ba1dad9e87783311a5731eda8d0c0199d25fc4a7fc6bd2fa892fa2c599ab13b",
+      "bytes": 600
+    },
+    "stop-domain-sensitivity.tex": {
+      "sha256": "4de8aade38f6574886c8414e232574c8f0a0656d359ec1d8c165b0bdc4d0a277",
+      "bytes": 958
+    }
+  },
+  "seal": "4ceb9e077d67afce79c700790de6e53182e6740d558de8d2be45c80d1576c949"
+}

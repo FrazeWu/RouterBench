@@ -1,0 +1,31 @@
+{
+  "source": "/root/autodl-tmp/RouterBench-task-execution-v2/artifacts/private/task-execution-v2/plan.json",
+  "source_sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce",
+  "new_sha256": "c7ae0fb8f3d606c7b2f10571fce4c92a6a22198be3f373caf17d672f7a66ac02",
+  "new_revision": "36d57aa9c3d97200cab86cfea07f6d7714a1b10d",
+  "equal_fields": [
+    "completion_tokens",
+    "dynamic_cases",
+    "dynamic_models",
+    "interface",
+    "inventory_audited",
+    "max_turns",
+    "models",
+    "presentation_seed",
+    "published_historical_e3",
+    "receipt_cases",
+    "reference_model",
+    "selection_seed",
+    "tasks"
+  ],
+  "allowed_differences": [
+    "protocol_id",
+    "revision",
+    "settings_sha256"
+  ],
+  "fixed_payload_digest": "eb38707b935606800453f3947cb60b3b5bfebd6df266db3ca8e6060dbd9e5d40",
+  "tasks": 240,
+  "dynamic_cases": 96,
+  "receipt_cases": 48,
+  "verified": true
+}

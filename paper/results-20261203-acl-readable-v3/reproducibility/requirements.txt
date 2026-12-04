@@ -1,0 +1,9 @@
+numpy==2.3.5
+matplotlib==3.11.2
+pillow==13.0.0
+httpx==0.28.1
+pydantic==2.13.4
+pyyaml==6.0.4
+z3-solver==4.15.4.0
+rich==14.3.4
+typer==0.29.3

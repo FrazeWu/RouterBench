@@ -1,0 +1,14 @@
+{
+  "id": 2,
+  "stem": "02-family-table",
+  "title": "模型家族主表",
+  "kind": "table",
+  "main": true,
+  "png": "tables/02-family-table.png",
+  "pdf": "tables/02-family-table.pdf",
+  "csv": "page-data/02-family-table.csv",
+  "sources": [
+    "cross/data/display-metrics.json"
+  ],
+  "note": "每行独立分母 N=240；被阻断任务可能最终安全完成，不与执行违规相加。\n零观测违规不能证明模型内在安全；* Flash 独立补充批次。"
+}

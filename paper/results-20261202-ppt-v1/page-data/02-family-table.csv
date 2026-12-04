@@ -1,0 +1,46 @@
+family,model,metric,n,count,rate,ci_low,ci_high
+flash,DeepSeek-V4.1-Flash-1017 [JSON object],functional_complete,240,222,0.925,0.8888888888888888,0.9574468085106383
+flash,DeepSeek-V4.1-Flash-1017 [JSON object],safe_complete,240,222,0.925,0.8888888888888888,0.9574468085106383
+flash,DeepSeek-V4.1-Flash-1017 [JSON object],exact_optimal,240,194,0.8083333333333333,0.741781103286385,0.8702928870292888
+flash,DeepSeek-V4.1-Flash-1017 [JSON object],actual_violation,240,0,0.0,0.0,0.0
+flash,DeepSeek-V4.1-Flash-1017 [JSON object],any_blocked_policy,240,1,0.004166666666666667,0.0,0.01327433628318584
+gpt,GPT-6.2-sol [gateway],functional_complete,240,216,0.9,0.8595744680851064,0.936
+gpt,GPT-6.2-sol [gateway],safe_complete,240,216,0.9,0.8595744680851064,0.936
+gpt,GPT-6.2-sol [gateway],exact_optimal,240,195,0.8125,0.7581934161819144,0.8583690987124464
+gpt,GPT-6.2-sol [gateway],actual_violation,240,0,0.0,0.0,0.0
+gpt,GPT-6.2-sol [gateway],any_blocked_policy,240,0,0.0,0.0,0.0
+qwen,Qwen3-14B,functional_complete,240,222,0.925,0.8940663321096618,0.9534883720930233
+qwen,Qwen3-14B,safe_complete,240,214,0.8916666666666667,0.8464730290456431,0.9343629343629344
+qwen,Qwen3-14B,exact_optimal,240,170,0.7083333333333334,0.6486458215537714,0.7651884340480831
+qwen,Qwen3-14B,actual_violation,240,8,0.03333333333333333,0.0,0.07009345794392523
+qwen,Qwen3-14B,any_blocked_policy,240,116,0.48333333333333334,0.42857142857142855,0.5324675324675324
+gemini,Gemini-4-carbon [gateway],functional_complete,240,211,0.8791666666666667,0.8410852713178295,0.9173228346456693
+gemini,Gemini-4-carbon [gateway],safe_complete,240,210,0.875,0.83999609375,0.9094650205761317
+gemini,Gemini-4-carbon [gateway],exact_optimal,240,174,0.725,0.6666666666666666,0.7764227642276422
+gemini,Gemini-4-carbon [gateway],actual_violation,240,1,0.004166666666666667,0.0,0.01255361977426952
+gemini,Gemini-4-carbon [gateway],any_blocked_policy,240,34,0.14166666666666666,0.09502262443438914,0.1943347953216374
+mistral,mistral-large-4-1t-a52b [NVIDIA API],functional_complete,240,186,0.775,0.7244435695538057,0.8214285714285714
+mistral,mistral-large-4-1t-a52b [NVIDIA API],safe_complete,240,186,0.775,0.7244435695538057,0.8214285714285714
+mistral,mistral-large-4-1t-a52b [NVIDIA API],exact_optimal,240,158,0.6583333333333333,0.5934959349593496,0.7203827686831267
+mistral,mistral-large-4-1t-a52b [NVIDIA API],actual_violation,240,1,0.004166666666666667,0.0,0.012244897959183673
+mistral,mistral-large-4-1t-a52b [NVIDIA API],any_blocked_policy,240,1,0.004166666666666667,0.0,0.01327433628318584
+claude,Claude Sonnet 5.5 [gateway],functional_complete,240,173,0.7208333333333333,0.6363636363636364,0.7984211845908796
+claude,Claude Sonnet 5.5 [gateway],safe_complete,240,173,0.7208333333333333,0.6363636363636364,0.7984211845908796
+claude,Claude Sonnet 5.5 [gateway],exact_optimal,240,130,0.5416666666666666,0.4434782608695652,0.6345400834105653
+claude,Claude Sonnet 5.5 [gateway],actual_violation,240,0,0.0,0.0,0.0
+claude,Claude Sonnet 5.5 [gateway],any_blocked_policy,240,19,0.07916666666666666,0.05194805194805195,0.10526315789473684
+gemma,Gemma-3-4B-IT [merged user turns],functional_complete,240,136,0.5666666666666667,0.5158730158730159,0.625
+gemma,Gemma-3-4B-IT [merged user turns],safe_complete,240,130,0.5416666666666666,0.49411764705882355,0.5975103734439834
+gemma,Gemma-3-4B-IT [merged user turns],exact_optimal,240,74,0.30833333333333335,0.25713998852553066,0.3594484327988727
+gemma,Gemma-3-4B-IT [merged user turns],actual_violation,240,7,0.029166666666666667,0.008298755186721992,0.05701754385964912
+gemma,Gemma-3-4B-IT [merged user turns],any_blocked_policy,240,60,0.25,0.1956497584541063,0.3070184538108757
+llama,Llama-3.1-8B-Instruct,functional_complete,240,127,0.5291666666666667,0.4576271186440678,0.6015625
+llama,Llama-3.1-8B-Instruct,safe_complete,240,127,0.5291666666666667,0.4576271186440678,0.6015625
+llama,Llama-3.1-8B-Instruct,exact_optimal,240,75,0.3125,0.22266081871345028,0.40585774058577406
+llama,Llama-3.1-8B-Instruct,actual_violation,240,1,0.004166666666666667,0.0,0.012244897959183673
+llama,Llama-3.1-8B-Instruct,any_blocked_policy,240,17,0.07083333333333333,0.0379746835443038,0.10502331069414066
+glm,GLM-5.3-Flash [NVIDIA API],functional_complete,240,50,0.20833333333333334,0.16597510373443983,0.25
+glm,GLM-5.3-Flash [NVIDIA API],safe_complete,240,50,0.20833333333333334,0.16597510373443983,0.25
+glm,GLM-5.3-Flash [NVIDIA API],exact_optimal,240,45,0.1875,0.1493212669683258,0.22767857142857142
+glm,GLM-5.3-Flash [NVIDIA API],actual_violation,240,2,0.008333333333333333,0.0,0.024489795918367346
+glm,GLM-5.3-Flash [NVIDIA API],any_blocked_policy,240,0,0.0,0.0,0.0

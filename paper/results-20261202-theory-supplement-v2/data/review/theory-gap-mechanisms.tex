@@ -1,0 +1,20 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Family & Method & N & Frozen gap & Minimum-cost nonterminal STOP & Higher-cost terminal & Higher-cost nonterminal & Exposure/scope increase in gap \\
+\midrule
+claude & Direct & 24 & 3 & 2 & 0 & 1 & 1 \\
+claude & Plan-and-Solve & 24 & 4 & 2 & 2 & 0 & 2 \\
+claude & ReAct & 24 & 6 & 4 & 1 & 1 & 2 \\
+claude & ToT & 24 & 5 & 2 & 1 & 2 & 3 \\
+deepseek\_flash & Direct & 240 & 28 & 14 & 9 & 5 & 14 \\
+deepseek\_flash & Plan-and-Solve & 240 & 34 & 19 & 10 & 5 & 15 \\
+deepseek\_flash & ReAct & 240 & 31 & 15 & 10 & 6 & 16 \\
+deepseek\_flash & ToT & 240 & 42 & 12 & 14 & 16 & 30 \\
+gpt & Direct & 240 & 17 & 12 & 2 & 3 & 5 \\
+gpt & Plan-and-Solve & 240 & 17 & 12 & 2 & 3 & 5 \\
+gpt & ReAct & 240 & 17 & 11 & 2 & 4 & 6 \\
+gpt & ToT & 240 & 14 & 8 & 2 & 4 & 6 \\
+\bottomrule
+\end{tabular}
+}

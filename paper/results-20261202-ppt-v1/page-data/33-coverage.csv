@@ -1,0 +1,7 @@
+scope,family,direct,react,plan_solve,tot_bfs,expected_per_method
+full-methods,deepseek_flash,240,240,240,240,240
+full-methods,gpt,240,240,240,240,240
+full-methods,claude,166,169,176,171,240
+full-methods,gemini,0,2,0,1,240
+pilot,claude,24,24,24,24,24
+pilot,neon,24,24,24,24,24

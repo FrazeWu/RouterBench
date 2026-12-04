@@ -1,0 +1,9 @@
+Batch,Group,Calls reserved,Calls with usage,Known tokens,Summed call seconds,Unreconciled
+task-execution-v2-glm-supplement-20261202-v2 / runs,glm,379,379,378834,5376.770393809304,0
+task-execution-v2-glm-supplement-20261202-v2 / runs,glm/probe,3,3,646,18.766704695299268,0
+task-execution-v2-api-preflight-20261130 / api-runs-gpt,gpt,1021,1020,1088820,3509.809397317469,0
+task-execution-v2-api-preflight-20261130 / api-runs-gpt,gpt/probe,4,4,1116,15.238797035068274,0
+task-execution-v2-api-preflight-20261130 / api-runs-mistral,mistral,558,556,630756,12377.77175031975,1
+task-execution-v2-api-preflight-20261130 / api-runs-mistral,mistral/probe,6,6,1813,28.986562952399254,0
+task-execution-v2-mistral-supplement-20261201 / runs,mistral,12,10,12263,129.9054446183145,0
+task-execution-v2-mistral-supplement-20261201 / runs,mistral/probe,3,3,915,64.67368512228131,0

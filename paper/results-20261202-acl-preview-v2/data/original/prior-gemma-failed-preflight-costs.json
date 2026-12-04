@@ -1,0 +1,26 @@
+{
+  "batch_id": "task-execution-v2-local-supplement-20261201",
+  "formal_tasks": 0,
+  "calls": [
+    {
+      "evidence_path": "runs/models/gemma/probe-1796120530452872674/00/receipt.json",
+      "http_status": 200,
+      "status": "received",
+      "seconds": 3.391194462776184,
+      "usage": {
+        "prompt_tokens": 37,
+        "completion_tokens": 6,
+        "total_tokens": 43
+      }
+    },
+    {
+      "evidence_path": "runs/models/gemma/probe-1796120530452872674/01/receipt.json",
+      "http_status": 400,
+      "status": "http_400",
+      "seconds": 0.01165757142007351,
+      "usage": null
+    }
+  ],
+  "retained_in_private_archive": true,
+  "included_in_new_formal_denominator": false
+}

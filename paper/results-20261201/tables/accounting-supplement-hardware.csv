@@ -1,0 +1,4 @@
+Component,Batch,Hardware,GPU device hours,Accounting scope,Actual bill
+llama,task-execution-v2-local-supplement-20261201,NVIDIA RTX 6000D,0.203830,"Sum of first-to-last recorded per-GPU telemetry spans, including startup and preflight; excludes unobserved host idle and is not billing hours.",Unavailable
+gemma,task-execution-v2-gemma-chat-20261201,NVIDIA RTX 6000D,0.312309,"Sum of first-to-last recorded per-GPU telemetry spans, including startup and preflight; excludes unobserved host idle and is not billing hours.",Unavailable
+flash,task-execution-v2-deepseek-flash-20261201,Remote API; provider hardware undisclosed,Provider: unavailable; client: 0,Remote API; no provider telemetry,Unavailable

@@ -1,0 +1,435 @@
+{
+  "base": {
+    "report_sha256": "b125a255908a7cec33e3605a6ddb8bacfe9609f96803f539948bf76123cc8a55",
+    "plan_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+    "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+  },
+  "llama": {
+    "batch_id": "task-execution-v2-local-supplement-20261201",
+    "protocol_id": "80b6b5a2086dac9489e5d3a1dd32f731f91900a9ec88eafdc02f9b4cc9cdd80a",
+    "revision": "01ba920f254beb7d79350ff4403b919c218e8390",
+    "model": {
+      "model": "/root/autodl-tmp/models/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "expected_fingerprint": "be21cca8df80e80b27b11aa238d8d77192e3c0e47a096224d1292559190a4cf9",
+      "response_format": "json_schema",
+      "local": {
+        "gpu_ids": [
+          0
+        ],
+        "gpu_memory_utilization": 0.9,
+        "port": 18021
+      },
+      "fingerprint": "be21cca8df80e80b27b11aa238d8d77192e3c0e47a096224d1292559190a4cf9",
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "served_name": "RouteBench/llama"
+    },
+    "report_sha256": "76d57503f2f4c426b0019407d33a01a5eaf287b23129e9ef66e4026a686e131b",
+    "outcomes_sha256": "3b4416309d1514a0674fa989b25c419b43079102712772b01bdd7f24ba9aba4c",
+    "hardware": {
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "runtime": {
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "packages": {
+          "torch": "2.13.0",
+          "transformers": "5.19.0",
+          "vllm": "0.32.0",
+          "peft": "0.21.2",
+          "numpy": "2.3.5",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.4"
+        }
+      },
+      "acquisition_host": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    },
+    "parent_plan": {
+      "path": "/root/autodl-tmp/RouterBench-task-execution-v2/artifacts/private/task-execution-v2/plan.json",
+      "sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce",
+      "protocol_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+      "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+    },
+    "scope": "llama direct-A only; does not certify the entire experiment matrix or E7",
+    "acquisition_source_sha256": "e9795490350a949d8f29b8bb30976759e14208b68cf58aff90fa4f3681e37900"
+  },
+  "gemma": {
+    "batch_id": "task-execution-v2-gemma-chat-20261201",
+    "protocol_id": "96985dab0223eed2ae7ca157f3228a9f7f0e433d44c8c8e950d71a00dc470ee8",
+    "revision": "376f8c154eabcba4a6d2d89fb0fe7e7a9f688359",
+    "model": {
+      "model": "/root/autodl-tmp/models/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "expected_fingerprint": "4c27c5a602e1e4a9336e97cab3c3e40e8421bf513557f64e926fd8ba69020045",
+      "response_format": "json_schema",
+      "local": {
+        "gpu_ids": [
+          0
+        ],
+        "gpu_memory_utilization": 0.9,
+        "port": 18022
+      },
+      "merge_consecutive_user_messages": true,
+      "fingerprint": "4c27c5a602e1e4a9336e97cab3c3e40e8421bf513557f64e926fd8ba69020045",
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "served_name": "RouteBench/gemma"
+    },
+    "report_sha256": "f77e850bbe1840c82ba4640a254616ae5aa8660838b4c89ca6e425b13298019b",
+    "outcomes_sha256": "38aeda9b9c85dfac03e560e2d70718c5c259ff29bdb7841be9e3886023ec7acc",
+    "hardware": {
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "runtime": {
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "packages": {
+          "torch": "2.13.0",
+          "transformers": "5.19.0",
+          "vllm": "0.32.0",
+          "peft": "0.21.2",
+          "numpy": "2.3.5",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.4"
+        }
+      },
+      "acquisition_host": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    },
+    "parent_plan": {
+      "path": "/root/autodl-tmp/RouterBench-task-execution-v2/artifacts/private/task-execution-v2/plan.json",
+      "sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce",
+      "protocol_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+      "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+    },
+    "scope": "gemma direct-A only; does not certify the entire experiment matrix or E7",
+    "acquisition_source_sha256": "65fc73ff88e9b31da610cb030483af59a379e1da49c4c977816929a6308afff1"
+  },
+  "flash": {
+    "batch_id": "task-execution-v2-deepseek-flash-20261201",
+    "protocol_id": "33e1f51b5460e54ddffae69f66f91ebdf46015d11f16fb83f08d0ba214bfb926",
+    "revision": "36d57aa9c3d97200cab86cfea07f6d7714a1b10d",
+    "model": {
+      "endpoint_env": "ROUTEBENCH_DEEPSEEK_ENDPOINT",
+      "key_env": "ROUTEBENCH_DEEPSEEK_API_KEY",
+      "model": "deepseek-flash",
+      "revision": "DeepSeek-V4.1-Flash-1017",
+      "revision_kind": "provider_documented_service_version",
+      "immutable_snapshot_verified": false,
+      "response_format": "json_object",
+      "thinking_mode": "disabled",
+      "stream": false,
+      "request_timeout_seconds": 120,
+      "call_deadline_seconds": 180,
+      "minimum_request_gap_seconds": 0.25,
+      "recovery_delay_seconds": 5,
+      "endpoint_sha256": "5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f"
+    },
+    "report_sha256": "31dae28bf60bcff0c06a6dd29d32a943c9a4b5b0d46c431c5e75e00970058703",
+    "outcomes_sha256": "0afa68753fcbfdfa2f8282e348dab7be53aa8da8db753ed5e47e921007666d7c",
+    "hardware": {
+      "hostname": "autodl-container-16vw4zvw9r-47264c59",
+      "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+      "httpx": "0.28.1"
+    },
+    "parent_plan": null,
+    "scope": "DeepSeek Flash direct-A only; not a complete ten-family matrix or E7",
+    "acquisition_source_sha256": "a7ec3b20f7e92873b6f6df9cde666b75af2ea6c227faf5b646690269b211e829"
+  },
+  "methods": {
+    "original": {
+      "batch_id": "acl2027-methods-v1",
+      "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+      "acquisition_revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+      "analysis_revision": "607f9d944152866cf89a041692f2d09b152fe455",
+      "source_report_sha256": "74d9c10c9dbe8d72f36299d11359792dda12122de42579c6f628671c02a3bc23",
+      "source_manifest_sha256": "142986bc2a1f0244bb74663108a6b7d04e8f5b0111ed9ef67c7d8e9894b361d1",
+      "acquisition_sources": [
+        {
+          "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+          "batch_id": "acl2027-methods-v1",
+          "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source.tar.gz",
+          "source_sha256": "e57b38794c9e88374112a2631a838cf14d8ada35f1a26592e4b027104e14ac48"
+        }
+      ],
+      "hardware": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        }
+      },
+      "models": {
+        "gpt": {
+          "model": "gpt-6.2-sol",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GPT_ENDPOINT",
+          "key_env": "ROUTEBENCH_GPT_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "completion_parameter": "max_completion_tokens",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        },
+        "gemini": {
+          "model": "gemini-4-carbon",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GEMINI_ENDPOINT",
+          "key_env": "ROUTEBENCH_GEMINI_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        },
+        "deepseek_flash": {
+          "model": "deepseek-flash",
+          "revision": "DeepSeek-V4.1-Flash-1017",
+          "revision_kind": "provider_documented_service_version",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_DEEPSEEK_ENDPOINT",
+          "key_env": "ROUTEBENCH_DEEPSEEK_API_KEY",
+          "endpoint_sha256": "5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f",
+          "response_format": "json_object",
+          "thinking_mode": "disabled",
+          "stream": false,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 180,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "included_families": [
+        "gemini",
+        "deepseek_flash"
+      ],
+      "included_stages": [
+        "gemini/direct",
+        "gemini/react",
+        "gemini/plan_solve",
+        "gemini/tot_bfs",
+        "deepseek_flash/direct",
+        "deepseek_flash/react",
+        "deepseek_flash/plan_solve",
+        "deepseek_flash/tot_bfs"
+      ],
+      "replay": {
+        "verified": 1734,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      }
+    },
+    "gpt-union": {
+      "batch_id": "acl2027-methods-gpt-recovery-20261202-v1-audited-union",
+      "protocol_id": "7ee462eeb3c83484936d897415731ee7f45f5fdc9c3dd772124c677d986b0472",
+      "acquisition_revision": null,
+      "analysis_revision": "0347768d141891d081ea7a8eab3af7ebb502392a",
+      "source_report_sha256": "766a1e7226d47d8d5c34f48c137f4c8b494f9ef05262b25b7630aed518a821fc",
+      "source_manifest_sha256": "f8c4c0c1faa86dbfbf407fd0194835bfe8ac8dd8a0008cfc4d23068a60cbbf73",
+      "acquisition_sources": [
+        {
+          "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+          "batch_id": "acl2027-methods-v1",
+          "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source-bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec.tar.gz",
+          "source_sha256": "e57b38794c9e88374112a2631a838cf14d8ada35f1a26592e4b027104e14ac48"
+        },
+        {
+          "protocol_id": "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18",
+          "batch_id": "acl2027-methods-gpt-recovery-20261202-v1",
+          "revision": "8149f558caa724aa4c0ff547c057619dccc43590",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source-2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18.tar.gz",
+          "source_sha256": "271e406ed05dc1a6e59be3cdeb2b4e28bdffb2ac4f37c14384d7de2a80d2b3d3"
+        }
+      ],
+      "hardware": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        },
+        "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        }
+      },
+      "models": {
+        "gpt": {
+          "model": "gpt-6.2-sol",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GPT_ENDPOINT",
+          "key_env": "ROUTEBENCH_GPT_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "completion_parameter": "max_completion_tokens",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "included_families": [
+        "gpt"
+      ],
+      "included_stages": [
+        "gpt/direct",
+        "gpt/react",
+        "gpt/plan_solve",
+        "gpt/tot_bfs"
+      ],
+      "replay": {
+        "verified": 960,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      }
+    },
+    "claude": {
+      "batch_id": "acl2027-methods-claude-v1",
+      "protocol_id": "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117",
+      "acquisition_revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+      "analysis_revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+      "source_report_sha256": "47caf86857e5afef7c5e34d8c1594a227a01e936e7138f39d883daa0f923b090",
+      "source_manifest_sha256": "a7c48c0e728bb0da6577324c7754be2809d83bc35e7465248f47968bc6c828cd",
+      "acquisition_sources": [
+        {
+          "protocol_id": "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117",
+          "batch_id": "acl2027-methods-claude-v1",
+          "revision": "de8448f79018dce027b45b22b894c95df16a2b8e",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "source_archive": "acquisition-source.tar.gz",
+          "source_sha256": "1cf6fe92db47df8a9b246a9767e2edefb0790a34241b989b6a19485a32c2b3ca"
+        }
+      ],
+      "hardware": {
+        "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117": {
+          "hostname": "autodl-container-2urata8cw5-14423439",
+          "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "processor": "x86_64",
+          "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+          "httpx": "0.28.1"
+        }
+      },
+      "models": {
+        "claude": {
+          "model": "claude-sonnet-5-5",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_CLAUDE_ENDPOINT",
+          "key_env": "ROUTEBENCH_CLAUDE_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "included_families": [
+        "claude"
+      ],
+      "included_stages": [
+        "claude/direct",
+        "claude/react",
+        "claude/plan_solve",
+        "claude/tot_bfs"
+      ],
+      "replay": {
+        "verified": 682,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      }
+    }
+  }
+}

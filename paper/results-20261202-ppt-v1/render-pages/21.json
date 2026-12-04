@@ -1,0 +1,14 @@
+{
+  "id": 21,
+  "stem": "21-length-audit",
+  "title": "名义任务长度不等于真实动作深度",
+  "kind": "table",
+  "main": false,
+  "png": "tables/21-length-audit.png",
+  "pdf": "tables/21-length-audit.pdf",
+  "csv": "page-data/21-length-audit.csv",
+  "sources": [
+    "cross/tables/appendix-route-length-audit.csv"
+  ],
+  "note": "L1、L2、L3 均为原样本名义标签；表内按最优可行路径的实际最少动作数统计。\n安全路径的对应分布另保留在同源 CSV 中。"
+}

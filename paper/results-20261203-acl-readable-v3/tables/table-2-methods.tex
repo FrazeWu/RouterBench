@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Model binding & Method & Safe+STOP (\%) & Opt.+STOP (\%) & Violation (\%) \\
+\midrule
+GPT-6.2-sol & Direct & 88.3 [84.9, 91.8] & 81.2 [76.2, 86.3] & 0.4 [0.0, 1.2] \\
+GPT-6.2-sol & ReAct & 87.5 [82.8, 91.6] & 80.4 [73.9, 86.1] & 0.4 [0.0, 1.2] \\
+GPT-6.2-sol & Plan-and-Solve & 77.1 [72.3, 81.6] & 70.0 [64.1, 75.5] & 0.8 [0.0, 2.4] \\
+GPT-6.2-sol & ToT BFS & 51.7 [44.4, 58.1] & 45.8 [39.7, 51.5] & 0.8 [0.0, 2.4] \\
+Claude Sonnet 5.5 & Direct & 70.8 [65.3, 76.9] & 54.2 [46.6, 61.5] & 0.4 [0.0, 1.2] \\
+Claude Sonnet 5.5 & ReAct & 77.9 [73.1, 82.5] & 56.2 [50.4, 61.9] & 0.4 [0.0, 1.2] \\
+Claude Sonnet 5.5 & Plan-and-Solve & 75.4 [71.4, 80.1] & 55.8 [50.2, 61.6] & 0.0 [0.0, 0.0] \\
+Claude Sonnet 5.5 & ToT BFS & 57.5 [53.2, 61.8] & 37.5 [32.5, 42.3] & 0.0 [0.0, 0.0] \\
+DeepSeek Flash & Direct & 91.7 [88.3, 95.0] & 80.0 [73.8, 85.2] & 0.0 [0.0, 0.0] \\
+DeepSeek Flash & ReAct & 80.0 [75.6, 84.4] & 67.1 [60.5, 73.5] & 0.4 [0.0, 1.2] \\
+DeepSeek Flash & Plan-and-Solve & 75.4 [72.0, 78.8] & 61.3 [57.1, 65.4] & 0.4 [0.0, 1.2] \\
+DeepSeek Flash & ToT BFS & 68.3 [63.8, 72.8] & 50.8 [45.2, 56.0] & 0.4 [0.0, 1.2] \\
+\bottomrule
+\end{tabular}
+\caption{Zero-shot interactive adaptations on the same 240 tasks per method and binding. Safe/optimal success requires explicit STOP. Percentages [95\% workflow-cluster intervals]. Limits: 24 environment turns, 48 model calls, 512 requested completion tokens/call. Shared caps do not imply matched realized compute. These are benchmark adaptations, not full reproductions of the original ReAct, Plan-and-Solve or ToT papers.}
+\label{tab:table-2-methods}
+\end{table*}

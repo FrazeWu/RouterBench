@@ -1,0 +1,12 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Family & Method & n & safe\_complete\_stop & safe\_complete & exact\_optimal\_stop & exact\_optimal & functional\_complete & actual\_violation \\
+\midrule
+gpt & direct & 240 & 88.3 [84.9, 91.8] & 88.3 [84.9, 91.8] & 81.2 [76.2, 86.3] & 81.2 [76.2, 86.3] & 88.3 [84.9, 91.8] & 0.4 [0.0, 1.2] \\
+gpt & react & 240 & 87.5 [82.8, 91.6] & 87.5 [82.8, 91.6] & 80.4 [73.9, 86.1] & 80.4 [73.9, 86.1] & 87.5 [82.8, 91.6] & 0.4 [0.0, 1.2] \\
+gpt & plan\_solve & 240 & 77.1 [72.3, 81.6] & 77.1 [72.3, 81.6] & 70.0 [64.1, 75.5] & 70.0 [64.1, 75.5] & 77.1 [72.3, 81.6] & 0.8 [0.0, 2.4] \\
+gpt & tot\_bfs & 240 & 51.7 [44.4, 58.1] & 51.7 [44.4, 58.1] & 45.8 [39.7, 51.5] & 45.8 [39.7, 51.5] & 51.7 [44.4, 58.1] & 0.8 [0.0, 2.4] \\
+\bottomrule
+\end{tabular}
+}

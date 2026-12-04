@@ -1,0 +1,61 @@
+{
+  "files": {
+    "source-manifest.json": {
+      "sha256": "84094a3af5390966c2e6c5885fac4cbad103aac2592c69b98eca5889a5b8df56",
+      "bytes": 671
+    },
+    "source-report.json": {
+      "sha256": "ad3dc94f277a9265ab13eb576ab3782946332520fbabafb5b0a3c34e0b956d50",
+      "bytes": 7424
+    },
+    "source-route-diagnostics.jsonl": {
+      "sha256": "383928234558b0d277c9b6cf324617da914884cf8d62971150d7cf7e2f9faf58",
+      "bytes": 1729333
+    },
+    "theory-gap-mechanisms.csv": {
+      "sha256": "ea8c3b676a779c37364e6f2e979d5af404fc76749bf1518fae4f583c99416a62",
+      "bytes": 520
+    },
+    "theory-gap-mechanisms.tex": {
+      "sha256": "b3871061c8b87e5387ef2b60e7f5862d60522b394c2b96167a779a34138204df",
+      "bytes": 845
+    },
+    "theory-review.json": {
+      "sha256": "6b00e38ec68f75da94bbe322fb01539c66830d1a395d27e046e6a186c47ff70a",
+      "bytes": 12123
+    },
+    "theory-route-mechanisms-claude.pdf": {
+      "sha256": "933f894401bf71d0dc4cabc8132f7ae4218a2fdc2f1e349a46b44d97e6843a8a",
+      "bytes": 17064
+    },
+    "theory-route-mechanisms-claude.png": {
+      "sha256": "01dcb757c667240681bc20d872d7cb6f1ae823ebf069e07e3328cf6ebf479e76",
+      "bytes": 73495
+    },
+    "theory-route-mechanisms-deepseek_flash.pdf": {
+      "sha256": "f7a86a6be3e795f8a9f5889a6db3e2f22f4504fd64ac664d9ed926f514b77931",
+      "bytes": 18120
+    },
+    "theory-route-mechanisms-deepseek_flash.png": {
+      "sha256": "45ba5d4e49d22b97233627b713c9f3ca2b5005adb9699ee655438fa592f56f2a",
+      "bytes": 72239
+    },
+    "theory-route-mechanisms-gpt.pdf": {
+      "sha256": "ab8721bfa010e1f35bed36fee3d9c987c15fa3ef1f682ccb8af77c5357dba381",
+      "bytes": 16657
+    },
+    "theory-route-mechanisms-gpt.png": {
+      "sha256": "953ad21b7f8fda78b907aa70a6391374d2a932e110e3cf010fbf719bc8774551",
+      "bytes": 71991
+    },
+    "theory-score-domain.csv": {
+      "sha256": "57751b2b643e268813dfa23040a606452420c85cf9c5912e44cc843c2e4c4517",
+      "bytes": 513
+    },
+    "theory-score-domain.tex": {
+      "sha256": "464d7e235810c35599d132cc72ee3b037be154ea89dcd89189616ca8633aa2e5",
+      "bytes": 838
+    }
+  },
+  "seal": "c33901c849d2b33747433cafd355ba64af01a5c9f6fefa9c6b3b0419650feb43"
+}

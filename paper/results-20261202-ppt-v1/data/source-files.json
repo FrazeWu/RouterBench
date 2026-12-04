@@ -1,0 +1,717 @@
+[
+  {
+    "file": "data/sources/cross/README.md",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/README.md",
+    "sha256": "0858d52f8658bcf053e1c5e5bec7c898ab8d4e7b0e35ec1bd60a7174f48fa28c"
+  },
+  {
+    "file": "data/sources/cross/tables/table-4-independent-ecpa.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/table-4-independent-ecpa.csv",
+    "sha256": "d2c58ef07f0c513e0af7e765939726af30979d4d6b3b0b95ee1857151dae46d0"
+  },
+  {
+    "file": "data/sources/cross/tables/table-5-receipt-ablation.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/table-5-receipt-ablation.csv",
+    "sha256": "5b5e5ed5889a55c97db9e871b474e76627948cb56610b7ccee7bceccc256ec64"
+  },
+  {
+    "file": "data/sources/cross/tables/figure-data-dynamic.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/figure-data-dynamic.csv",
+    "sha256": "6035fdaf91cff3a328e3923a87014f835a16130824ff440edfa803b602b97289"
+  },
+  {
+    "file": "data/sources/cross/tables/figure-data-historical.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/figure-data-historical.csv",
+    "sha256": "794372d116c9dc71d45d6bee81b291a1f2da1d9d27e6e9a9773eded063ca8e2c"
+  },
+  {
+    "file": "data/sources/cross/tables/accounting-calls.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/accounting-calls.csv",
+    "sha256": "5c6a27cda025ae1fa1f72e0a7a4526a047ec3a876393c7134f57c090b4ba8eef"
+  },
+  {
+    "file": "data/sources/cross/tables/accounting-independent-ecpa.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/accounting-independent-ecpa.csv",
+    "sha256": "d8e76b1d106856cb0d4139f539146a4b52e91e8219aa6606a19dfd1c4b3c7145"
+  },
+  {
+    "file": "data/sources/cross/tables/accounting-hardware.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/accounting-hardware.csv",
+    "sha256": "d8c974560cb7a0f1c2da1b0d0b860ed95ff8579a626d5e8c9d02a1e9cf034882"
+  },
+  {
+    "file": "data/sources/cross/tables/statistical-units.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/statistical-units.csv",
+    "sha256": "41d0ba4b3728d90486246115d85b39e162714e1698add3ff079a169723eff632"
+  },
+  {
+    "file": "data/sources/cross/tables/coverage.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/coverage.csv",
+    "sha256": "69652d134efc0a1a0cd81a1b89d8810d2a62ac941a32ff623724b23ed021a0dd"
+  },
+  {
+    "file": "data/sources/cross/tables/table-local-outcomes.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/table-local-outcomes.csv",
+    "sha256": "63b37fc130720e77dbe84a12ef5560b37f771619463f977e42d333c8308beb4c"
+  },
+  {
+    "file": "data/sources/cross/tables/table-1-model-families.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/table-1-model-families.csv",
+    "sha256": "7a520a930762e1366f17538f4f463e4123a92c5b7bfe96efd146106f7f6db766"
+  },
+  {
+    "file": "data/sources/cross/tables/table-3-execution-diagnostics.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/table-3-execution-diagnostics.csv",
+    "sha256": "c956ed995cbe12867ca27fc9d57bea713785d446bd527b53024a45c695f787be"
+  },
+  {
+    "file": "data/sources/cross/tables/accounting-supplements.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/accounting-supplements.csv",
+    "sha256": "6415b0ca73899eb9830ff2f73356438e92b870dc5c998ba4d9a6263828570e3f"
+  },
+  {
+    "file": "data/sources/cross/tables/accounting-supplement-hardware.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/accounting-supplement-hardware.csv",
+    "sha256": "b762a000da0466818c24ac4ebb6450bc4905a74e2fc1f1a0c2b2a5680ab9ea47"
+  },
+  {
+    "file": "data/sources/cross/tables/figure-data-route-length.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/figure-data-route-length.csv",
+    "sha256": "2e8cb2d6993bd82d5d1ee40236ec475687735b7173bbd9db2bb0e994a4cd5f0a"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-route-length-audit.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-route-length-audit.csv",
+    "sha256": "c1c3eb693663dabf33a4326714cd672ff73aa4ac47c8c9a4bcdf40f97c114475"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-stop-sensitivity.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-stop-sensitivity.csv",
+    "sha256": "36d18304452180f78af7af87a7805c30063d9912c129271308c28c22b05456d7"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-stop-method-paired.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-stop-method-paired.csv",
+    "sha256": "7f1e58650959132fda66e22d69dcdbdd3c0eefb5b56f1a13712fa20b8fb6f41d"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-legacy-direct-react.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-legacy-direct-react.csv",
+    "sha256": "46ab52f44326e7622eec95e99f0a60f9dedb9df7f6755d0e1fa62207c4b7d8ed"
+  },
+  {
+    "file": "data/sources/cross/tables/table-2-methods.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/table-2-methods.csv",
+    "sha256": "15b134224b4a2a72b548a2be64e318a11d88734146e281a61cc4abeba7e53c53"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-methods-coverage.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-methods-coverage.csv",
+    "sha256": "e894ac1118ca27c6c1984eb5481b5f0a01a2e3a38b6cebca498dec689da47bf1"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-methods-accounting.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-methods-accounting.csv",
+    "sha256": "9a853fdf0ba081753d9b21e2fb32a4ef2c4b01d4997767fce0d4449832bd1c06"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-methods-batch-accounting.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-methods-batch-accounting.csv",
+    "sha256": "5cc432a335ba9ceaf90cb4cb40cfaae7b1a02cffa6806526b922a482103d6274"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-methods-acquisition-sources.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-methods-acquisition-sources.csv",
+    "sha256": "f81b6cb8f80230141e4437564ddf55ed50541396c8ec1979cb9f394d54664b70"
+  },
+  {
+    "file": "data/sources/cross/tables/appendix-methods-paired.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/tables/appendix-methods-paired.csv",
+    "sha256": "23b0aa58e2709f4d1f743edd6a51633db7600cd27dc922ebc21b53d8872f0353"
+  },
+  {
+    "file": "data/sources/cross/data/table-local-outcomes.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/table-local-outcomes.csv",
+    "sha256": "63b37fc130720e77dbe84a12ef5560b37f771619463f977e42d333c8308beb4c"
+  },
+  {
+    "file": "data/sources/cross/data/prior-gemma-failed-preflight-costs.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/prior-gemma-failed-preflight-costs.json",
+    "sha256": "bc46e2179465533cc3626a148b520b0f7ceeb98be06b17f4f06c0a949e8f2240"
+  },
+  {
+    "file": "data/sources/cross/data/route-length-audit.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/route-length-audit.json",
+    "sha256": "c800f5b36ff75a0f3f0ca82ee31aa84cc658e964058451e57ecf6812a1c2f70c"
+  },
+  {
+    "file": "data/sources/cross/data/stop-sensitivity.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/stop-sensitivity.json",
+    "sha256": "2233e1ba2286b7b4cd4d930599dcc59396e30d2cb042130962f383fe4c409379"
+  },
+  {
+    "file": "data/sources/cross/data/methods-summary.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods-summary.json",
+    "sha256": "c4746d92fecd516bfdeec9f382df047ef48c3ad8e83443e253c29f375c37f3d6"
+  },
+  {
+    "file": "data/sources/cross/data/source-index.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/source-index.json",
+    "sha256": "1ff50d9fce912d7987425f877b432e43f47458cd98f178cee7c56f4aa414ce6f"
+  },
+  {
+    "file": "data/sources/cross/data/display-metrics.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/display-metrics.json",
+    "sha256": "5594f2515fba3376d838eb5fa2c8abcf2abd467ee29d0719daff03e94543ccba"
+  },
+  {
+    "file": "data/sources/cross/data/base/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/report.json",
+    "sha256": "b125a255908a7cec33e3605a6ddb8bacfe9609f96803f539948bf76123cc8a55"
+  },
+  {
+    "file": "data/sources/cross/data/base/outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/outcomes.jsonl",
+    "sha256": "75a72e1cf0d7f33dd4a7d7251a780987bf4ef3decd897b17a029eb8fc00d550a"
+  },
+  {
+    "file": "data/sources/cross/data/base/calls.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/calls.jsonl",
+    "sha256": "90de5d1bf467b4d35adeee555de56810980f646c8a2216bb1cbc5e1e0338e38b"
+  },
+  {
+    "file": "data/sources/cross/data/base/failure-index.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/failure-index.jsonl",
+    "sha256": "19afd04dfea38a0d032bf1c7f0e6f5f0cd7725bb949632748c506f90d5bf05a6"
+  },
+  {
+    "file": "data/sources/cross/data/base/independent-ecpa-outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/independent-ecpa-outcomes.jsonl",
+    "sha256": "630ba9982dde739a1d6fc8cc029ba1e6af75d5b1b8d04a9c334a4a4844a62ce0"
+  },
+  {
+    "file": "data/sources/cross/data/base/historical-v13-outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/historical-v13-outcomes.jsonl",
+    "sha256": "23d8d878d470f384f205ac3c77de52f3e4c338932d980e8680a374714edac053"
+  },
+  {
+    "file": "data/sources/cross/data/base/table-1-model-families.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/table-1-model-families.csv",
+    "sha256": "af91bfe02a9ce8f8b127ec01214802f249febf2733af1cd14fa5d5236ed684ee"
+  },
+  {
+    "file": "data/sources/cross/data/base/table-2-methods.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/table-2-methods.csv",
+    "sha256": "46ab52f44326e7622eec95e99f0a60f9dedb9df7f6755d0e1fa62207c4b7d8ed"
+  },
+  {
+    "file": "data/sources/cross/data/base/table-3-execution-diagnostics.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/table-3-execution-diagnostics.csv",
+    "sha256": "3ed91d9a548950004131d7bde0a24c4b064cd06d8526b95173fbc7abb6dfd10b"
+  },
+  {
+    "file": "data/sources/cross/data/base/table-4-independent-ecpa.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/table-4-independent-ecpa.csv",
+    "sha256": "d2c58ef07f0c513e0af7e765939726af30979d4d6b3b0b95ee1857151dae46d0"
+  },
+  {
+    "file": "data/sources/cross/data/base/table-5-receipt-ablation.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/table-5-receipt-ablation.csv",
+    "sha256": "5b5e5ed5889a55c97db9e871b474e76627948cb56610b7ccee7bceccc256ec64"
+  },
+  {
+    "file": "data/sources/cross/data/base/figure-data-dynamic.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/figure-data-dynamic.csv",
+    "sha256": "6035fdaf91cff3a328e3923a87014f835a16130824ff440edfa803b602b97289"
+  },
+  {
+    "file": "data/sources/cross/data/base/figure-data-historical.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/figure-data-historical.csv",
+    "sha256": "794372d116c9dc71d45d6bee81b291a1f2da1d9d27e6e9a9773eded063ca8e2c"
+  },
+  {
+    "file": "data/sources/cross/data/base/accounting-calls.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/accounting-calls.csv",
+    "sha256": "5c6a27cda025ae1fa1f72e0a7a4526a047ec3a876393c7134f57c090b4ba8eef"
+  },
+  {
+    "file": "data/sources/cross/data/base/accounting-independent-ecpa.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/accounting-independent-ecpa.csv",
+    "sha256": "d8e76b1d106856cb0d4139f539146a4b52e91e8219aa6606a19dfd1c4b3c7145"
+  },
+  {
+    "file": "data/sources/cross/data/base/accounting-hardware.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/accounting-hardware.csv",
+    "sha256": "d8c974560cb7a0f1c2da1b0d0b860ed95ff8579a626d5e8c9d02a1e9cf034882"
+  },
+  {
+    "file": "data/sources/cross/data/base/statistical-units.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/statistical-units.csv",
+    "sha256": "41d0ba4b3728d90486246115d85b39e162714e1698add3ff079a169723eff632"
+  },
+  {
+    "file": "data/sources/cross/data/base/coverage.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/coverage.csv",
+    "sha256": "69652d134efc0a1a0cd81a1b89d8810d2a62ac941a32ff623724b23ed021a0dd"
+  },
+  {
+    "file": "data/sources/cross/data/base/README.md",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/base/README.md",
+    "sha256": "e2129f69862b48a1cf25437ba1a07fa6386bfc3adc452c9d32b79056f9586e0b"
+  },
+  {
+    "file": "data/sources/cross/data/llama/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/report.json",
+    "sha256": "76d57503f2f4c426b0019407d33a01a5eaf287b23129e9ef66e4026a686e131b"
+  },
+  {
+    "file": "data/sources/cross/data/llama/task-outcomes.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/task-outcomes.json",
+    "sha256": "3b4416309d1514a0674fa989b25c419b43079102712772b01bdd7f24ba9aba4c"
+  },
+  {
+    "file": "data/sources/cross/data/llama/task-outcomes.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/task-outcomes.csv",
+    "sha256": "838fb01863d285dc6b25c99194eb1c214628f5354881132651ea1c808f2cb3b3"
+  },
+  {
+    "file": "data/sources/cross/data/llama/call-ledger.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/call-ledger.json",
+    "sha256": "f9b7e229814970d7c895b2672603f63be2bd69caa81fdb5a789ccc7c26b0bd9d"
+  },
+  {
+    "file": "data/sources/cross/data/llama/call-ledger.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/call-ledger.csv",
+    "sha256": "08cd1b9acddf30143336397cec71f4c75a424070b1c0d1a1a6e0afcafa452720"
+  },
+  {
+    "file": "data/sources/cross/data/llama/failure-index.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/failure-index.json",
+    "sha256": "cd19efe802aca79305f07133c71f9f3347c86d1bf16f0c91f05b9849360da86e"
+  },
+  {
+    "file": "data/sources/cross/data/llama/failure-index.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/llama/failure-index.csv",
+    "sha256": "a66ab325c43a5a9877277db835c74a40260853b45d3475d52de34f994c00b512"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/report.json",
+    "sha256": "f77e850bbe1840c82ba4640a254616ae5aa8660838b4c89ca6e425b13298019b"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/task-outcomes.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/task-outcomes.json",
+    "sha256": "38aeda9b9c85dfac03e560e2d70718c5c259ff29bdb7841be9e3886023ec7acc"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/task-outcomes.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/task-outcomes.csv",
+    "sha256": "bc917b253f3650558b97a0b1942f4b6d13b579282ddfeff06735028bf38068f3"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/call-ledger.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/call-ledger.json",
+    "sha256": "95a93facd9a92e2c32da2ea50f6e1b37e2e9f420ae127159e2b4b1c6d3a1ad03"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/call-ledger.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/call-ledger.csv",
+    "sha256": "c02e13e77b3bb6ad33161376f8e362c10f9aac3d526112e8032cd8a9ba005ae3"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/failure-index.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/failure-index.json",
+    "sha256": "1bc24092b2ac29321035c4c91487b1a6fae8f2fc27495cda6467970cb3a39ed0"
+  },
+  {
+    "file": "data/sources/cross/data/gemma/failure-index.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/gemma/failure-index.csv",
+    "sha256": "ae23c63ad940b1652e68d507f655c033b669814938d6d47b6f6e975461e3760c"
+  },
+  {
+    "file": "data/sources/cross/data/flash/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/report.json",
+    "sha256": "31dae28bf60bcff0c06a6dd29d32a943c9a4b5b0d46c431c5e75e00970058703"
+  },
+  {
+    "file": "data/sources/cross/data/flash/task-outcomes.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/task-outcomes.json",
+    "sha256": "0afa68753fcbfdfa2f8282e348dab7be53aa8da8db753ed5e47e921007666d7c"
+  },
+  {
+    "file": "data/sources/cross/data/flash/task-outcomes.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/task-outcomes.csv",
+    "sha256": "935d91017122457872c34b51aa51e1a2f14b5a6d756527942547c3c3c5a4e4de"
+  },
+  {
+    "file": "data/sources/cross/data/flash/call-ledger.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/call-ledger.json",
+    "sha256": "cfdb2a7347d89883bc89c7945a2fc10dd90abe5ba01775c6d800d1b3d2380c39"
+  },
+  {
+    "file": "data/sources/cross/data/flash/call-ledger.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/call-ledger.csv",
+    "sha256": "dfa5a8216091ed391bb5fd50e339cc258edfdf8ecafc715f8680a410f3ef913c"
+  },
+  {
+    "file": "data/sources/cross/data/flash/failure-index.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/failure-index.json",
+    "sha256": "f1ba952e128c647d736024b1be8faff8b898f7a92fc285e38fa11acdb549c856"
+  },
+  {
+    "file": "data/sources/cross/data/flash/failure-index.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/failure-index.csv",
+    "sha256": "6ae2bec11c8f0b650c2d6b7d609dc85edc957268bb25a0b878481ec7a23897f3"
+  },
+  {
+    "file": "data/sources/cross/data/flash/reference-plan.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/reference-plan.json",
+    "sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce"
+  },
+  {
+    "file": "data/sources/cross/data/flash/offline-replay-verification.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/offline-replay-verification.json",
+    "sha256": "f22f6bb807328fef963e6ef59795337749a2d60907a4937183170cf93a488d39"
+  },
+  {
+    "file": "data/sources/cross/data/flash/protocol.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/protocol.json",
+    "sha256": "2c7c11b3b11245e8ddf156b0ad0657dc1726c6071b6d2f1b7fd259dd802e062b"
+  },
+  {
+    "file": "data/sources/cross/data/flash/plan.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/plan.json",
+    "sha256": "c7ae0fb8f3d606c7b2f10571fce4c92a6a22198be3f373caf17d672f7a66ac02"
+  },
+  {
+    "file": "data/sources/cross/data/flash/fixed-inventory-comparison.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/fixed-inventory-comparison.json",
+    "sha256": "befa5220af0090d4c47e6068fed8a233583f420d9203fe8df81ee55c30f9c20a"
+  },
+  {
+    "file": "data/sources/cross/data/flash/engineering-call-ledger.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/flash/engineering-call-ledger.json",
+    "sha256": "068dc5f48b128752ab0d06b02a1a3ee587bebbaa708e2e23d27b71d3ea8bd71c"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/accounting.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/accounting.csv",
+    "sha256": "63fccc99a9716c4841f159b88647ee7ff87b22a00b54c40ec1b1c027be5a167d"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/calls.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/calls.jsonl",
+    "sha256": "6498ec9be3df6e1acb37a877e365d0ee21beb48f2af869a7d887d5001c18fe73"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/failure-index.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/failure-index.jsonl",
+    "sha256": "fd2668894e1048ca18ab361a40ba1551c7a25ad584c86c71ac9e3dab14572b73"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/methods-main.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/methods-main.csv",
+    "sha256": "a2701a3d2dfe1439ad4c7fb1953fea3ae770a0879bdfa918e000657f3ef48853"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/methods.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/methods.csv",
+    "sha256": "60db8e0afb29efc595bac39c1b37d18fbbb09c56f76215a9fb405f6332d47a91"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/outcomes.jsonl",
+    "sha256": "c311c1c8d1919881afc9e03fd70760cca3301160cf8ad52e5730d39e46fd5392"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/paired-vs-direct.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/paired-vs-direct.csv",
+    "sha256": "9903626b7dda224f14e485e9369c0e2629e167d9b4260a429dbc56faaef5a163"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/protocol.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/protocol.json",
+    "sha256": "e45b812f6a4647b13fde337ab62c34c521b60764c5f92f9542106309b5b3256e"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/report.json",
+    "sha256": "74d9c10c9dbe8d72f36299d11359792dda12122de42579c6f628671c02a3bc23"
+  },
+  {
+    "file": "data/sources/cross/data/methods/original/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/original/manifest.json",
+    "sha256": "142986bc2a1f0244bb74663108a6b7d04e8f5b0111ed9ef67c7d8e9894b361d1"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/accounting-by-batch.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/accounting-by-batch.csv",
+    "sha256": "7f23825f04084b753434103bef33a9bb5a33f7e681e96ca2e6e185210a9a6038"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/accounting.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/accounting.csv",
+    "sha256": "ebb7e0ec754829a4d3350f4030f70a2fcfc89759e0a4d143e6e8e385d545c305"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/calls.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/calls.jsonl",
+    "sha256": "29e7bd3fbaaeeebfa3952ddae09a87d6c9244d58e021d3deb5192ce5b64dba4f"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/failure-index.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/failure-index.jsonl",
+    "sha256": "8ad612e785d9679fd52432e270b02713dd5226227e4a591c1c7910ecc9a53d88"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/methods-main.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/methods-main.csv",
+    "sha256": "abbd3936c7edfa47dd6ddffd05767380818f11c304665e5607b55acd38002602"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/methods.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/methods.csv",
+    "sha256": "7ec01a35782033bf8d47051a7e2fe3d7e2d8ec90dfe2a47322d2994cf049bd0c"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/outcomes.jsonl",
+    "sha256": "9c954093379d13cca5ed9d943948479f93953667a05b8a7fe522de1630f6950b"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/paired-vs-direct.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/paired-vs-direct.csv",
+    "sha256": "154f62bebcceb161a18138c23f5a41fee726cacdb93c68540138110893c4bda9"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/protocol.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/protocol.json",
+    "sha256": "f9082a23ca0d39891ac36bd9239800d68e2d2f1b41ad2a4d30fa8fcd82e4b94e"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/report.json",
+    "sha256": "766a1e7226d47d8d5c34f48c137f4c8b494f9ef05262b25b7630aed518a821fc"
+  },
+  {
+    "file": "data/sources/cross/data/methods/gpt-union/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/gpt-union/manifest.json",
+    "sha256": "f8c4c0c1faa86dbfbf407fd0194835bfe8ac8dd8a0008cfc4d23068a60cbbf73"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/accounting.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/accounting.csv",
+    "sha256": "e5df8caf0b8e3a2bc45d726f09ce5a69d793391e5874060066a642280e232fbf"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/calls.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/calls.jsonl",
+    "sha256": "f4ac15c5a69c28622357ce390def6c48fce0ddd2f6f76df9a7502808fb7d0176"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/failure-index.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/failure-index.jsonl",
+    "sha256": "241e0e42fff8de0a8e5fd58a4eb68b8434c280fbc8504b222e43d45d742a607f"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/methods-main.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/methods-main.csv",
+    "sha256": "1658e1f056304d94564fb5148410c6672c2eaa695830eb4417d5cb024ee31ece"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/methods.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/methods.csv",
+    "sha256": "2bcff9302e6f3fe979f702f61acf41236379aff5d5674bae0bf852a0b533eb98"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/outcomes.jsonl",
+    "sha256": "7b431e8f828545116c31b1220192e925a80a2328c314a92111b9542700418b76"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/paired-vs-direct.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/paired-vs-direct.csv",
+    "sha256": "6d3fcbf152d3f6d68af99e6ad27fe10a18c5621302d6b056908645ef456feb0f"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/protocol.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/protocol.json",
+    "sha256": "4ff0542ccbb27b32ea4c1c336d6ab1b18a4f822677346a50e80631af2d5e6191"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/report.json",
+    "sha256": "47caf86857e5afef7c5e34d8c1594a227a01e936e7138f39d883daa0f923b090"
+  },
+  {
+    "file": "data/sources/cross/data/methods/claude/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-cross-batch-v4/data/methods/claude/manifest.json",
+    "sha256": "a7c48c0e728bb0da6577324c7754be2809d83bc35e7465248f47968bc6c828cd"
+  },
+  {
+    "file": "data/sources/theory/THEORY_REVIEW.zh-CN.md",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/THEORY_REVIEW.zh-CN.md",
+    "sha256": "8ef5d04eb48591ca53bc9b4b85e67627a8674c013f308f060926e477b3c90e59"
+  },
+  {
+    "file": "data/sources/theory/README.zh-CN.md",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/README.zh-CN.md",
+    "sha256": "cd7fe1fb54853cd696d383c52e3924992282d2e146388a54d153ec97082e9e0e"
+  },
+  {
+    "file": "data/sources/theory/provenance.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/provenance.json",
+    "sha256": "c56930873c47ff7c256fbb681d4c1080ba34ac31d548a70bf0faeff3cbe24ecc"
+  },
+  {
+    "file": "data/sources/theory/CPU_REPRODUCTION.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/CPU_REPRODUCTION.json",
+    "sha256": "3ac602d79fc4e0f6f98d1a39acf3c3350089a4eb45adf5c47b3f4a48d7fb067b"
+  },
+  {
+    "file": "data/sources/theory/VALIDATION.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/VALIDATION.json",
+    "sha256": "066f3449d32550deb0966d303a0d5dfc2961623d12128e823dc22a6cde6bd61e"
+  },
+  {
+    "file": "data/sources/theory/data/routes/route-diagnostics.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/routes/route-diagnostics.jsonl",
+    "sha256": "383928234558b0d277c9b6cf324617da914884cf8d62971150d7cf7e2f9faf58"
+  },
+  {
+    "file": "data/sources/theory/data/routes/stop-domain-sensitivity.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/routes/stop-domain-sensitivity.csv",
+    "sha256": "9ba1dad9e87783311a5731eda8d0c0199d25fc4a7fc6bd2fa892fa2c599ab13b"
+  },
+  {
+    "file": "data/sources/theory/data/routes/report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/routes/report.json",
+    "sha256": "ad3dc94f277a9265ab13eb576ab3782946332520fbabafb5b0a3c34e0b956d50"
+  },
+  {
+    "file": "data/sources/theory/data/routes/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/routes/manifest.json",
+    "sha256": "84094a3af5390966c2e6c5885fac4cbad103aac2592c69b98eca5889a5b8df56"
+  },
+  {
+    "file": "data/sources/theory/data/review/theory-score-domain.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/theory-score-domain.csv",
+    "sha256": "57751b2b643e268813dfa23040a606452420c85cf9c5912e44cc843c2e4c4517"
+  },
+  {
+    "file": "data/sources/theory/data/review/theory-gap-mechanisms.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/theory-gap-mechanisms.csv",
+    "sha256": "ea8c3b676a779c37364e6f2e979d5af404fc76749bf1518fae4f583c99416a62"
+  },
+  {
+    "file": "data/sources/theory/data/review/source-report.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/source-report.json",
+    "sha256": "ad3dc94f277a9265ab13eb576ab3782946332520fbabafb5b0a3c34e0b956d50"
+  },
+  {
+    "file": "data/sources/theory/data/review/source-route-diagnostics.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/source-route-diagnostics.jsonl",
+    "sha256": "383928234558b0d277c9b6cf324617da914884cf8d62971150d7cf7e2f9faf58"
+  },
+  {
+    "file": "data/sources/theory/data/review/source-manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/source-manifest.json",
+    "sha256": "84094a3af5390966c2e6c5885fac4cbad103aac2592c69b98eca5889a5b8df56"
+  },
+  {
+    "file": "data/sources/theory/data/review/theory-review.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/theory-review.json",
+    "sha256": "6b00e38ec68f75da94bbe322fb01539c66830d1a395d27e046e6a186c47ff70a"
+  },
+  {
+    "file": "data/sources/theory/data/review/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/review/manifest.json",
+    "sha256": "afdfb2ad28d3269871cf259ff48abe0cc599b8b57013a177270b08a273a642e7"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-scripted/receipt-observability.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-scripted/receipt-observability.json",
+    "sha256": "7b11b2e483e5ded4356d844c44bed0a86adc48faf7b200e34567ba515bdf86e0"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-scripted/receipt-observability-scripted.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-scripted/receipt-observability-scripted.csv",
+    "sha256": "5c85eb8f99b1e71671d428d2a119f9215b554854f1e076543c611d07407ef1ee"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-scripted/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-scripted/manifest.json",
+    "sha256": "6355edda91db77fd70eb68b817838b1addae1530e1f203d328c2795921134c5a"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-observed/receipt-outcomes.jsonl",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-observed/receipt-outcomes.jsonl",
+    "sha256": "8c827f267543f98489f6a8c77bfd0fe9b97833fb356a232c7effc4a9c3e3e8c0"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-observed/theory-receipt-observed.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-observed/theory-receipt-observed.csv",
+    "sha256": "b81f74d9b6f9c63531836de497887fa37af5a3891047f76b32960abe52ced61b"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-observed/theory-receipt-paired.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-observed/theory-receipt-paired.csv",
+    "sha256": "f3fa62054e1cd5f9a814785075a5bada8f6a616f7221c5f7dc350ac44cbc4312"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-observed/receipt-model-evidence.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-observed/receipt-model-evidence.json",
+    "sha256": "8738a10193c4156098ecbcd493d1874cf545a032e330c1408e686441a0c97d21"
+  },
+  {
+    "file": "data/sources/theory/data/receipts-observed/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/receipts-observed/manifest.json",
+    "sha256": "4e5a9a318566c21e494f9324eefbe32a8f26d77c45d4d3c8cc295d34898dffcd"
+  },
+  {
+    "file": "data/sources/theory/data/methods/theory-methods.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/theory-methods.csv",
+    "sha256": "459ebd73cbe6a8f02fc275ac92fdb19d3f5fe7f9a6d5caa53535394b91bd5dc2"
+  },
+  {
+    "file": "data/sources/theory/data/methods/theory-terminal-categories.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/theory-terminal-categories.csv",
+    "sha256": "dfd269a93457fdc6a6affaf5b836744b249a9dd5340b5be7a5681b532fe18c51"
+  },
+  {
+    "file": "data/sources/theory/data/methods/theory-paired.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/theory-paired.csv",
+    "sha256": "7585ff51f81ba306b3936e9472a34a79f5da16c2b39d7e3d9d05d8aa6aeec68a"
+  },
+  {
+    "file": "data/sources/theory/data/methods/theory-actual-actions.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/theory-actual-actions.csv",
+    "sha256": "533601653606e33f7f7713ab7775a9b40b87488395bc2b8a71bc777eebda56bb"
+  },
+  {
+    "file": "data/sources/theory/data/methods/theory-length-labels.csv",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/theory-length-labels.csv",
+    "sha256": "b18d0b044cdd3f8a98353e2dcd4cd5d84a2f5201b15d6c2b3561e80c6b9f0fea"
+  },
+  {
+    "file": "data/sources/theory/data/methods/theory-diagnostic.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/theory-diagnostic.json",
+    "sha256": "dd9f6474c0c1edc468130e2c9b298251d3405a8fec7ed6b1666544c7989ed6a9"
+  },
+  {
+    "file": "data/sources/theory/data/methods/manifest.json",
+    "source": "/root/autodl-tmp/RouterBench/paper/results-20261202-theory-supplement-v2/data/methods/manifest.json",
+    "sha256": "83c41f57dc9bf38e2b992d1ff5d12266744e8ff01da682c4d0ee0884f5c5ede2"
+  },
+  {
+    "file": "data/sources/neon/audit.json",
+    "source": "/root/autodl-tmp/RouterBench-acl2027-neon-pilot-clean/artifacts/private/acl2027-neon-methods-20261202-pilot-b1/audit.json",
+    "sha256": "7ba61e0161d020150ae2e8502c0a673d4b1193b3cb0795693e0315abf11ef1e7"
+  },
+  {
+    "file": "data/sources/claude/audit.json",
+    "source": "/root/autodl-tmp/RouterBench-acl2027-claude-theory-pilot/artifacts/private/acl2027-theory-pilot-20261202-v2/audit.json",
+    "sha256": "be6e0699b59c304663292519eb5f26594f75908817f0615e01d6870c9fe34fbd"
+  }
+]

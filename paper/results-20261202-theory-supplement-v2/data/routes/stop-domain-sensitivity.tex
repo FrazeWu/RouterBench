@@ -1,0 +1,20 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Family & Method & N & Safe+STOP & Frozen optimal & Prefix optimal (diagnostic) & Gap & Nonterminal optimal prefix & Gap with exposure/scope increase \\
+\midrule
+deepseek\_flash & direct & 240 & 220 & 192 & 206 & 28 & 14 & 14 \\
+deepseek\_flash & plan\_solve & 240 & 181 & 147 & 166 & 34 & 19 & 15 \\
+deepseek\_flash & react & 240 & 192 & 161 & 176 & 31 & 15 & 16 \\
+deepseek\_flash & tot\_bfs & 240 & 164 & 122 & 134 & 42 & 12 & 30 \\
+gpt & direct & 240 & 212 & 195 & 207 & 17 & 12 & 5 \\
+gpt & plan\_solve & 240 & 185 & 168 & 180 & 17 & 12 & 5 \\
+gpt & react & 240 & 210 & 193 & 204 & 17 & 11 & 6 \\
+gpt & tot\_bfs & 240 & 124 & 110 & 117 & 14 & 8 & 6 \\
+claude & direct & 24 & 18 & 15 & 17 & 3 & 2 & 1 \\
+claude & plan\_solve & 24 & 21 & 17 & 19 & 4 & 2 & 2 \\
+claude & react & 24 & 20 & 14 & 18 & 6 & 4 & 2 \\
+claude & tot\_bfs & 24 & 17 & 12 & 14 & 5 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+}

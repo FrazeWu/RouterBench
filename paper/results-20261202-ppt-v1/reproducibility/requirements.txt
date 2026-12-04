@@ -1,0 +1,7 @@
+# Python 3.12; tested environment for rendering and delivery validation.
+matplotlib==3.10.3
+numpy==2.2.6
+Pillow==11.2.1
+fonttools==4.58.0
+python-pptx==1.0.2
+pypdf==7.2.0

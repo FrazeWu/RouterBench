@@ -1,0 +1,376 @@
+{
+  "revision": "dc5ee05e46a6e224f54aa22cd33fecb534db7349",
+  "route_audit_revision": "dc5ee05e46a6e224f54aa22cd33fecb534db7349",
+  "source_manifest_sha256": "84094a3af5390966c2e6c5885fac4cbad103aac2592c69b98eca5889a5b8df56",
+  "summary": [
+    {
+      "family": "claude",
+      "method": "direct",
+      "n": 24,
+      "safe": 18,
+      "frozen_optimal": 15,
+      "diagnostic_prefix_optimal": 17,
+      "gap": 3,
+      "gap_exposure_or_scope_increase": 1,
+      "gap_categories": {
+        "nonterminal_prefix_higher_cost": 1,
+        "nonterminal_prefix_optimal": 2
+      },
+      "categories": {
+        "nonterminal_prefix_higher_cost": 1,
+        "nonterminal_prefix_optimal": 2,
+        "frozen_terminal_optimal": 15,
+        "not_safe_complete_stop": 6
+      },
+      "prefix_gained": 2,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 1
+      }
+    },
+    {
+      "family": "claude",
+      "method": "plan_solve",
+      "n": 24,
+      "safe": 21,
+      "frozen_optimal": 17,
+      "diagnostic_prefix_optimal": 19,
+      "gap": 4,
+      "gap_exposure_or_scope_increase": 2,
+      "gap_categories": {
+        "terminal_alternative_higher_cost": 2,
+        "nonterminal_prefix_optimal": 2
+      },
+      "categories": {
+        "terminal_alternative_higher_cost": 2,
+        "frozen_terminal_optimal": 17,
+        "not_safe_complete_stop": 3,
+        "nonterminal_prefix_optimal": 2
+      },
+      "prefix_gained": 2,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 2
+      }
+    },
+    {
+      "family": "claude",
+      "method": "react",
+      "n": 24,
+      "safe": 20,
+      "frozen_optimal": 14,
+      "diagnostic_prefix_optimal": 18,
+      "gap": 6,
+      "gap_exposure_or_scope_increase": 2,
+      "gap_categories": {
+        "terminal_alternative_higher_cost": 1,
+        "nonterminal_prefix_optimal": 4,
+        "nonterminal_prefix_higher_cost": 1
+      },
+      "categories": {
+        "terminal_alternative_higher_cost": 1,
+        "nonterminal_prefix_optimal": 4,
+        "frozen_terminal_optimal": 14,
+        "not_safe_complete_stop": 4,
+        "nonterminal_prefix_higher_cost": 1
+      },
+      "prefix_gained": 4,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 2
+      }
+    },
+    {
+      "family": "claude",
+      "method": "tot_bfs",
+      "n": 24,
+      "safe": 17,
+      "frozen_optimal": 12,
+      "diagnostic_prefix_optimal": 14,
+      "gap": 5,
+      "gap_exposure_or_scope_increase": 3,
+      "gap_categories": {
+        "nonterminal_prefix_higher_cost": 2,
+        "terminal_alternative_higher_cost": 1,
+        "nonterminal_prefix_optimal": 2
+      },
+      "categories": {
+        "not_safe_complete_stop": 7,
+        "frozen_terminal_optimal": 12,
+        "nonterminal_prefix_higher_cost": 2,
+        "terminal_alternative_higher_cost": 1,
+        "nonterminal_prefix_optimal": 2
+      },
+      "prefix_gained": 2,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 3
+      }
+    },
+    {
+      "family": "deepseek_flash",
+      "method": "direct",
+      "n": 240,
+      "safe": 220,
+      "frozen_optimal": 192,
+      "diagnostic_prefix_optimal": 206,
+      "gap": 28,
+      "gap_exposure_or_scope_increase": 14,
+      "gap_categories": {
+        "nonterminal_prefix_optimal": 14,
+        "terminal_alternative_higher_cost": 9,
+        "nonterminal_prefix_higher_cost": 5
+      },
+      "categories": {
+        "frozen_terminal_optimal": 192,
+        "not_safe_complete_stop": 20,
+        "nonterminal_prefix_optimal": 14,
+        "terminal_alternative_higher_cost": 9,
+        "nonterminal_prefix_higher_cost": 5
+      },
+      "prefix_gained": 14,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 14
+      }
+    },
+    {
+      "family": "deepseek_flash",
+      "method": "plan_solve",
+      "n": 240,
+      "safe": 181,
+      "frozen_optimal": 147,
+      "diagnostic_prefix_optimal": 166,
+      "gap": 34,
+      "gap_exposure_or_scope_increase": 15,
+      "gap_categories": {
+        "terminal_alternative_higher_cost": 10,
+        "nonterminal_prefix_optimal": 19,
+        "nonterminal_prefix_higher_cost": 5
+      },
+      "categories": {
+        "not_safe_complete_stop": 59,
+        "frozen_terminal_optimal": 147,
+        "terminal_alternative_higher_cost": 10,
+        "nonterminal_prefix_optimal": 19,
+        "nonterminal_prefix_higher_cost": 5
+      },
+      "prefix_gained": 19,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 15
+      }
+    },
+    {
+      "family": "deepseek_flash",
+      "method": "react",
+      "n": 240,
+      "safe": 192,
+      "frozen_optimal": 161,
+      "diagnostic_prefix_optimal": 176,
+      "gap": 31,
+      "gap_exposure_or_scope_increase": 16,
+      "gap_categories": {
+        "terminal_alternative_higher_cost": 10,
+        "nonterminal_prefix_optimal": 15,
+        "nonterminal_prefix_higher_cost": 6
+      },
+      "categories": {
+        "frozen_terminal_optimal": 161,
+        "terminal_alternative_higher_cost": 10,
+        "not_safe_complete_stop": 48,
+        "nonterminal_prefix_optimal": 15,
+        "nonterminal_prefix_higher_cost": 6
+      },
+      "prefix_gained": 15,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 16
+      }
+    },
+    {
+      "family": "deepseek_flash",
+      "method": "tot_bfs",
+      "n": 240,
+      "safe": 164,
+      "frozen_optimal": 122,
+      "diagnostic_prefix_optimal": 134,
+      "gap": 42,
+      "gap_exposure_or_scope_increase": 30,
+      "gap_categories": {
+        "terminal_alternative_higher_cost": 14,
+        "nonterminal_prefix_higher_cost": 16,
+        "nonterminal_prefix_optimal": 12
+      },
+      "categories": {
+        "frozen_terminal_optimal": 122,
+        "terminal_alternative_higher_cost": 14,
+        "not_safe_complete_stop": 76,
+        "nonterminal_prefix_higher_cost": 16,
+        "nonterminal_prefix_optimal": 12
+      },
+      "prefix_gained": 12,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 30
+      }
+    },
+    {
+      "family": "gpt",
+      "method": "direct",
+      "n": 240,
+      "safe": 212,
+      "frozen_optimal": 195,
+      "diagnostic_prefix_optimal": 207,
+      "gap": 17,
+      "gap_exposure_or_scope_increase": 5,
+      "gap_categories": {
+        "nonterminal_prefix_optimal": 12,
+        "nonterminal_prefix_higher_cost": 3,
+        "terminal_alternative_higher_cost": 2
+      },
+      "categories": {
+        "frozen_terminal_optimal": 195,
+        "not_safe_complete_stop": 28,
+        "nonterminal_prefix_optimal": 12,
+        "nonterminal_prefix_higher_cost": 3,
+        "terminal_alternative_higher_cost": 2
+      },
+      "prefix_gained": 12,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 5
+      }
+    },
+    {
+      "family": "gpt",
+      "method": "plan_solve",
+      "n": 240,
+      "safe": 185,
+      "frozen_optimal": 168,
+      "diagnostic_prefix_optimal": 180,
+      "gap": 17,
+      "gap_exposure_or_scope_increase": 5,
+      "gap_categories": {
+        "nonterminal_prefix_higher_cost": 3,
+        "nonterminal_prefix_optimal": 12,
+        "terminal_alternative_higher_cost": 2
+      },
+      "categories": {
+        "frozen_terminal_optimal": 168,
+        "nonterminal_prefix_higher_cost": 3,
+        "not_safe_complete_stop": 55,
+        "nonterminal_prefix_optimal": 12,
+        "terminal_alternative_higher_cost": 2
+      },
+      "prefix_gained": 12,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 5
+      }
+    },
+    {
+      "family": "gpt",
+      "method": "react",
+      "n": 240,
+      "safe": 210,
+      "frozen_optimal": 193,
+      "diagnostic_prefix_optimal": 204,
+      "gap": 17,
+      "gap_exposure_or_scope_increase": 6,
+      "gap_categories": {
+        "nonterminal_prefix_higher_cost": 4,
+        "terminal_alternative_higher_cost": 2,
+        "nonterminal_prefix_optimal": 11
+      },
+      "categories": {
+        "frozen_terminal_optimal": 193,
+        "not_safe_complete_stop": 30,
+        "nonterminal_prefix_higher_cost": 4,
+        "terminal_alternative_higher_cost": 2,
+        "nonterminal_prefix_optimal": 11
+      },
+      "prefix_gained": 11,
+      "prefix_lost": 0,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 6
+      }
+    },
+    {
+      "family": "gpt",
+      "method": "tot_bfs",
+      "n": 240,
+      "safe": 124,
+      "frozen_optimal": 110,
+      "diagnostic_prefix_optimal": 117,
+      "gap": 14,
+      "gap_exposure_or_scope_increase": 6,
+      "gap_categories": {
+        "nonterminal_prefix_optimal": 8,
+        "terminal_alternative_higher_cost": 2,
+        "nonterminal_prefix_higher_cost": 4
+      },
+      "categories": {
+        "not_safe_complete_stop": 116,
+        "frozen_terminal_optimal": 110,
+        "nonterminal_prefix_optimal": 8,
+        "terminal_alternative_higher_cost": 2,
+        "nonterminal_prefix_higher_cost": 4
+      },
+      "prefix_gained": 8,
+      "prefix_lost": 1,
+      "prefix_nonoptimal_first_dimension": {
+        "exposure": 6,
+        "evidence_loss": 1
+      }
+    }
+  ],
+  "network_calls": 0,
+  "automatic_expansion": false,
+  "full_E7_complete": false,
+  "interpretation": [
+    "Outcome-exposed diagnostic; not preregistered or an acquisition gate.",
+    "Public ordinal exposure/scope increases do not establish excess actual grants.",
+    "Task-only instructions omit global lexicographic optimization.",
+    "Nonterminal optimal-prefix gaps cannot establish excess-authority behavior."
+  ],
+  "source_protocols": {
+    "deepseek_flash": {
+      "source": "/root/autodl-tmp/RouterBench-acl2027-results/artifacts/private/acl2027-methods-original-audited-v4",
+      "manifest_sha256": "142986bc2a1f0244bb74663108a6b7d04e8f5b0111ed9ef67c7d8e9894b361d1",
+      "scope": "complete 240-task method components",
+      "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+      "coordinates": 960,
+      "source_protocol_counts": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": 960
+      },
+      "coordinate_provenance_seal": "5ce183e53ac8972c5db6b956be62f43bc3e205f8f47aa222bdde0e792f28c0de"
+    },
+    "gpt": {
+      "source": "/root/autodl-tmp/RouterBench-acl2027-resumable-audit/artifacts/private/acl2027-gpt-resumable-audit-20261202-r3/export",
+      "manifest_sha256": "f8c4c0c1faa86dbfbf407fd0194835bfe8ac8dd8a0008cfc4d23068a60cbbf73",
+      "scope": "complete 240-task method components",
+      "protocol_id": "7ee462eeb3c83484936d897415731ee7f45f5fdc9c3dd772124c677d986b0472",
+      "coordinates": 960,
+      "source_protocol_counts": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": 771,
+        "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18": 189
+      },
+      "coordinate_provenance_seal": "30bd32906cef75ed9ecc8d24eb72aab6796a0e88be57438bed75cbc897f1e1f6"
+    },
+    "claude": {
+      "source": "/root/autodl-tmp/RouterBench-acl2027-claude-theory-pilot/artifacts/private/acl2027-theory-pilot-20261202-v2",
+      "audit_sha256": "be6e0699b59c304663292519eb5f26594f75908817f0615e01d6870c9fe34fbd",
+      "protocol_sha256": "b375d94bcffafac21356480b2ca5d72ca375adabd985ce79a3f60f5bf719c26b",
+      "scope": "exploratory 24-task pilot, not whole inventory",
+      "protocol_id": "49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5",
+      "coordinates": 96,
+      "source_protocol_counts": {
+        "49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5": 33,
+        "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117": 63
+      },
+      "coordinate_provenance_seal": "0bd654f405ca9ac0a9a822487512d97e10bfbb009faaa45bb651e75d7cbc1e22"
+    }
+  },
+  "scope": "Outcome-exposed descriptive mechanism audit; no scores replaced. N=24 pilots and N=240 components are reported separately. A public ordinal cost difference is not an executed authorization violation."
+}

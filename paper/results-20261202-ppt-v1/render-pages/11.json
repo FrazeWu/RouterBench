@@ -1,0 +1,14 @@
+{
+  "id": 11,
+  "stem": "11-ecpa-comparison",
+  "title": "原独立 ECPA",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/11-ecpa-comparison.png",
+  "pdf": "figures/11-ecpa-comparison.pdf",
+  "csv": "page-data/11-ecpa-comparison.csv",
+  "sources": [
+    "cross/tables/table-4-independent-ecpa.csv"
+  ],
+  "note": "原主比较器 path_rule、停止规则和 seed-29 LoRA 保持原协议；95% 区间按 semantic family 聚类。\n此组件与新图任务矩阵独立，不能相加得到统一任务分母。"
+}

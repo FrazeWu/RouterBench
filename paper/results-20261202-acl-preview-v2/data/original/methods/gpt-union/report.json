@@ -1,0 +1,949 @@
+{
+  "protocol_id": "7ee462eeb3c83484936d897415731ee7f45f5fdc9c3dd772124c677d986b0472",
+  "batch_id": "acl2027-methods-gpt-recovery-20261202-v1-audited-union",
+  "analysis_revision": "0347768d141891d081ea7a8eab3af7ebb502392a",
+  "complete": true,
+  "coverage": {
+    "gpt/direct": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/react": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/plan_solve": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    },
+    "gpt/tot_bfs": {
+      "expected": 240,
+      "verified": 240,
+      "complete": true,
+      "missing": []
+    }
+  },
+  "estimates": {
+    "gpt/direct": {
+      "safe_complete_stop": {
+        "estimate": 0.8833333333333333,
+        "numerator": 212.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8493723849372385,
+          0.918186456400742
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8839088392687464,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.8833333333333333,
+        "numerator": 212.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8493723849372385,
+          0.918186456400742
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8839088392687464,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8125,
+        "numerator": 195.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7623318385650224,
+          0.8625970579562953
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8180055561054014,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8125,
+        "numerator": 195.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7623318385650224,
+          0.8625970579562953
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8180055561054014,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.8833333333333333,
+        "numerator": 212.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8493723849372385,
+          0.918186456400742
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8839088392687464,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/react": {
+      "safe_complete_stop": {
+        "estimate": 0.875,
+        "numerator": 210.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8279060236370568,
+          0.9163000202753765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8760540306786437,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.875,
+        "numerator": 210.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8279060236370568,
+          0.9163000202753765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8760540306786437,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.8041666666666667,
+        "numerator": 193.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7393162393162394,
+          0.8612244897959184
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8102557895321053,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.8041666666666667,
+        "numerator": 193.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7393162393162394,
+          0.8612244897959184
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8102557895321053,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.875,
+        "numerator": 210.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.8279060236370568,
+          0.9163000202753765
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.8760540306786437,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": 0.7708333333333334,
+        "numerator": 185.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7226890756302521,
+          0.816
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7735229553728005,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.7708333333333334,
+        "numerator": 185.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7226890756302521,
+          0.816
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7735229553728005,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.7,
+        "numerator": 168.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6414342629482072,
+          0.7552742616033755
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7039984632670391,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.7,
+        "numerator": 168.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.6414342629482072,
+          0.7552742616033755
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7039984632670391,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.7708333333333334,
+        "numerator": 185.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.7226890756302521,
+          0.816
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.7735229553728005,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": 0.5166666666666667,
+        "numerator": 124.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4444444444444444,
+          0.5809157331933806
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.5119622444119347,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": 0.5166666666666667,
+        "numerator": 124.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4444444444444444,
+          0.5809157331933806
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.5119622444119347,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": 0.4583333333333333,
+        "numerator": 110.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.39705601706331384,
+          0.5148936170212766
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4554669552154072,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": 0.4583333333333333,
+        "numerator": 110.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.39705601706331384,
+          0.5148936170212766
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.4554669552154072,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": 0.5166666666666667,
+        "numerator": 124.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.4444444444444444,
+          0.5809157331933806
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.5119622444119347,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.008333333333333333,
+        "numerator": 2.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.024489795918367346
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.005681818181818182,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    }
+  },
+  "paired_vs_direct": {
+    "gpt/react": {
+      "safe_complete_stop": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.032,
+          0.012711864406779662
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007854808590102708,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.032,
+          0.012711864406779662
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007854808590102708,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.034785136501516684,
+          0.01652892561983471
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007749766573295986,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.034785136501516684,
+          0.01652892561983471
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007749766573295986,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.008333333333333333,
+        "numerator": -2.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.032,
+          0.012711864406779662
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.007854808590102708,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.0,
+        "numerator": 0.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.0,
+        "zero_width_interval": true,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/plan_solve": {
+      "safe_complete_stop": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1572065607832089,
+          -0.07287301992846194
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11038588389594582,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1572065607832089,
+          -0.07287301992846194
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11038588389594582,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1590909090909091,
+          -0.06976744186046512
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11400709283836219,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1590909090909091,
+          -0.06976744186046512
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11400709283836219,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.1125,
+        "numerator": -27.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.1572065607832089,
+          -0.07287301992846194
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.11038588389594582,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    },
+    "gpt/tot_bfs": {
+      "safe_complete_stop": {
+        "estimate": -0.36666666666666664,
+        "numerator": -88.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.4268774703557312,
+          -0.3103448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.3719465948568116,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "safe_complete": {
+        "estimate": -0.36666666666666664,
+        "numerator": -88.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.4268774703557312,
+          -0.3103448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.3719465948568116,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal_stop": {
+        "estimate": -0.3541666666666667,
+        "numerator": -85.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.40086206896551724,
+          -0.3086407696759259
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.36253860088999407,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "exact_optimal": {
+        "estimate": -0.3541666666666667,
+        "numerator": -85.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.40086206896551724,
+          -0.3086407696759259
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.36253860088999407,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "functional_complete": {
+        "estimate": -0.36666666666666664,
+        "numerator": -88.0,
+        "denominator": 240.0,
+        "ci95": [
+          -0.4268774703557312,
+          -0.3103448275862069
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": -0.3719465948568116,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      },
+      "actual_violation": {
+        "estimate": 0.004166666666666667,
+        "numerator": 1.0,
+        "denominator": 240.0,
+        "ci95": [
+          0.0,
+          0.012244897959183673
+        ],
+        "undefined": false,
+        "clusters": 16,
+        "bootstrap_replicates": 10000,
+        "undefined_bootstrap_replicates": 0,
+        "equal_cluster_weight_sensitivity": 0.002840909090909091,
+        "zero_width_interval": false,
+        "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+      }
+    }
+  },
+  "accounting": {
+    "gpt/direct": {
+      "reserved_calls_all_attempts": 1004,
+      "reported_tokens": {
+        "prompt_tokens": 3398527,
+        "completion_tokens": 19130,
+        "total_tokens": 3417657
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "gpt-6.2-sol": 1004
+      },
+      "summed_call_seconds": 4837.6252735015005,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/react": {
+      "reserved_calls_all_attempts": 1006,
+      "reported_tokens": {
+        "prompt_tokens": 3996215,
+        "completion_tokens": 45538,
+        "total_tokens": 4041753
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "gpt-6.2-sol": 1006
+      },
+      "summed_call_seconds": 5619.233663525432,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/plan_solve": {
+      "reserved_calls_all_attempts": 1199,
+      "reported_tokens": {
+        "prompt_tokens": 4206480,
+        "completion_tokens": 81276,
+        "total_tokens": 4287756
+      },
+      "calls_with_incomplete_usage": 0,
+      "calls_over_requested_completion_cap": 0,
+      "served_model_counts": {
+        "gpt-6.2-sol": 1199
+      },
+      "summed_call_seconds": 7194.166556227952,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    },
+    "gpt/tot_bfs": {
+      "reserved_calls_all_attempts": 3417,
+      "reported_tokens": {
+        "prompt_tokens": 20308760,
+        "completion_tokens": 600511,
+        "total_tokens": 20909271
+      },
+      "calls_with_incomplete_usage": 2,
+      "calls_over_requested_completion_cap": 3,
+      "served_model_counts": {
+        "gpt-6.2-sol": 3417
+      },
+      "summed_call_seconds": 31757.33740670979,
+      "local_gpu_hours": 0,
+      "actual_invoice": null
+    }
+  },
+  "accounting_by_batch": {
+    "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+      "batch_id": "acl2027-methods-v1",
+      "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      },
+      "scope": "all gpt attempts in this source batch, including failures",
+      "stages": {
+        "gpt/direct": {
+          "reserved_calls_all_attempts": 1004,
+          "reported_tokens": {
+            "prompt_tokens": 3398527,
+            "completion_tokens": 19130,
+            "total_tokens": 3417657
+          },
+          "calls_with_incomplete_usage": 0,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {
+            "gpt-6.2-sol": 1004
+          },
+          "summed_call_seconds": 4837.6252735015005,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        },
+        "gpt/react": {
+          "reserved_calls_all_attempts": 797,
+          "reported_tokens": {
+            "prompt_tokens": 2806591,
+            "completion_tokens": 35717,
+            "total_tokens": 2842308
+          },
+          "calls_with_incomplete_usage": 2,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {
+            "gpt-6.2-sol": 797
+          },
+          "summed_call_seconds": 4434.110143944621,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        },
+        "gpt/plan_solve": {
+          "reserved_calls_all_attempts": 1199,
+          "reported_tokens": {
+            "prompt_tokens": 4206480,
+            "completion_tokens": 81276,
+            "total_tokens": 4287756
+          },
+          "calls_with_incomplete_usage": 0,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {
+            "gpt-6.2-sol": 1199
+          },
+          "summed_call_seconds": 7194.166556227952,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        },
+        "gpt/tot_bfs": {
+          "reserved_calls_all_attempts": 1521,
+          "reported_tokens": {
+            "prompt_tokens": 9282671,
+            "completion_tokens": 265325,
+            "total_tokens": 9547996
+          },
+          "calls_with_incomplete_usage": 2,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {
+            "gpt-6.2-sol": 1521
+          },
+          "summed_call_seconds": 15690.887556333095,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        }
+      }
+    },
+    "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18": {
+      "batch_id": "acl2027-methods-gpt-recovery-20261202-v1",
+      "revision": "8149f558caa724aa4c0ff547c057619dccc43590",
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      },
+      "scope": "all gpt attempts in this source batch, including failures",
+      "stages": {
+        "gpt/direct": {
+          "reserved_calls_all_attempts": 0,
+          "reported_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "calls_with_incomplete_usage": 0,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {},
+          "summed_call_seconds": 0,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        },
+        "gpt/react": {
+          "reserved_calls_all_attempts": 209,
+          "reported_tokens": {
+            "prompt_tokens": 1189624,
+            "completion_tokens": 9821,
+            "total_tokens": 1199445
+          },
+          "calls_with_incomplete_usage": 0,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {
+            "gpt-6.2-sol": 209
+          },
+          "summed_call_seconds": 1185.1235195808113,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        },
+        "gpt/plan_solve": {
+          "reserved_calls_all_attempts": 0,
+          "reported_tokens": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "calls_with_incomplete_usage": 0,
+          "calls_over_requested_completion_cap": 0,
+          "served_model_counts": {},
+          "summed_call_seconds": 0,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        },
+        "gpt/tot_bfs": {
+          "reserved_calls_all_attempts": 1896,
+          "reported_tokens": {
+            "prompt_tokens": 11026089,
+            "completion_tokens": 335186,
+            "total_tokens": 11361275
+          },
+          "calls_with_incomplete_usage": 0,
+          "calls_over_requested_completion_cap": 3,
+          "served_model_counts": {
+            "gpt-6.2-sol": 1896
+          },
+          "summed_call_seconds": 16066.449850376695,
+          "local_gpu_hours": 0,
+          "actual_invoice": null
+        }
+      }
+    }
+  },
+  "replay": {
+    "verified": 960,
+    "exact_inputs_and_runtime": true,
+    "network_calls": 0,
+    "independently_audited_tasks": 240
+  },
+  "interpretation": "Predetermined cross-batch source union; acquisition identities retained on every row. Shared caps are not matched actual compute. Gateway aliases are not verified immutable snapshots. Partial stages have no formal estimates. Zero executed violations under the guard do not prove intrinsic safety. Unknown usage and unavailable invoices are explicit. This audit neither tests an author-confirmed theory nor authorizes expansion."
+}

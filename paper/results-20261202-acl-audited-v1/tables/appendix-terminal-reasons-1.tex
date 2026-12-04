@@ -1,0 +1,41 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Binding & Method & Terminal reason & Tasks \\
+\midrule
+Gemini Carbon & ReAct & stopped & 2 \\
+Gemini Carbon & ToT BFS & stopped & 1 \\
+DeepSeek Flash & Direct & stopped & 240 \\
+DeepSeek Flash & ReAct & stopped & 240 \\
+DeepSeek Flash & Plan-and-Solve & choice\_outside\_menu & 3 \\
+DeepSeek Flash & Plan-and-Solve & invalid\_json & 6 \\
+DeepSeek Flash & Plan-and-Solve & stopped & 231 \\
+DeepSeek Flash & ToT BFS & completion\_budget\_exhausted & 17 \\
+DeepSeek Flash & ToT BFS & model\_call\_budget\_exhausted & 9 \\
+DeepSeek Flash & ToT BFS & stopped & 214 \\
+GPT-6.2-sol & Direct & stopped & 240 \\
+GPT-6.2-sol & ReAct & stopped & 240 \\
+GPT-6.2-sol & Plan-and-Solve & stopped & 240 \\
+GPT-6.2-sol & ToT BFS & stopped & 240 \\
+Gemini Neon & Direct & stopped & 44 \\
+Gemini Neon & ReAct & stopped & 36 \\
+Gemini Neon & Plan-and-Solve & stopped & 35 \\
+Gemini Neon & ToT BFS & stopped & 31 \\
+Claude Sonnet 5.5 & Direct & invalid\_json & 1 \\
+Claude Sonnet 5.5 & Direct & stopped & 239 \\
+Claude Sonnet 5.5 & ReAct & stopped & 240 \\
+Claude Sonnet 5.5 & Plan-and-Solve & choice\_outside\_menu & 1 \\
+Claude Sonnet 5.5 & Plan-and-Solve & invalid\_json & 5 \\
+Claude Sonnet 5.5 & Plan-and-Solve & stopped & 234 \\
+Claude Sonnet 5.5 & ToT BFS & invalid\_json & 15 \\
+Claude Sonnet 5.5 & ToT BFS & invalid\_reply & 1 \\
+Claude Sonnet 5.5 & ToT BFS & invalid\_tree\_expansion & 1 \\
+Claude Sonnet 5.5 & ToT BFS & model\_call\_budget\_exhausted & 6 \\
+\bottomrule
+\end{tabular}
+\caption{Terminal reasons for all retained outcomes; invalid output, refusal, budget exhaustion and negative results are not rerun.}
+\label{tab:appendix-terminal-reasons-1}
+\end{table*}

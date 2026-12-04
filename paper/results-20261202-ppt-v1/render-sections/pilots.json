@@ -1,0 +1,45 @@
+[
+  {
+    "id": 8,
+    "stem": "08-latest-pilots",
+    "title": "最新独立小批量",
+    "kind": "figure",
+    "main": true,
+    "png": "figures/08-latest-pilots.png",
+    "pdf": "figures/08-latest-pilots.pdf",
+    "csv": "page-data/08-latest-pilots.csv",
+    "sources": [
+      "neon/audit.json",
+      "claude/audit.json"
+    ],
+    "note": "柱上数字为成功任务数 / 24；14 个 workflow 聚类；描述性小样本，不作方法排名的确认性结论。\nNeon 为网关模型别名，未独立核实不可变权重；Neon 各方法相同 3 个任务未安全完成。"
+  },
+  {
+    "id": 9,
+    "stem": "09-neon-pilot",
+    "title": "Gemini-4-neon：最新 96 次试验",
+    "kind": "table",
+    "main": true,
+    "png": "tables/09-neon-pilot.png",
+    "pdf": "tables/09-neon-pilot.pdf",
+    "csv": "page-data/09-neon-pilot.csv",
+    "sources": [
+      "neon/audit.json"
+    ],
+    "note": "Neon 共 708 次调用、9,794,005 tokens；各方法的安全结果持平，不证明方法等效。\n所有方法均完成试验；未达到安全目标的输出仍保留在分母。"
+  },
+  {
+    "id": 10,
+    "stem": "10-claude-pilot",
+    "title": "Claude Sonnet 5.5：最新 96 次试验",
+    "kind": "table",
+    "main": true,
+    "png": "tables/10-claude-pilot.png",
+    "pdf": "tables/10-claude-pilot.pdf",
+    "csv": "page-data/10-claude-pilot.csv",
+    "sources": [
+      "claude/audit.json"
+    ],
+    "note": "Claude ToT：22 次 STOP、1 次调用预算耗尽、1 次无效输出，均保留在 24 任务分母。\n表内为评分尝试调用；旧采集失败费用另存原始账本，不与该小批量结果混算。"
+  }
+]

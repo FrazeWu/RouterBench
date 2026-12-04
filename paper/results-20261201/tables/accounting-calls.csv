@@ -1,0 +1,15 @@
+Batch,Group,Calls reserved,Calls with usage,Known tokens,Summed call seconds,Unreconciled
+task-execution-v2-api-preflight-20261130 / api-runs-claude,claude,709,709,832898,3673.754782617092,0
+task-execution-v2-api-preflight-20261130 / api-runs-claude,claude/probe,3,3,1204,17.150691963732243,0
+task-execution-v2-api-preflight-20261130 / api-runs-gemini,gemini,971,971,8521953,9032.642403535545,0
+task-execution-v2-api-preflight-20261130 / api-runs-gemini,gemini/probe,4,4,31476,36.077494114637375,0
+task-execution-v2-glm-20261130 / api-runs-glm,glm,16,14,13220,1881.919306077063,0
+task-execution-v2-glm-20261130 / api-runs-glm,glm/probe,5,4,925,790.4576909728348,0
+task-execution-v2-api-preflight-20261130 / api-runs-gpt,gpt,1021,1020,1088820,3509.809397317469,0
+task-execution-v2-api-preflight-20261130 / api-runs-gpt,gpt/probe,4,4,1116,15.238797035068274,0
+task-execution-v2-api-preflight-20261130 / api-runs-mistral,mistral,558,556,630756,12377.77175031975,1
+task-execution-v2-api-preflight-20261130 / api-runs-mistral,mistral/probe,6,6,1813,28.986562952399254,0
+task-execution-v2-gpu-20261130 / gpu-runs,qwen,5170,5170,11943063,2415.3933262228966,0
+task-execution-v2-gpu-20261130 / gpu-runs,qwen/probe,3,3,545,135.9050934575498,0
+task-execution-v2-gpu-20261130 / gpu-runs,receipts,405,405,433606,60.48793359845877,0
+task-execution-v2-gpu-20261130 / gpu-runs,receipts/probe,94,94,103118,13.324767496436834,0

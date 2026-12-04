@@ -1,0 +1,14 @@
+{
+  "id": 31,
+  "stem": "31-score-domain-claude",
+  "title": "Claude Sonnet 5.5：冻结指标与前缀诊断",
+  "kind": "table",
+  "main": false,
+  "png": "tables/31-score-domain-claude.png",
+  "pdf": "tables/31-score-domain-claude.pdf",
+  "csv": "page-data/31-score-domain-claude.csv",
+  "sources": [
+    "theory/data/review/theory-score-domain.csv"
+  ],
+  "note": "前缀最优允许对非终态 STOP 前缀重新判断，是事后诊断；不得用它替换冻结主指标或扩大样本。"
+}

@@ -1,0 +1,47 @@
+{
+  "source_revision": "bd4fbef8ac9557ab9f88d021a0bebaf31fc669bb",
+  "source_worktree_clean": true,
+  "source_archive_sha256": "8e69d8f3bc3d7b7439c76a5beffa1773060e1d8ec3233864f272321d98b1c3a5",
+  "components": {
+    "routes": "acl2027-stop-domain-sensitivity-20261202-v3",
+    "review": "acl2027-theory-review-20261202-v1",
+    "receipts-scripted": "acl2027-receipt-observability-20261202-v1",
+    "receipts-observed": "acl2027-receipt-model-evidence-20261202-v2",
+    "methods": "acl2027-theory-diagnostics-20261202-v1"
+  },
+  "versions": {
+    "httpx": "0.28.1",
+    "pydantic": "2.13.4",
+    "pyyaml": "6.0.4",
+    "rich": "14.3.4",
+    "typer": "0.29.3",
+    "numpy": "2.3.5",
+    "matplotlib": "3.11.2",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "z3-solver": "4.15.4.0"
+  },
+  "automatic_expansion": false,
+  "full_E7_complete": false,
+  "gemini_pilot_included": false,
+  "model_receipt_episodes": 384,
+  "route_coordinates": 2016,
+  "raw_private_requests_or_responses_included": false,
+  "source_file_count": 7286,
+  "credential_scan_matches": 0,
+  "gemini_pilot_status": {
+    "replayed": 39,
+    "expected": 96,
+    "missing": 57,
+    "blocker": "HTTP 401 invalid token",
+    "included_in_analysis": false
+  },
+  "component_manifest_sha256": {
+    "routes": "84094a3af5390966c2e6c5885fac4cbad103aac2592c69b98eca5889a5b8df56",
+    "review": "afdfb2ad28d3269871cf259ff48abe0cc599b8b57013a177270b08a273a642e7",
+    "receipts-scripted": "6355edda91db77fd70eb68b817838b1addae1530e1f203d328c2795921134c5a",
+    "receipts-observed": "4e5a9a318566c21e494f9324eefbe32a8f26d77c45d4d3c8cc295d34898dffcd",
+    "methods": "83c41f57dc9bf38e2b992d1ff5d12266744e8ff01da682c4d0ee0884f5c5ede2"
+  }
+}

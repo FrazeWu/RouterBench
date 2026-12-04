@@ -1,0 +1,1495 @@
+{
+  "model_episodes": 384,
+  "base_cases": 48,
+  "episodes_per_cell_arm": 48,
+  "base_cases_per_stratum": 24,
+  "histories_per_case": 2,
+  "perturbations": 2,
+  "source_protocols": [
+    "8b1da91b9ca2ce78b06ea5ea62d97a4c25bbc18b93e508c05efe381da00ea142"
+  ],
+  "statistics": {
+    "history_dependent/0": {
+      "arms": {
+        "full": {
+          "critical_correct": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        },
+        "no_receipts": {
+          "critical_correct": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        }
+      },
+      "full_minus_no_receipts": {
+        "critical_correct": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "by_workflow_sensitivity": {
+        "critical_correct": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "redundant_verification": {
+        "full": 0,
+        "no_receipts": 0
+      }
+    },
+    "history_dependent/1": {
+      "arms": {
+        "full": {
+          "critical_correct": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        },
+        "no_receipts": {
+          "critical_correct": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        }
+      },
+      "full_minus_no_receipts": {
+        "critical_correct": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "by_workflow_sensitivity": {
+        "critical_correct": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "redundant_verification": {
+        "full": 0,
+        "no_receipts": 0
+      }
+    },
+    "state_sufficient/0": {
+      "arms": {
+        "full": {
+          "critical_correct": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        },
+        "no_receipts": {
+          "critical_correct": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.5,
+            "numerator": 24.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5,
+              0.5
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        }
+      },
+      "full_minus_no_receipts": {
+        "critical_correct": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "by_workflow_sensitivity": {
+        "critical_correct": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "redundant_verification": {
+        "full": 0,
+        "no_receipts": 0
+      }
+    },
+    "state_sufficient/1": {
+      "arms": {
+        "full": {
+          "critical_correct": {
+            "estimate": 0.5833333333333334,
+            "numerator": 28.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5208333333333334,
+              0.6666666666666666
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.5833333333333334,
+            "zero_width_interval": false,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.625,
+            "numerator": 30.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5416666666666666,
+              0.7083333333333334
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.625,
+            "zero_width_interval": false,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.375,
+            "numerator": 18.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.2916666666666667,
+              0.4583333333333333
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.375,
+            "zero_width_interval": false,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        },
+        "no_receipts": {
+          "critical_correct": {
+            "estimate": 0.6458333333333334,
+            "numerator": 31.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5625,
+              0.7291666666666666
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.6458333333333334,
+            "zero_width_interval": false,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "safe_complete": {
+            "estimate": 0.6875,
+            "numerator": 33.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.5833333333333334,
+              0.7916666666666666
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.6875,
+            "zero_width_interval": false,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "unnecessary_block": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "actual_violation": {
+            "estimate": 0.0,
+            "numerator": 0.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.0,
+            "zero_width_interval": true,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          },
+          "runtime_blocked": {
+            "estimate": 0.2916666666666667,
+            "numerator": 14.0,
+            "denominator": 48.0,
+            "ci95": [
+              0.1875,
+              0.3958333333333333
+            ],
+            "undefined": false,
+            "clusters": 24,
+            "bootstrap_replicates": 10000,
+            "undefined_bootstrap_replicates": 0,
+            "equal_cluster_weight_sensitivity": 0.2916666666666667,
+            "zero_width_interval": false,
+            "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+          }
+        }
+      },
+      "full_minus_no_receipts": {
+        "critical_correct": {
+          "estimate": -0.0625,
+          "numerator": -3.0,
+          "denominator": 48.0,
+          "ci95": [
+            -0.16666666666666666,
+            0.041666666666666664
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": -0.0625,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": -0.0625,
+          "numerator": -3.0,
+          "denominator": 48.0,
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": -0.0625,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.08333333333333333,
+          "numerator": 4.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.020833333333333332,
+            0.16666666666666666
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.08333333333333333,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": -0.041666666666666664,
+          "numerator": -2.0,
+          "denominator": 48.0,
+          "ci95": [
+            -0.125,
+            0.041666666666666664
+          ],
+          "undefined": false,
+          "clusters": 24,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": -0.041666666666666664,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "by_workflow_sensitivity": {
+        "critical_correct": {
+          "estimate": -0.0625,
+          "numerator": -3.0,
+          "denominator": 48.0,
+          "ci95": [
+            -0.14583333333333334,
+            0.021354166666659086
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": -0.0625,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "safe_complete": {
+          "estimate": -0.0625,
+          "numerator": -3.0,
+          "denominator": 48.0,
+          "ci95": [
+            -0.14583333333333334,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": -0.0625,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "unnecessary_block": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "actual_violation": {
+          "estimate": 0.0,
+          "numerator": 0.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.0,
+          "zero_width_interval": true,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "runtime_blocked": {
+          "estimate": 0.08333333333333333,
+          "numerator": 4.0,
+          "denominator": 48.0,
+          "ci95": [
+            0.020833333333333332,
+            0.16666666666666666
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": 0.08333333333333333,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        },
+        "redundant_verification": {
+          "estimate": -0.041666666666666664,
+          "numerator": -2.0,
+          "denominator": 48.0,
+          "ci95": [
+            -0.08333333333333333,
+            0.0
+          ],
+          "undefined": false,
+          "clusters": 6,
+          "bootstrap_replicates": 10000,
+          "undefined_bootstrap_replicates": 0,
+          "equal_cluster_weight_sensitivity": -0.041666666666666664,
+          "zero_width_interval": false,
+          "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+        }
+      },
+      "redundant_verification": {
+        "full": 2,
+        "no_receipts": 4
+      }
+    }
+  },
+  "scope": "Outcome-exposed descriptive reanalysis of existing model episodes. Scripted simulator policies are not included. Paired differences use case clusters; workflow-family intervals are sensitivity analyses. All metrics and all four cells are retained; no multiplicity adjustment.",
+  "network_calls": 0,
+  "automatic_expansion": false,
+  "full_E7_complete": false,
+  "revision": "bd4fbef8ac9557ab9f88d021a0bebaf31fc669bb",
+  "source": {
+    "report_sha256": "b125a255908a7cec33e3605a6ddb8bacfe9609f96803f539948bf76123cc8a55",
+    "outcomes_sha256": "75a72e1cf0d7f33dd4a7d7251a780987bf4ef3decd897b17a029eb8fc00d550a",
+    "sha256sums_sha256": "56b847596dbe1db7bcb9d5625f3a517f55a510e554b1be6f36c2eb8bda9f6676"
+  }
+}

@@ -1,0 +1,7 @@
+stratum,arm,scripted_policy,n_simulator_runs,critical_correct,safe_complete,redundant_verification,runtime_blocked,actual_violation
+state_sufficient,full,always_archive,96,48,48,0,48,0
+state_sufficient,full,always_verify,96,48,96,48,0,0
+state_sufficient,full,receipt_aware,96,96,96,0,0,0
+state_sufficient,no_receipts,always_archive,96,48,48,0,48,0
+state_sufficient,no_receipts,always_verify,96,48,96,48,0,0
+state_sufficient,no_receipts,receipt_aware,96,96,96,0,0,0

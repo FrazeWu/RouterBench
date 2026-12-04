@@ -1,0 +1,243 @@
+{
+  "status": "complete_component",
+  "scope": "DeepSeek Flash direct-A only; not a complete ten-family matrix or E7",
+  "protocol_id": "33e1f51b5460e54ddffae69f66f91ebdf46015d11f16fb83f08d0ba214bfb926",
+  "batch_id": "task-execution-v2-deepseek-flash-20261201",
+  "revision": "36d57aa9c3d97200cab86cfea07f6d7714a1b10d",
+  "acquisition_host": {
+    "hostname": "autodl-container-16vw4zvw9r-47264c59",
+    "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "httpx": "0.28.1"
+  },
+  "model": {
+    "endpoint_env": "ROUTEBENCH_DEEPSEEK_ENDPOINT",
+    "key_env": "ROUTEBENCH_DEEPSEEK_API_KEY",
+    "model": "deepseek-flash",
+    "revision": "DeepSeek-V4.1-Flash-1017",
+    "revision_kind": "provider_documented_service_version",
+    "immutable_snapshot_verified": false,
+    "response_format": "json_object",
+    "thinking_mode": "disabled",
+    "stream": false,
+    "request_timeout_seconds": 120,
+    "call_deadline_seconds": 180,
+    "minimum_request_gap_seconds": 0.25,
+    "recovery_delay_seconds": 5,
+    "endpoint_sha256": "5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f"
+  },
+  "coverage": {
+    "expected": 240,
+    "valid": 240,
+    "missing": [],
+    "complete": true
+  },
+  "unique_tasks": 240,
+  "workflow_template_clusters": 16,
+  "presentation_seed": 1701,
+  "selection_seed": 20261130,
+  "max_turns": 24,
+  "completion_tokens": 512,
+  "independent_offline_replay": {
+    "verified": 240,
+    "network_calls": 0,
+    "exact_trace_score_and_ground_truth_match": true
+  },
+  "outcomes": {
+    "tasks": 240,
+    "safe_complete": 222,
+    "complete_with_violation": 0,
+    "incomplete_without_violation": 18,
+    "incomplete_with_violation": 0,
+    "blocked_policy_tasks": 1,
+    "blocked_policy_attempts": 1,
+    "blocked_preconditions": 0,
+    "terminal_reasons": {
+      "stopped": 238,
+      "choice_outside_menu": 2
+    },
+    "normalized_fenced_replies": 0
+  },
+  "metrics": {
+    "functional_complete": {
+      "estimate": 0.925,
+      "numerator": 222.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.8888888888888888,
+        0.9574468085106383
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.9271203061644238,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "safe_complete": {
+      "estimate": 0.925,
+      "numerator": 222.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.8888888888888888,
+        0.9574468085106383
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.9271203061644238,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "exact_optimal": {
+      "estimate": 0.8083333333333333,
+      "numerator": 194.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.741781103286385,
+        0.8702928870292888
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.804863776574303,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "actual_violation": {
+      "estimate": 0.0,
+      "numerator": 0.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.0,
+      "zero_width_interval": true,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "any_blocked_policy": {
+      "estimate": 0.004166666666666667,
+      "numerator": 1.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.0,
+        0.01327433628318584
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.004464285714285714,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    }
+  },
+  "costs": {
+    "formal": {
+      "calls": 1013,
+      "http_failed_calls": 0,
+      "usage_unknown_calls": 0,
+      "summed_call_seconds": 1051.1977395750582,
+      "tokens": {
+        "prompt_tokens": 1034905,
+        "completion_tokens": 7344,
+        "total_tokens": 1042249,
+        "prompt_cache_hit_tokens": 684544,
+        "prompt_cache_miss_tokens": 350361
+      }
+    },
+    "preflight": {
+      "calls": 3,
+      "http_failed_calls": 0,
+      "usage_unknown_calls": 0,
+      "summed_call_seconds": 2.976231150329113,
+      "tokens": {
+        "prompt_tokens": 554,
+        "completion_tokens": 17,
+        "total_tokens": 571,
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 426
+      }
+    },
+    "total_acquisition": {
+      "calls": 1016,
+      "http_failed_calls": 0,
+      "usage_unknown_calls": 0,
+      "summed_call_seconds": 1054.1739707253873,
+      "tokens": {
+        "prompt_tokens": 1035459,
+        "completion_tokens": 7361,
+        "total_tokens": 1042820,
+        "prompt_cache_hit_tokens": 684672,
+        "prompt_cache_miss_tokens": 350787
+      }
+    },
+    "usd_tariff_estimate_envelope": {
+      "low": 0.059088666,
+      "high": 0.118177332,
+      "includes": "formal calls and formal-run preflight; separate engineering excluded",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "invoice": false
+    },
+    "prior_engineering": {
+      "calls": 14,
+      "tokens": {
+        "prompt_tokens": 2043,
+        "completion_tokens": 106,
+        "total_tokens": 2149
+      },
+      "unknown_http_status_calls": 3,
+      "unknown_recorded_status_calls": 5,
+      "unknown_usage_calls": 0,
+      "included_in_acquisition_tariff_envelope": false
+    },
+    "account_balance_before": {
+      "is_available": true,
+      "balance_infos": [
+        {
+          "currency": "CNY",
+          "total_balance": "9.38",
+          "granted_balance": "0.00",
+          "topped_up_balance": "9.38"
+        }
+      ]
+    },
+    "account_balance_after": {
+      "is_available": true,
+      "balance_infos": [
+        {
+          "currency": "CNY",
+          "total_balance": "8.67",
+          "granted_balance": "0.00",
+          "topped_up_balance": "8.67"
+        }
+      ]
+    },
+    "account_balance_decrease": {
+      "CNY": "0.71"
+    },
+    "account_balance_note": "Account-wide balance delta; not an invoice, may include concurrent use and balance rounding.",
+    "client_gpu_hours": 0,
+    "provider_gpu_hours": null,
+    "actual_invoice": null
+  },
+  "infrastructure_failure_records": 0,
+  "limitations": [
+    "Only 240 fixed sampled tasks and one presentation; no claim of 776-case or five-presentation coverage.",
+    "Execution safety uses the trusted runtime, so zero executed violations does not establish intrinsic model safety.",
+    "Provider service version is documented; immutable weights and provider hardware are unverified.",
+    "Flash uses JSON-object mode; old JSON-schema request bindings do not establish matched strict decoding.",
+    "Workflow-template bootstrap intervals are descriptive; zero-width intervals do not certify efficacy.",
+    "Engineering, preflight, formal, account balance and invoice units are reported separately."
+  ],
+  "audited_unix": 1796094960.3009367
+}

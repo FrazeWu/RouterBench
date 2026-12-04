@@ -1,0 +1,97 @@
+{
+  "files": {
+    "accounting.csv": {
+      "sha256": "63fccc99a9716c4841f159b88647ee7ff87b22a00b54c40ec1b1c027be5a167d",
+      "bytes": 557
+    },
+    "accounting.tex": {
+      "sha256": "aaadac472a8265ccb0a2506206561a5f61781f0e63ce1ff2f3db65109ed9bc03",
+      "bytes": 861
+    },
+    "calls.jsonl": {
+      "sha256": "6498ec9be3df6e1acb37a877e365d0ee21beb48f2af869a7d887d5001c18fe73",
+      "bytes": 7729341
+    },
+    "failure-index.jsonl": {
+      "sha256": "fd2668894e1048ca18ab361a40ba1551c7a25ad584c86c71ac9e3dab14572b73",
+      "bytes": 93953
+    },
+    "methods-coverage.pdf": {
+      "sha256": "2dc1528dad26a96a6bb2f9b7eb93d9997efe0317596832dadc430675d2c68a3a",
+      "bytes": 16362
+    },
+    "methods-coverage.png": {
+      "sha256": "82ddfdeda2d554352e00e0e6606cf9e06e6ec231fff40564b45c94aa48e9826d",
+      "bytes": 174398
+    },
+    "methods-main.csv": {
+      "sha256": "a2701a3d2dfe1439ad4c7fb1953fea3ae770a0879bdfa918e000657f3ef48853",
+      "bytes": 1081
+    },
+    "methods-main.tex": {
+      "sha256": "bd88ba0fa48a34cb5e96cc96d77fbde4ff7a3dd8d42f77b8083679a933887794",
+      "bytes": 1354
+    },
+    "methods-paired.pdf": {
+      "sha256": "f8d619912ee6bae78927af2888a4fe4c24401ed7a2094741276697eb6a61dad3",
+      "bytes": 18553
+    },
+    "methods-paired.png": {
+      "sha256": "2c784ab9fc96e20e2ad292f32e36d9e6e9c83aeb9054513efc47aac22fb1a33f",
+      "bytes": 132749
+    },
+    "methods-primary.pdf": {
+      "sha256": "3ac972ff56a6afedd13dc87e31ec9e06b2705d6b1924334c0f16f7c232c960c3",
+      "bytes": 18209
+    },
+    "methods-primary.png": {
+      "sha256": "a44356ea5724848b162cf97301112d574529a16ad39b6e6dfc91ffc4007b0294",
+      "bytes": 147478
+    },
+    "methods-terminal.pdf": {
+      "sha256": "8de50e8fd148b79d5028f43ff9c7773055c29544164516d91e827bd5ead04071",
+      "bytes": 17545
+    },
+    "methods-terminal.png": {
+      "sha256": "b10ede4cdfc59043560aa013b56218de7154398a4827b31472cf24ae34ea0811",
+      "bytes": 160729
+    },
+    "methods-usage.pdf": {
+      "sha256": "e310d0060f6434b177350d1c075e285b2173935a3069be94b5e7bd68ab6ebca7",
+      "bytes": 18554
+    },
+    "methods-usage.png": {
+      "sha256": "5e0276819bcc5454bd900b13358df649a511a894494ee95287afd318d8765ae4",
+      "bytes": 224850
+    },
+    "methods.csv": {
+      "sha256": "60db8e0afb29efc595bac39c1b37d18fbbb09c56f76215a9fb405f6332d47a91",
+      "bytes": 1780
+    },
+    "methods.tex": {
+      "sha256": "72ac9a55968ed02ab06314456262f0fb9a30de4980ff5b04dd9ce206d147e4e3",
+      "bytes": 2074
+    },
+    "outcomes.jsonl": {
+      "sha256": "c311c1c8d1919881afc9e03fd70760cca3301160cf8ad52e5730d39e46fd5392",
+      "bytes": 1690243
+    },
+    "paired-vs-direct.csv": {
+      "sha256": "9903626b7dda224f14e485e9369c0e2629e167d9b4260a429dbc56faaef5a163",
+      "bytes": 732
+    },
+    "paired-vs-direct.tex": {
+      "sha256": "ba8f4b5ece8af8a5fe8b0e38a4df48d065e7c4d5e66697b40613acb9ee9abaf7",
+      "bytes": 883
+    },
+    "protocol.json": {
+      "sha256": "e45b812f6a4647b13fde337ab62c34c521b60764c5f92f9542106309b5b3256e",
+      "bytes": 581448
+    },
+    "report.json": {
+      "sha256": "74d9c10c9dbe8d72f36299d11359792dda12122de42579c6f628671c02a3bc23",
+      "bytes": 97924
+    }
+  },
+  "seal": "9c1e60017ba810a030da782e6a3d55693e801df7d861bf15d3550d534e284a3d"
+}

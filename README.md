@@ -45,15 +45,17 @@ Original RouteBench code and self-authored scenario files are licensed under
 GPL-3.0-only; see [LICENSE](LICENSE). Third-party dependencies, datasets, model
 weights, and ACL style files retain their upstream licenses. See
 [external-data provenance](data/external/README.md) for imported dataset records.
-Manuscript prose is outside this software/data licensing scope. An anonymous review
-archive and public research release are planned.
+Manuscript prose is outside this software/data licensing scope. Public materials and
+third-party notices are indexed in [PUBLIC_HANDOFF.md](PUBLIC_HANDOFF.md).
 
 ## Requirements
 
 - Python 3.12 managed by `uv`
 - Linux with `bubblewrap` for executable scenarios
 - cgroup v2 and a user systemd session for formal resource limits
-- Local inference only; Ollama is used for development and vLLM for formal runs
+- The original graph protocol uses local Ollama development and formal vLLM inference.
+  Later task-execution studies also have separately frozen hosted-API bindings; see
+  [PUBLIC_HANDOFF.md](PUBLIC_HANDOFF.md).
 
 Docker and Compose are not used.
 
@@ -242,3 +244,19 @@ The executor mounts this rootfs read-only, mounts only the fresh scenario worksp
 
 The approved experiment plan and architecture decisions are documented in
 `docs/architecture/experiment-and-code-design.md`.
+
+## Public results and agent handoff
+
+Start with [PUBLIC_HANDOFF.md](PUBLIC_HANDOFF.md) for a fresh clone, verification,
+CPU reproduction, licensing, and the remaining work for another agent.
+
+The current public figures, tables, display data, and audit records are indexed in
+[`paper/open-results-20261204`](paper/open-results-20261204/README.md). See
+[`paper/README.md`](paper/README.md) for the archived package inventory, reproduction
+commands, and guidance on keeping historical batches separate. The current public
+snapshot explicitly records incomplete experiment matrices and model-identity limits;
+these materials must not be described as a completed E1-E7 evaluation.
+
+Agents contributing to the benchmark should read [`AGENTS.md`](AGENTS.md) first. It
+contains the scenario-authoring constraints and Git provenance rules that apply to this
+repository.

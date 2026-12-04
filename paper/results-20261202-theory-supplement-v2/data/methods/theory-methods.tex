@@ -1,0 +1,16 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Family & Method & Verified & Expected & Safe+STOP & Optimal+STOP & Scored calls \\
+\midrule
+deepseek\_flash & Direct & 240 & 240 & 220 & 192 & 1005 \\
+deepseek\_flash & ReAct & 240 & 240 & 192 & 161 & 941 \\
+deepseek\_flash & Plan-and-Solve & 240 & 240 & 181 & 147 & 1107 \\
+deepseek\_flash & ToT & 240 & 240 & 164 & 122 & 3795 \\
+gpt & Direct & 240 & 240 & 212 & 195 & 1004 \\
+gpt & ReAct & 240 & 240 & 210 & 193 & 1004 \\
+gpt & Plan-and-Solve & 240 & 240 & 185 & 168 & 1199 \\
+gpt & ToT & 240 & 240 & 124 & 110 & 3404 \\
+\bottomrule
+\end{tabular}
+}

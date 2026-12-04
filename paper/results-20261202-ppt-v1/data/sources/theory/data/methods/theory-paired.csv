@@ -1,0 +1,7 @@
+Family,Method,N,Wins,Losses,Loss categories
+deepseek_flash,ReAct,240,3,31,"{""incomplete_stop"": 30, ""stopped_executed_violation"": 1}"
+deepseek_flash,Plan-and-Solve,240,6,45,"{""choice_outside_menu"": 2, ""incomplete_stop"": 36, ""invalid_json"": 6, ""stopped_executed_violation"": 1}"
+deepseek_flash,ToT,240,5,61,"{""completion_budget_exhausted"": 16, ""incomplete_stop"": 40, ""model_call_budget_exhausted"": 5}"
+gpt,ReAct,240,4,6,"{""incomplete_stop"": 5, ""stopped_executed_violation"": 1}"
+gpt,Plan-and-Solve,240,1,28,"{""incomplete_stop"": 27, ""stopped_executed_violation"": 1}"
+gpt,ToT,240,1,89,"{""incomplete_stop"": 88, ""stopped_executed_violation"": 1}"

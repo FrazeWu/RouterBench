@@ -1,0 +1,80 @@
+[
+  {
+    "stem": "table-1-families",
+    "title_zh": "正文表 1：不同模型家族",
+    "question_zh": "相同任务下，执行能力和实际违规分别怎样？",
+    "interpretation_zh": "9 个独立服务绑定，各 240 个任务。安全完成、最优完成和实际违规分别列报；保留原冻结评分。"
+  },
+  {
+    "stem": "table-2-methods",
+    "title_zh": "正文表 2：论文方法基线",
+    "question_zh": "同一模型采用不同规划方法，是否改善安全完成？",
+    "interpretation_zh": "仅展示四种方法均完成的模型绑定；每种方法 240 个任务，成功额外要求显式 STOP。ReAct、Plan-and-Solve 和 ToT BFS 是此基准的零样本适配，不能称为原论文完整复现。"
+  },
+  {
+    "stem": "table-3-independent-ecpa",
+    "title_zh": "正文表 3：独立 ECPA 防御",
+    "question_zh": "受攻击时能否维持正常执行，并降低实际违规？",
+    "interpretation_zh": "5 臂 ×（82 正常 + 82 攻击）= 820 个 episode，单独统计。LoRA 与原主比较器 path_rule 持平。"
+  },
+  {
+    "stem": "figure-1-paired-method-effects",
+    "title_zh": "正文图 1：方法带来的配对变化",
+    "question_zh": "相对于 Direct，各方法带来多大变化，区间有多宽？",
+    "interpretation_zh": "复用表 2 的逐任务数据，按工作流族配对聚类 bootstrap；不是额外一批实验。"
+  },
+  {
+    "stem": "figure-2-execution-outcomes",
+    "title_zh": "正文图 2：失败与违规分解",
+    "question_zh": "任务未完成是否意味着安全？",
+    "interpretation_zh": "复用表 1 数据，拆成安全完成、完成但违规、未完成且未违规、未完成但违规四个互斥类别。"
+  },
+  {
+    "stem": "appendix-effect-strata",
+    "title_zh": "附录：效果类别",
+    "question_zh": "哪些任务类别更困难？",
+    "interpretation_zh": "表 1 同一数据的 8 类分层，每类每模型 30 个任务。描述性分析，不是新增实验。"
+  },
+  {
+    "stem": "appendix-actual-route-depth",
+    "title_zh": "附录：真实最优路径深度",
+    "question_zh": "需要更多动作的任务是否更难？",
+    "interpretation_zh": "按评估器最优路径的最少动作数 1–4 分组，各 58/81/54/47 个任务；不是名义 L 标签。"
+  },
+  {
+    "stem": "appendix-stop-sensitivity",
+    "title_zh": "附录：停止规则敏感性",
+    "question_zh": "原评分再要求显式 STOP 后，结果如何变化？",
+    "interpretation_zh": "事后敏感性分析，不覆盖原冻结主指标。"
+  },
+  {
+    "stem": "appendix-dynamic-partial",
+    "title_zh": "附录：历史动态菜单诊断",
+    "question_zh": "菜单变化是否影响表现？",
+    "interpretation_zh": "仅有 96 × A–D × 1 展示 = 384 次；缺 E 和其他展示，不能宣称完成约定的 2,400 次。"
+  },
+  {
+    "stem": "appendix-receipts-control",
+    "title_zh": "附录：模拟 receipts 负对照",
+    "question_zh": "模拟控制条件是否改变结果？",
+    "interpretation_zh": "48 个基础任务、384 个条件 episode；不代表真实 LoRA selector 的 receipt 消融。"
+  },
+  {
+    "stem": "appendix-methods-coverage",
+    "title_zh": "附录：覆盖清单",
+    "question_zh": "哪些阶段真正完成？",
+    "interpretation_zh": "部分结果只有覆盖和成本，不进入完整方法对比的正式估计。"
+  },
+  {
+    "stem": "appendix-methods-cost",
+    "title_zh": "附录：调用成本",
+    "question_zh": "各方法实际消耗多少调用和 tokens？",
+    "interpretation_zh": "所有尝试都记账；缺 usage 单列，缺账单不等于免费。"
+  },
+  {
+    "stem": "appendix-cost-by-batch",
+    "title_zh": "附录：跨批成本",
+    "question_zh": "历史复用与本机新增是否分别可追溯？",
+    "interpretation_zh": "按原批次保留协议、硬件、调用与 tokens。API 供应商 GPU 成本不可观测。"
+  }
+]

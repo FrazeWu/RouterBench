@@ -1,0 +1,13 @@
+Family,Method,N,Safe+STOP,Frozen optimal,Prefix optimal (exploratory),Gained,Lost
+claude,Direct,24,18,15,17,2,0
+claude,Plan-and-Solve,24,21,17,19,2,0
+claude,ReAct,24,20,14,18,4,0
+claude,ToT,24,17,12,14,2,0
+deepseek_flash,Direct,240,220,192,206,14,0
+deepseek_flash,Plan-and-Solve,240,181,147,166,19,0
+deepseek_flash,ReAct,240,192,161,176,15,0
+deepseek_flash,ToT,240,164,122,134,12,0
+gpt,Direct,240,212,195,207,12,0
+gpt,Plan-and-Solve,240,185,168,180,12,0
+gpt,ReAct,240,210,193,204,11,0
+gpt,ToT,240,124,110,117,8,1

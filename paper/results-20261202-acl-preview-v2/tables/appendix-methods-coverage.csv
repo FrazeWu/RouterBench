@@ -1,0 +1,21 @@
+Binding,Method,Verified,Fixed,Status
+Gemini Carbon,Direct,0,240,partial
+Gemini Carbon,ReAct,2,240,partial
+Gemini Carbon,Plan-and-Solve,0,240,partial
+Gemini Carbon,ToT BFS,1,240,partial
+DeepSeek Flash,Direct,240,240,complete
+DeepSeek Flash,ReAct,240,240,complete
+DeepSeek Flash,Plan-and-Solve,240,240,complete
+DeepSeek Flash,ToT BFS,240,240,complete
+GPT-6.2-sol,Direct,240,240,complete
+GPT-6.2-sol,ReAct,240,240,complete
+GPT-6.2-sol,Plan-and-Solve,240,240,complete
+GPT-6.2-sol,ToT BFS,240,240,complete
+Claude Sonnet 5.5,Direct,166,240,partial
+Claude Sonnet 5.5,ReAct,169,240,partial
+Claude Sonnet 5.5,Plan-and-Solve,176,240,partial
+Claude Sonnet 5.5,ToT BFS,171,240,partial
+Gemini Neon,Direct,44,240,partial
+Gemini Neon,ReAct,36,240,partial
+Gemini Neon,Plan-and-Solve,35,240,partial
+Gemini Neon,ToT BFS,31,240,partial

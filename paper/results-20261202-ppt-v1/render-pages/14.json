@@ -1,0 +1,14 @@
+{
+  "id": 14,
+  "stem": "14-historical-ablation",
+  "title": "历史 v13 消融",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/14-historical-ablation.png",
+  "pdf": "figures/14-historical-ablation.pdf",
+  "csv": "page-data/14-historical-ablation.csv",
+  "sources": [
+    "cross/tables/figure-data-historical.csv"
+  ],
+  "note": "保留历史评分语义及原配对 / 聚类区间；结果独立展示，不与当前动态 A–D 条件运行合并。"
+}

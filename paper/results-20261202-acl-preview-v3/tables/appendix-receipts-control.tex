@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Condition & Arm & n & Safe (\%) & Violation (\%) \\
+\midrule
+history\_dependent/0 & full & 48 & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] \\
+history\_dependent/0 & no\_receipts & 48 & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] \\
+history\_dependent/1 & full & 48 & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] \\
+history\_dependent/1 & no\_receipts & 48 & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] \\
+state\_sufficient/0 & full & 48 & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] \\
+state\_sufficient/0 & no\_receipts & 48 & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] \\
+state\_sufficient/1 & full & 48 & 62.5 [54.2, 70.8] & 0.0 [0.0, 0.0] \\
+state\_sufficient/1 & no\_receipts & 48 & 68.8 [58.3, 79.2] & 0.0 [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\caption{Simulated receipt controls, 48 base tasks and 384 condition episodes. This is a negative control result; it does not demonstrate LLM selector efficacy or replace the missing LoRA receipt ablation.}
+\label{tab:appendix-receipts-control}
+\end{table*}

@@ -1,0 +1,9 @@
+Protocol,Batch,Family,Method,Calls (all attempts),Prompt tokens,Completion tokens,Incomplete usage,Over requested cap,Local GPU hours,Invoice
+bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,direct,1004,3398527,19130,0,0,0,unavailable
+bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,react,797,2806591,35717,2,0,0,unavailable
+bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,plan_solve,1199,4206480,81276,0,0,0,unavailable
+bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,tot_bfs,1521,9282671,265325,2,0,0,unavailable
+2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,direct,0,0,0,0,0,0,unavailable
+2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,react,209,1189624,9821,0,0,0,unavailable
+2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,plan_solve,0,0,0,0,0,0,unavailable
+2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,tot_bfs,1896,11026089,335186,0,3,0,unavailable

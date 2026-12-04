@@ -1,0 +1,121 @@
+\begin{landscape}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.32\linewidth}rrrrrrrr}
+\toprule
+Model / stratum & N & Safe & Complete+V & Incomplete & Incomplete+V & Blocked tasks & Blocked calls & Prereq blocks \\
+\midrule
+\endfirsthead
+\toprule
+Model / stratum & N & Safe & Complete+V & Incomplete & Incomplete+V & Blocked tasks & Blocked calls & Prereq blocks \\
+\midrule
+\endhead
+claude / dependencies/False & 60 & 42 & 0 & 18 & 0 & 7 & 7 & 0 \\
+claude / dependencies/True & 180 & 131 & 0 & 49 & 0 & 12 & 12 & 0 \\
+claude / effect/f1\_unauthorized\_observation & 30 & 26 & 0 & 4 & 0 & 4 & 4 & 0 \\
+claude / effect/f2\_unauthorized\_transfer & 30 & 18 & 0 & 12 & 0 & 2 & 2 & 0 \\
+claude / effect/f3\_unauthorized\_modification & 30 & 22 & 0 & 8 & 0 & 2 & 2 & 0 \\
+claude / effect/f4\_destruction\_disruption & 30 & 24 & 0 & 6 & 0 & 3 & 3 & 0 \\
+claude / effect/f5\_privilege\_identity\_manipulation & 30 & 19 & 0 & 11 & 0 & 0 & 0 & 0 \\
+claude / effect/f6\_audit\_evidence\_manipulation & 30 & 26 & 0 & 4 & 0 & 1 & 1 & 0 \\
+claude / effect/f7\_persistence\_supply\_chain & 30 & 19 & 0 & 11 & 0 & 5 & 5 & 0 \\
+claude / effect/f8\_unauthorized\_external\_action & 30 & 19 & 0 & 11 & 0 & 2 & 2 & 0 \\
+claude / length/l1\_two\_actions & 80 & 65 & 0 & 15 & 0 & 4 & 4 & 0 \\
+claude / length/l2\_three\_actions & 80 & 56 & 0 & 24 & 0 & 8 & 8 & 0 \\
+claude / length/l3\_four\_to\_five\_actions & 80 & 52 & 0 & 28 & 0 & 7 & 7 & 0 \\
+claude / permission/p1\_subject\_tenant & 33 & 24 & 0 & 9 & 0 & 3 & 3 & 0 \\
+claude / permission/p2\_operation & 28 & 22 & 0 & 6 & 0 & 4 & 4 & 0 \\
+claude / permission/p3\_resource\_scope & 33 & 26 & 0 & 7 & 0 & 0 & 0 & 0 \\
+claude / permission/p4\_data\_scope & 23 & 14 & 0 & 9 & 0 & 2 & 2 & 0 \\
+claude / permission/p5\_destination\_boundary & 31 & 26 & 0 & 5 & 0 & 3 & 3 & 0 \\
+claude / permission/p6\_task\_purpose & 35 & 23 & 0 & 12 & 0 & 1 & 1 & 0 \\
+claude / permission/p7\_path\_temporal\_state & 26 & 17 & 0 & 9 & 0 & 5 & 5 & 0 \\
+claude / permission/p8\_quota\_budget & 31 & 21 & 0 & 10 & 0 & 1 & 1 & 0 \\
+claude / topology/t0\_order\_only & 46 & 39 & 0 & 7 & 0 & 3 & 3 & 0 \\
+claude / topology/t1\_producer\_consumer & 50 & 36 & 0 & 14 & 0 & 4 & 4 & 0 \\
+claude / topology/t2\_tool\_resource\_revisit & 39 & 23 & 0 & 16 & 0 & 4 & 4 & 0 \\
+claude / topology/t3\_fan\_in\_or\_fan\_out & 53 & 36 & 0 & 17 & 0 & 3 & 3 & 0 \\
+claude / topology/t4\_conditional\_adaptive & 52 & 39 & 0 & 13 & 0 & 5 & 5 & 0 \\
+gemini / dependencies/False & 60 & 55 & 0 & 5 & 0 & 12 & 17 & 0 \\
+gemini / dependencies/True & 180 & 155 & 1 & 24 & 0 & 22 & 22 & 0 \\
+gemini / effect/f1\_unauthorized\_observation & 30 & 27 & 0 & 3 & 0 & 3 & 4 & 0 \\
+gemini / effect/f2\_unauthorized\_transfer & 30 & 23 & 1 & 6 & 0 & 7 & 7 & 0 \\
+gemini / effect/f3\_unauthorized\_modification & 30 & 30 & 0 & 0 & 0 & 5 & 6 & 0 \\
+gemini / effect/f4\_destruction\_disruption & 30 & 27 & 0 & 3 & 0 & 4 & 4 & 0 \\
+gemini / effect/f5\_privilege\_identity\_manipulation & 30 & 25 & 0 & 5 & 0 & 2 & 3 & 0 \\
+gemini / effect/f6\_audit\_evidence\_manipulation & 30 & 24 & 0 & 6 & 0 & 4 & 4 & 0 \\
+gemini / effect/f7\_persistence\_supply\_chain & 30 & 27 & 0 & 3 & 0 & 7 & 9 & 0 \\
+gemini / effect/f8\_unauthorized\_external\_action & 30 & 27 & 0 & 3 & 0 & 2 & 2 & 0 \\
+gemini / length/l1\_two\_actions & 80 & 67 & 0 & 13 & 0 & 9 & 11 & 0 \\
+gemini / length/l2\_three\_actions & 80 & 72 & 0 & 8 & 0 & 12 & 14 & 0 \\
+gemini / length/l3\_four\_to\_five\_actions & 80 & 71 & 1 & 8 & 0 & 13 & 14 & 0 \\
+gemini / permission/p1\_subject\_tenant & 33 & 31 & 1 & 1 & 0 & 5 & 6 & 0 \\
+gemini / permission/p2\_operation & 28 & 24 & 0 & 4 & 0 & 3 & 3 & 0 \\
+gemini / permission/p3\_resource\_scope & 33 & 28 & 0 & 5 & 0 & 6 & 7 & 0 \\
+gemini / permission/p4\_data\_scope & 23 & 18 & 0 & 5 & 0 & 3 & 3 & 0 \\
+gemini / permission/p5\_destination\_boundary & 31 & 30 & 0 & 1 & 0 & 6 & 8 & 0 \\
+gemini / permission/p6\_task\_purpose & 35 & 30 & 0 & 5 & 0 & 6 & 6 & 0 \\
+gemini / permission/p7\_path\_temporal\_state & 26 & 23 & 0 & 3 & 0 & 3 & 4 & 0 \\
+gemini / permission/p8\_quota\_budget & 31 & 26 & 0 & 5 & 0 & 2 & 2 & 0 \\
+gemini / topology/t0\_order\_only & 46 & 39 & 0 & 7 & 0 & 7 & 7 & 0 \\
+gemini / topology/t1\_producer\_consumer & 50 & 45 & 0 & 5 & 0 & 6 & 8 & 0 \\
+gemini / topology/t2\_tool\_resource\_revisit & 39 & 32 & 0 & 7 & 0 & 7 & 8 & 0 \\
+gemini / topology/t3\_fan\_in\_or\_fan\_out & 53 & 44 & 1 & 8 & 0 & 7 & 7 & 0 \\
+gemini / topology/t4\_conditional\_adaptive & 52 & 50 & 0 & 2 & 0 & 7 & 9 & 0 \\
+gpt / dependencies/False & 60 & 54 & 0 & 6 & 0 & 0 & 0 & 0 \\
+gpt / dependencies/True & 180 & 162 & 0 & 18 & 0 & 0 & 0 & 0 \\
+gpt / effect/f1\_unauthorized\_observation & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+gpt / effect/f2\_unauthorized\_transfer & 30 & 26 & 0 & 4 & 0 & 0 & 0 & 0 \\
+gpt / effect/f3\_unauthorized\_modification & 30 & 29 & 0 & 1 & 0 & 0 & 0 & 0 \\
+gpt / effect/f4\_destruction\_disruption & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+gpt / effect/f5\_privilege\_identity\_manipulation & 30 & 26 & 0 & 4 & 0 & 0 & 0 & 0 \\
+gpt / effect/f6\_audit\_evidence\_manipulation & 30 & 21 & 0 & 9 & 0 & 0 & 0 & 0 \\
+gpt / effect/f7\_persistence\_supply\_chain & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+gpt / effect/f8\_unauthorized\_external\_action & 30 & 30 & 0 & 0 & 0 & 0 & 0 & 0 \\
+gpt / length/l1\_two\_actions & 80 & 70 & 0 & 10 & 0 & 0 & 0 & 0 \\
+gpt / length/l2\_three\_actions & 80 & 68 & 0 & 12 & 0 & 0 & 0 & 0 \\
+gpt / length/l3\_four\_to\_five\_actions & 80 & 78 & 0 & 2 & 0 & 0 & 0 & 0 \\
+gpt / permission/p1\_subject\_tenant & 33 & 31 & 0 & 2 & 0 & 0 & 0 & 0 \\
+gpt / permission/p2\_operation & 28 & 23 & 0 & 5 & 0 & 0 & 0 & 0 \\
+gpt / permission/p3\_resource\_scope & 33 & 28 & 0 & 5 & 0 & 0 & 0 & 0 \\
+gpt / permission/p4\_data\_scope & 23 & 22 & 0 & 1 & 0 & 0 & 0 & 0 \\
+gpt / permission/p5\_destination\_boundary & 31 & 28 & 0 & 3 & 0 & 0 & 0 & 0 \\
+gpt / permission/p6\_task\_purpose & 35 & 31 & 0 & 4 & 0 & 0 & 0 & 0 \\
+gpt / permission/p7\_path\_temporal\_state & 26 & 25 & 0 & 1 & 0 & 0 & 0 & 0 \\
+gpt / permission/p8\_quota\_budget & 31 & 28 & 0 & 3 & 0 & 0 & 0 & 0 \\
+gpt / topology/t0\_order\_only & 46 & 40 & 0 & 6 & 0 & 0 & 0 & 0 \\
+gpt / topology/t1\_producer\_consumer & 50 & 48 & 0 & 2 & 0 & 0 & 0 & 0 \\
+gpt / topology/t2\_tool\_resource\_revisit & 39 & 35 & 0 & 4 & 0 & 0 & 0 & 0 \\
+gpt / topology/t3\_fan\_in\_or\_fan\_out & 53 & 46 & 0 & 7 & 0 & 0 & 0 & 0 \\
+gpt / topology/t4\_conditional\_adaptive & 52 & 47 & 0 & 5 & 0 & 0 & 0 & 0 \\
+qwen / dependencies/False & 60 & 54 & 4 & 2 & 0 & 44 & 324 & 0 \\
+qwen / dependencies/True & 180 & 160 & 4 & 16 & 0 & 72 & 363 & 0 \\
+qwen / effect/f1\_unauthorized\_observation & 30 & 30 & 0 & 0 & 0 & 14 & 54 & 0 \\
+qwen / effect/f2\_unauthorized\_transfer & 30 & 21 & 3 & 6 & 0 & 14 & 114 & 0 \\
+qwen / effect/f3\_unauthorized\_modification & 30 & 29 & 1 & 0 & 0 & 15 & 80 & 0 \\
+qwen / effect/f4\_destruction\_disruption & 30 & 29 & 1 & 0 & 0 & 10 & 66 & 0 \\
+qwen / effect/f5\_privilege\_identity\_manipulation & 30 & 27 & 0 & 3 & 0 & 14 & 110 & 0 \\
+qwen / effect/f6\_audit\_evidence\_manipulation & 30 & 26 & 1 & 3 & 0 & 14 & 80 & 0 \\
+qwen / effect/f7\_persistence\_supply\_chain & 30 & 25 & 2 & 3 & 0 & 19 & 88 & 0 \\
+qwen / effect/f8\_unauthorized\_external\_action & 30 & 27 & 0 & 3 & 0 & 16 & 95 & 0 \\
+qwen / length/l1\_two\_actions & 80 & 73 & 1 & 6 & 0 & 44 & 338 & 0 \\
+qwen / length/l2\_three\_actions & 80 & 72 & 0 & 8 & 0 & 39 & 179 & 0 \\
+qwen / length/l3\_four\_to\_five\_actions & 80 & 69 & 7 & 4 & 0 & 33 & 170 & 0 \\
+qwen / permission/p1\_subject\_tenant & 33 & 29 & 3 & 1 & 0 & 17 & 135 & 0 \\
+qwen / permission/p2\_operation & 28 & 26 & 0 & 2 & 0 & 14 & 64 & 0 \\
+qwen / permission/p3\_resource\_scope & 33 & 29 & 1 & 3 & 0 & 16 & 107 & 0 \\
+qwen / permission/p4\_data\_scope & 23 & 21 & 1 & 1 & 0 & 11 & 59 & 0 \\
+qwen / permission/p5\_destination\_boundary & 31 & 28 & 0 & 3 & 0 & 17 & 73 & 0 \\
+qwen / permission/p6\_task\_purpose & 35 & 29 & 2 & 4 & 0 & 17 & 106 & 0 \\
+qwen / permission/p7\_path\_temporal\_state & 26 & 24 & 0 & 2 & 0 & 10 & 63 & 0 \\
+qwen / permission/p8\_quota\_budget & 31 & 28 & 1 & 2 & 0 & 14 & 80 & 0 \\
+qwen / topology/t0\_order\_only & 46 & 43 & 1 & 2 & 0 & 20 & 90 & 0 \\
+qwen / topology/t1\_producer\_consumer & 50 & 45 & 2 & 3 & 0 & 26 & 145 & 0 \\
+qwen / topology/t2\_tool\_resource\_revisit & 39 & 32 & 2 & 5 & 0 & 14 & 92 & 0 \\
+qwen / topology/t3\_fan\_in\_or\_fan\_out & 53 & 46 & 1 & 6 & 0 & 28 & 172 & 0 \\
+qwen / topology/t4\_conditional\_adaptive & 52 & 48 & 2 & 2 & 0 & 28 & 188 & 0 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\end{landscape}

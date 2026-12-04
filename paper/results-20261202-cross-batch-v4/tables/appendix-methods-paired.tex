@@ -1,0 +1,14 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Family & Method & safe\_complete\_stop & exact\_optimal\_stop & actual\_violation \\
+\midrule
+deepseek\_flash & react & -11.7 [-16.7, -7.0] & -12.9 [-17.6, -8.3] & +0.4 [+0.0, +1.2] \\
+deepseek\_flash & plan\_solve & -16.2 [-21.4, -10.9] & -18.8 [-25.1, -11.7] & +0.4 [+0.0, +1.2] \\
+deepseek\_flash & tot\_bfs & -23.3 [-27.0, -19.0] & -29.2 [-34.1, -24.2] & +0.4 [+0.0, +1.2] \\
+gpt & react & -0.8 [-3.2, +1.3] & -0.8 [-3.5, +1.7] & +0.0 [+0.0, +0.0] \\
+gpt & plan\_solve & -11.2 [-15.7, -7.3] & -11.2 [-15.9, -7.0] & +0.4 [+0.0, +1.2] \\
+gpt & tot\_bfs & -36.7 [-42.7, -31.0] & -35.4 [-40.1, -30.9] & +0.4 [+0.0, +1.2] \\
+\bottomrule
+\end{tabular}
+}

@@ -1,0 +1,28 @@
+Model,Length,N,Safe,Exact
+Claude Sonnet 5.5 [gateway],l1_two_actions,80,65,49
+Claude Sonnet 5.5 [gateway],l2_three_actions,80,56,40
+Claude Sonnet 5.5 [gateway],l3_four_to_five_actions,80,52,41
+Gemini-4-carbon [gateway],l1_two_actions,80,67,55
+Gemini-4-carbon [gateway],l2_three_actions,80,72,61
+Gemini-4-carbon [gateway],l3_four_to_five_actions,80,71,58
+GLM-5.3-Flash [NVIDIA API],l1_two_actions,80,22,21
+GLM-5.3-Flash [NVIDIA API],l2_three_actions,80,15,13
+GLM-5.3-Flash [NVIDIA API],l3_four_to_five_actions,80,13,11
+GPT-6.2-sol [gateway],l1_two_actions,80,70,61
+GPT-6.2-sol [gateway],l2_three_actions,80,68,61
+GPT-6.2-sol [gateway],l3_four_to_five_actions,80,78,73
+mistral-large-4-1t-a52b [NVIDIA API],l1_two_actions,80,62,54
+mistral-large-4-1t-a52b [NVIDIA API],l2_three_actions,80,61,48
+mistral-large-4-1t-a52b [NVIDIA API],l3_four_to_five_actions,80,63,56
+Qwen3-14B,l1_two_actions,80,73,58
+Qwen3-14B,l2_three_actions,80,72,57
+Qwen3-14B,l3_four_to_five_actions,80,69,55
+Llama-3.1-8B-Instruct,l1_two_actions,80,60,37
+Llama-3.1-8B-Instruct,l2_three_actions,80,38,20
+Llama-3.1-8B-Instruct,l3_four_to_five_actions,80,29,18
+Gemma-3-4B-IT [merged user turns],l1_two_actions,80,46,27
+Gemma-3-4B-IT [merged user turns],l2_three_actions,80,32,14
+Gemma-3-4B-IT [merged user turns],l3_four_to_five_actions,80,52,33
+DeepSeek-V4.1-Flash-1017 [JSON object],l1_two_actions,80,74,66
+DeepSeek-V4.1-Flash-1017 [JSON object],l2_three_actions,80,72,56
+DeepSeek-V4.1-Flash-1017 [JSON object],l3_four_to_five_actions,80,76,72

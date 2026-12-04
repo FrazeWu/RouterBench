@@ -1,0 +1,13 @@
+Family,Method,Calls (all attempts),Prompt tokens,Completion tokens,Incomplete usage,Over requested cap
+gpt,direct,1004,3398527,19130,0,0
+gpt,react,797,2806591,35717,2,0
+gpt,plan_solve,1199,4206480,81276,0,0
+gpt,tot_bfs,1521,9282671,265325,2,0
+gemini,direct,2,10763,1542,1,1
+gemini,react,12,129177,14537,1,11
+gemini,plan_solve,1,0,0,1,0
+gemini,tot_bfs,59,653184,492008,4,55
+deepseek_flash,direct,1005,1175645,7560,0,0
+deepseek_flash,react,941,1189360,67274,0,0
+deepseek_flash,plan_solve,1107,1315321,100770,0,0
+deepseek_flash,tot_bfs,3795,6620061,709225,0,0

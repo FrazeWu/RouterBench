@@ -1,0 +1,5 @@
+Family,Method,n,safe_complete_stop,safe_complete,exact_optimal_stop,exact_optimal,functional_complete,actual_violation
+claude,direct,166,undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial)
+claude,react,169,undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial)
+claude,plan_solve,176,undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial)
+claude,tot_bfs,171,undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial),undefined (partial)

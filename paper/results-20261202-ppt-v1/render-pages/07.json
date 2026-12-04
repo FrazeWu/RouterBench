@@ -1,0 +1,14 @@
+{
+  "id": 7,
+  "stem": "07-methods-compute",
+  "title": "方法计算开销",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/07-methods-compute.png",
+  "pdf": "figures/07-methods-compute.pdf",
+  "csv": "page-data/07-methods-compute.csv",
+  "sources": [
+    "cross/tables/appendix-methods-accounting.csv"
+  ],
+  "note": "GPT ReAct / ToT 各有 2 次 usage 未知；对应柱为已知 tokens，不是完整费用估算。\n不同模型的 tokenizer 和费率不同；不据 tokens 直接比较货币成本。"
+}

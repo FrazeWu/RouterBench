@@ -1,0 +1,5 @@
+Family,Method,Calls (all attempts),Prompt tokens,Completion tokens,Incomplete usage,Over requested cap
+gpt,direct,1004,3398527,19130,0,0
+gpt,react,1006,3996215,45538,2,0
+gpt,plan_solve,1199,4206480,81276,0,0
+gpt,tot_bfs,3417,20308760,600511,2,3

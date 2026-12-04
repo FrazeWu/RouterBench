@@ -1,0 +1,15 @@
+{
+  "id": 5,
+  "stem": "05-methods-table",
+  "title": "方法主表：结果与调用开销",
+  "kind": "table",
+  "main": true,
+  "png": "tables/05-methods-table.png",
+  "pdf": "tables/05-methods-table.pdf",
+  "csv": "page-data/05-methods-table.csv",
+  "sources": [
+    "cross/data/methods-summary.json",
+    "cross/tables/appendix-methods-accounting.csv"
+  ],
+  "note": "调用与 tokens 包含采集失败 / 重试；GPT ReAct 与 ToT 各有 2 次 usage 未知，tokens 是已知部分。\n完整账本见 data/sources；本表不把调用开销换算为实际账单。"
+}

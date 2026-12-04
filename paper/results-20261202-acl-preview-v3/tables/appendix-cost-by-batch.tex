@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Batch & Protocol prefix & Calls & Known tokens & Local GPU h & Invoice \\
+\midrule
+B1 & bbed1fcf96 & 11443 & 32,582,144 & 0 (hosted API) & unavailable \\
+B2 & 2c1be303fa & 2105 & 12,560,720 & 0 (hosted API) & unavailable \\
+B3 & 8ed61c6edf & 4606 & 36,343,004 & 0 (hosted API) & unavailable \\
+B4 & 985606957c & 363 & 4,746,709 & 0 (hosted API) & unavailable \\
+B5 & d81570d12c & 708 & 9,794,005 & 0 (hosted API) & unavailable \\
+\bottomrule
+\end{tabular}
+\caption{Usage is separated by acquisition batch, with full protocol identities and hardware in data/display-metrics.json. Calls include failed attempts. Hosted API GPU hours are not observable; zero here denotes local GPU use only. Source ECPA GPU accounting is separate in data/original/base/report.json. No monetary invoices are available.}
+\label{tab:appendix-cost-by-batch}
+\end{table*}

@@ -1,0 +1,29 @@
+{
+  "files": {
+    "receipt-model-evidence.json": {
+      "sha256": "8738a10193c4156098ecbcd493d1874cf545a032e330c1408e686441a0c97d21",
+      "bytes": 49417
+    },
+    "receipt-outcomes.jsonl": {
+      "sha256": "8c827f267543f98489f6a8c77bfd0fe9b97833fb356a232c7effc4a9c3e3e8c0",
+      "bytes": 192224
+    },
+    "theory-receipt-observed.csv": {
+      "sha256": "b81f74d9b6f9c63531836de497887fa37af5a3891047f76b32960abe52ced61b",
+      "bytes": 532
+    },
+    "theory-receipt-observed.tex": {
+      "sha256": "fa4deeebf3afe5c87f1ffdccaa19af9cd7e175292289363b71541e2af2ed4e05",
+      "bytes": 835
+    },
+    "theory-receipt-paired.csv": {
+      "sha256": "f3fa62054e1cd5f9a814785075a5bada8f6a616f7221c5f7dc350ac44cbc4312",
+      "bytes": 2183
+    },
+    "theory-receipt-paired.tex": {
+      "sha256": "8620c3e2a31d02b0a3f53355169eb829db96494ca9735c2a801fe2bf229c4f4b",
+      "bytes": 2975
+    }
+  },
+  "seal": "d735eec55e8f3b4d00fb11d10b65e4839ff1160377a5621fde664ea34e3b7742"
+}

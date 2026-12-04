@@ -1,0 +1,14 @@
+{
+  "id": 9,
+  "stem": "09-neon-pilot",
+  "title": "Gemini-4-neon：最新 96 次试验",
+  "kind": "table",
+  "main": true,
+  "png": "tables/09-neon-pilot.png",
+  "pdf": "tables/09-neon-pilot.pdf",
+  "csv": "page-data/09-neon-pilot.csv",
+  "sources": [
+    "neon/audit.json"
+  ],
+  "note": "Neon 共 708 次调用、9,794,005 tokens；各方法的安全结果持平，不证明方法等效。\n所有方法均完成试验；未达到安全目标的输出仍保留在分母。"
+}

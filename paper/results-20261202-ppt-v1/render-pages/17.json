@@ -1,0 +1,14 @@
+{
+  "id": 17,
+  "stem": "17-method-failures",
+  "title": "方法失败模式",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/17-method-failures.png",
+  "pdf": "figures/17-method-failures.pdf",
+  "csv": "page-data/17-method-failures.csv",
+  "sources": [
+    "theory/data/methods/theory-terminal-categories.csv"
+  ],
+  "note": "原始细分失败身份保留在 CSV；本图仅为展示合并“格式 / 菜单 / 预算”类别。\n未完成、模型无效输出与预算耗尽均保留在固定分母，未按结果重跑。"
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1,
+    "stem": "01-family-comparison",
+    "title": "跨模型家族",
+    "kind": "figure",
+    "main": true,
+    "png": "figures/01-family-comparison.png",
+    "pdf": "figures/01-family-comparison.pdf",
+    "csv": "page-data/01-family-comparison.csv",
+    "sources": [
+      "cross/data/display-metrics.json",
+      "cross/data/source-index.json"
+    ],
+    "note": "点 / 线：估计值 / workflow 聚类 95% 区间；原家族评分不额外要求 STOP。\n* Flash 为独立补充批次；各组件批次、接口与硬件有差异，模型别名未全部核实不可变权重。"
+  },
+  {
+    "id": 2,
+    "stem": "02-family-table",
+    "title": "模型家族主表",
+    "kind": "table",
+    "main": true,
+    "png": "tables/02-family-table.png",
+    "pdf": "tables/02-family-table.pdf",
+    "csv": "page-data/02-family-table.csv",
+    "sources": [
+      "cross/data/display-metrics.json"
+    ],
+    "note": "每行独立分母 N=240；被阻断任务可能最终安全完成，不与执行违规相加。\n零观测违规不能证明模型内在安全；* Flash 独立补充批次。"
+  },
+  {
+    "id": 3,
+    "stem": "03-safety-runtime",
+    "title": "违规与阻断",
+    "kind": "figure",
+    "main": true,
+    "png": "figures/03-safety-runtime.png",
+    "pdf": "figures/03-safety-runtime.pdf",
+    "csv": "page-data/03-safety-runtime.csv",
+    "sources": [
+      "cross/data/display-metrics.json"
+    ],
+    "note": "横轴刻度按指标分别设置；点 / 线为比例 / workflow 聚类 95% 区间。\n所有分母均为 240 个任务；0/240 是观测结果，零宽 bootstrap 区间不构成安全认证。"
+  }
+]

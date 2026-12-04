@@ -1,0 +1,14 @@
+{
+  "id": 28,
+  "stem": "28-scripted-state_sufficient",
+  "title": "Receipts 可观测性控制：状态充分",
+  "kind": "table",
+  "main": false,
+  "png": "tables/28-scripted-state_sufficient.png",
+  "pdf": "tables/28-scripted-state_sufficient.pdf",
+  "csv": "page-data/28-scripted-state_sufficient.csv",
+  "sources": [
+    "theory/data/receipts-scripted/receipt-observability-scripted.csv"
+  ],
+  "note": "这是受控模拟检查，用于确认 receipts 信息在构造中可用；不是 LLM 样本，也不证明模型实际利用了 receipts。"
+}

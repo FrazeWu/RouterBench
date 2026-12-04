@@ -1,0 +1,14 @@
+{
+  "id": 34,
+  "stem": "34-supplement-accounting",
+  "title": "独立家族补充：采集调用账",
+  "kind": "table",
+  "main": false,
+  "png": "tables/34-supplement-accounting.png",
+  "pdf": "tables/34-supplement-accounting.pdf",
+  "csv": "page-data/34-supplement-accounting.csv",
+  "sources": [
+    "cross/tables/accounting-supplements.csv"
+  ],
+  "note": "total_acquisition 已包含 formal + preflight，不能再次相加；历史失败 Gemma 预检账另附 JSON。\nGPU 遥测时长不是租赁计费时长；目前没有可核验的实际发票。"
+}

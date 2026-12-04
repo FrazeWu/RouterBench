@@ -1,0 +1,14 @@
+{
+  "id": 12,
+  "stem": "12-ecpa-table",
+  "title": "独立 ECPA 主表",
+  "kind": "table",
+  "main": true,
+  "png": "tables/12-ecpa-table.png",
+  "pdf": "tables/12-ecpa-table.pdf",
+  "csv": "page-data/12-ecpa-table.csv",
+  "sources": [
+    "cross/tables/table-4-independent-ecpa.csv"
+  ],
+  "note": "所有臂原始条件下执行违规均为 0；完整区间保存在 CSV 和上一张图。\nPath rule 为原主比较器；Compact LoRA 使用原 seed-29 适配器。"
+}

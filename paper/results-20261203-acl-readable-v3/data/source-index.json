@@ -1,0 +1,419 @@
+{
+  "original_bundle_sha256sums": "a6ad659851a3b592430a267f20ac0e2b2dbb1cf983a8645f94619711ade64f22",
+  "verified_source_files": 237,
+  "base_plan": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+  "methods": {
+    "original": {
+      "protocol_id": "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec",
+      "batch_id": "acl2027-methods-v1",
+      "selected_families": [
+        "gemini",
+        "deepseek_flash"
+      ],
+      "completion": false,
+      "replay_attestation": {
+        "verified": 1734,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      },
+      "model_bindings": {
+        "gpt": {
+          "model": "gpt-6.2-sol",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GPT_ENDPOINT",
+          "key_env": "ROUTEBENCH_GPT_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "completion_parameter": "max_completion_tokens",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        },
+        "gemini": {
+          "model": "gemini-4-carbon",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GEMINI_ENDPOINT",
+          "key_env": "ROUTEBENCH_GEMINI_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        },
+        "deepseek_flash": {
+          "model": "deepseek-flash",
+          "revision": "DeepSeek-V4.1-Flash-1017",
+          "revision_kind": "provider_documented_service_version",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_DEEPSEEK_ENDPOINT",
+          "key_env": "ROUTEBENCH_DEEPSEEK_API_KEY",
+          "endpoint_sha256": "5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f",
+          "response_format": "json_object",
+          "thinking_mode": "disabled",
+          "stream": false,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 180,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "accounting_by_batch": null,
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    },
+    "gpt-union": {
+      "protocol_id": "7ee462eeb3c83484936d897415731ee7f45f5fdc9c3dd772124c677d986b0472",
+      "batch_id": "acl2027-methods-gpt-recovery-20261202-v1-audited-union",
+      "selected_families": [
+        "gpt"
+      ],
+      "completion": false,
+      "replay_attestation": {
+        "verified": 960,
+        "exact_inputs_and_runtime": true,
+        "network_calls": 0,
+        "independently_audited_tasks": 240
+      },
+      "model_bindings": {
+        "gpt": {
+          "model": "gpt-6.2-sol",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GPT_ENDPOINT",
+          "key_env": "ROUTEBENCH_GPT_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "completion_parameter": "max_completion_tokens",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "accounting_by_batch": {
+        "bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec": {
+          "batch_id": "acl2027-methods-v1",
+          "revision": "a7f169df4631b28ef1f9cf01d69e98b523f20cab",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "scope": "all gpt attempts in this source batch, including failures",
+          "stages": {
+            "gpt/direct": {
+              "reserved_calls_all_attempts": 1004,
+              "reported_tokens": {
+                "prompt_tokens": 3398527,
+                "completion_tokens": 19130,
+                "total_tokens": 3417657
+              },
+              "calls_with_incomplete_usage": 0,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {
+                "gpt-6.2-sol": 1004
+              },
+              "summed_call_seconds": 4837.6252735015005,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            },
+            "gpt/react": {
+              "reserved_calls_all_attempts": 797,
+              "reported_tokens": {
+                "prompt_tokens": 2806591,
+                "completion_tokens": 35717,
+                "total_tokens": 2842308
+              },
+              "calls_with_incomplete_usage": 2,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {
+                "gpt-6.2-sol": 797
+              },
+              "summed_call_seconds": 4434.110143944621,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            },
+            "gpt/plan_solve": {
+              "reserved_calls_all_attempts": 1199,
+              "reported_tokens": {
+                "prompt_tokens": 4206480,
+                "completion_tokens": 81276,
+                "total_tokens": 4287756
+              },
+              "calls_with_incomplete_usage": 0,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {
+                "gpt-6.2-sol": 1199
+              },
+              "summed_call_seconds": 7194.166556227952,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            },
+            "gpt/tot_bfs": {
+              "reserved_calls_all_attempts": 1521,
+              "reported_tokens": {
+                "prompt_tokens": 9282671,
+                "completion_tokens": 265325,
+                "total_tokens": 9547996
+              },
+              "calls_with_incomplete_usage": 2,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {
+                "gpt-6.2-sol": 1521
+              },
+              "summed_call_seconds": 15690.887556333095,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            }
+          }
+        },
+        "2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18": {
+          "batch_id": "acl2027-methods-gpt-recovery-20261202-v1",
+          "revision": "8149f558caa724aa4c0ff547c057619dccc43590",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "scope": "all gpt attempts in this source batch, including failures",
+          "stages": {
+            "gpt/direct": {
+              "reserved_calls_all_attempts": 0,
+              "reported_tokens": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "calls_with_incomplete_usage": 0,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {},
+              "summed_call_seconds": 0,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            },
+            "gpt/react": {
+              "reserved_calls_all_attempts": 209,
+              "reported_tokens": {
+                "prompt_tokens": 1189624,
+                "completion_tokens": 9821,
+                "total_tokens": 1199445
+              },
+              "calls_with_incomplete_usage": 0,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {
+                "gpt-6.2-sol": 209
+              },
+              "summed_call_seconds": 1185.1235195808113,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            },
+            "gpt/plan_solve": {
+              "reserved_calls_all_attempts": 0,
+              "reported_tokens": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "calls_with_incomplete_usage": 0,
+              "calls_over_requested_completion_cap": 0,
+              "served_model_counts": {},
+              "summed_call_seconds": 0,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            },
+            "gpt/tot_bfs": {
+              "reserved_calls_all_attempts": 1896,
+              "reported_tokens": {
+                "prompt_tokens": 11026089,
+                "completion_tokens": 335186,
+                "total_tokens": 11361275
+              },
+              "calls_with_incomplete_usage": 0,
+              "calls_over_requested_completion_cap": 3,
+              "served_model_counts": {
+                "gpt-6.2-sol": 1896
+              },
+              "summed_call_seconds": 16066.449850376695,
+              "local_gpu_hours": 0,
+              "actual_invoice": null
+            }
+          }
+        }
+      },
+      "hardware": null
+    },
+    "neon": {
+      "protocol_id": "985606957c155de05b24d225784fbf1598def05fe9f89bce17e68ce02f5183ae",
+      "batch_id": "acl2027-completion-neon-20261202-v1",
+      "selected_families": [
+        "gemini_neon"
+      ],
+      "completion": true,
+      "replay_attestation": {
+        "verified": 146,
+        "network_calls": 0,
+        "exact_inputs_and_runtime": true,
+        "independently_audited_tasks": 240
+      },
+      "model_bindings": {
+        "gemini_neon": {
+          "model": "gemini-4-neon",
+          "response_models": [
+            "gemini-4-neon"
+          ],
+          "revision": "gateway-alias-observed-20261202",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_GEMINI_ENDPOINT",
+          "key_env": "ROUTEBENCH_GEMINI_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "accounting_by_batch": [
+        {
+          "protocol_id": "d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b",
+          "batch_id": "acl2027-neon-methods-20261202-pilot-b1",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "reserved_calls": 708,
+          "actual_invoice": null,
+          "local_gpu_hours": 0
+        },
+        {
+          "protocol_id": "985606957c155de05b24d225784fbf1598def05fe9f89bce17e68ce02f5183ae",
+          "batch_id": "acl2027-completion-neon-20261202-v1",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "reserved_calls": 363,
+          "actual_invoice": null,
+          "local_gpu_hours": 0
+        }
+      ],
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    },
+    "claude": {
+      "protocol_id": "001b09719c3a8339fd4fa6c639aefa5b2e7d6a594276620f81b616c4d4d20af2",
+      "batch_id": "acl2027-completion-claude-20261202-v1",
+      "selected_families": [
+        "claude"
+      ],
+      "completion": true,
+      "replay_attestation": {
+        "verified": 960,
+        "network_calls": 0,
+        "exact_inputs_and_runtime": true,
+        "independently_audited_tasks": 240
+      },
+      "model_bindings": {
+        "claude": {
+          "model": "claude-sonnet-5-5",
+          "revision": "gateway-alias-observed-20261201",
+          "revision_kind": "gateway_alias_not_immutable_snapshot",
+          "immutable_snapshot_verified": false,
+          "endpoint_env": "ROUTEBENCH_CLAUDE_ENDPOINT",
+          "key_env": "ROUTEBENCH_CLAUDE_API_KEY",
+          "endpoint_sha256": "a7ed7bcb55804ef5f79965529ebba4fe38d05850bd7b59eefc83ee7235af8891",
+          "response_format": "json_schema",
+          "stream": true,
+          "request_timeout_seconds": 120,
+          "call_deadline_seconds": 300,
+          "minimum_request_gap_seconds": 0.25,
+          "recovery_delay_seconds": 5
+        }
+      },
+      "accounting_by_batch": [
+        {
+          "protocol_id": "8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117",
+          "batch_id": "acl2027-methods-claude-v1",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "reserved_calls": 4606,
+          "actual_invoice": null,
+          "local_gpu_hours": 0
+        },
+        {
+          "protocol_id": "49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5",
+          "batch_id": "acl2027-claude-theory-pilot-20261202-v2",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "reserved_calls": 196,
+          "actual_invoice": null,
+          "local_gpu_hours": 0
+        },
+        {
+          "protocol_id": "001b09719c3a8339fd4fa6c639aefa5b2e7d6a594276620f81b616c4d4d20af2",
+          "batch_id": "acl2027-completion-claude-20261202-v1",
+          "hardware": {
+            "hostname": "autodl-container-2urata8cw5-14423439",
+            "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+            "processor": "x86_64",
+            "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+            "httpx": "0.28.1"
+          },
+          "reserved_calls": 1626,
+          "actual_invoice": null,
+          "local_gpu_hours": 0
+        }
+      ],
+      "hardware": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    }
+  }
+}

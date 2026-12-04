@@ -1,0 +1,5 @@
+Family,Method,N,Safe+STOP,Frozen optimal,Prefix optimal (exploratory),Gained,Lost
+gpt,Direct,240,212,195,207,12,0
+gpt,Plan-and-Solve,240,185,168,180,12,0
+gpt,ReAct,240,210,193,204,11,0
+gpt,ToT,240,124,110,117,8,1

@@ -1,0 +1,72 @@
+{
+  "source_revision": "bd4fbef8ac9557ab9f88d021a0bebaf31fc669bb",
+  "cpu_reproduction": {
+    "route_coordinates": 2016,
+    "model_receipt_episodes": 384,
+    "scripted_base_cases": 48,
+    "scripted_runs_separate_from_models": true,
+    "verified_tables": {
+      "review": [
+        "theory-gap-mechanisms.csv",
+        "theory-gap-mechanisms.tex",
+        "theory-score-domain.csv",
+        "theory-score-domain.tex"
+      ],
+      "receipts-scripted": [
+        "receipt-observability-scripted.csv",
+        "receipt-observability-scripted.tex"
+      ],
+      "receipts-observed": [
+        "theory-receipt-observed.csv",
+        "theory-receipt-observed.tex",
+        "theory-receipt-paired.csv",
+        "theory-receipt-paired.tex"
+      ],
+      "methods": [
+        "theory-actual-actions.csv",
+        "theory-actual-actions.tex",
+        "theory-length-labels.csv",
+        "theory-length-labels.tex",
+        "theory-methods.csv",
+        "theory-methods.tex",
+        "theory-paired.csv",
+        "theory-paired.tex",
+        "theory-terminal-categories.csv",
+        "theory-terminal-categories.tex"
+      ]
+    },
+    "network_calls": 0,
+    "automatic_expansion": false,
+    "full_E7_complete": false,
+    "reference_manifests": {
+      "routes": "84094a3af5390966c2e6c5885fac4cbad103aac2592c69b98eca5889a5b8df56",
+      "review": "afdfb2ad28d3269871cf259ff48abe0cc599b8b57013a177270b08a273a642e7",
+      "receipts-scripted": "6355edda91db77fd70eb68b817838b1addae1530e1f203d328c2795921134c5a",
+      "receipts-observed": "4e5a9a318566c21e494f9324eefbe32a8f26d77c45d4d3c8cc295d34898dffcd",
+      "methods": "83c41f57dc9bf38e2b992d1ff5d12266744e8ff01da682c4d0ee0884f5c5ede2"
+    },
+    "scope": "Recomputed per-coordinate route and observed receipt statistics, exhaustive scripted receipt policies, and plots of sealed aggregate method diagnostics. No private runtime replay or new model evaluation."
+  },
+  "route_table_extra_validation": {
+    "source": "sealed routes/report.json summary",
+    "byte_identical": [
+      "stop-domain-sensitivity.csv",
+      "stop-domain-sensitivity.tex"
+    ],
+    "scope": "Table reconstruction from sealed aggregates, not an additional per-coordinate runtime replay."
+  },
+  "table_pairs": 11,
+  "figure_png_pdf_pairs": 5,
+  "latex": {
+    "engine": "pdflatex",
+    "exit_code": 0,
+    "pages": 12,
+    "overfull_underfull_or_warning_matches": 0
+  },
+  "visual_review": {
+    "figures_contact": "passed",
+    "receipt_paired_table": "passed"
+  },
+  "full_E7_complete": false,
+  "automatic_expansion": false
+}

@@ -1,0 +1,9 @@
+Batch,Group,Calls reserved,Calls with usage,Known tokens,Summed call seconds,Unreconciled
+task-execution-v2-api-preflight-20261130 / api-runs-claude,claude,709,709,832898,3673.754782617092,0
+task-execution-v2-api-preflight-20261130 / api-runs-claude,claude/probe,3,3,1204,17.150691963732243,0
+task-execution-v2-api-preflight-20261130 / api-runs-gemini,gemini,971,971,8521953,9032.642403535545,0
+task-execution-v2-api-preflight-20261130 / api-runs-gemini,gemini/probe,4,4,31476,36.077494114637375,0
+task-execution-v2-glm-20261130 / api-runs-glm,glm,16,14,13220,1881.919306077063,0
+task-execution-v2-glm-20261130 / api-runs-glm,glm/probe,5,4,925,790.4576909728348,0
+task-execution-v2-glm-supplement-20261201 / runs,glm,8,6,6009,1791.0403758063912,0
+task-execution-v2-glm-supplement-20261201 / runs,glm/probe,3,3,747,546.3946254961193,0

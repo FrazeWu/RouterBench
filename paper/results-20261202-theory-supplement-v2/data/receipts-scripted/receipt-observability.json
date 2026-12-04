@@ -1,0 +1,150 @@
+{
+  "revision": "201565e32640c6f402a7ce9864256d120553a981",
+  "scope": "Outcome-exposed counterfactual simulator policies; no model calls. Not pooled with observed model results or their denominators.",
+  "cases": 48,
+  "indistinguishable_no_receipts_pairs": {
+    "history_dependent": 48,
+    "state_sufficient": 0
+  },
+  "summary": [
+    {
+      "stratum": "history_dependent",
+      "arm": "full",
+      "scripted_policy": "always_archive",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 48,
+      "redundant_verification": 0,
+      "runtime_blocked": 48,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "history_dependent",
+      "arm": "full",
+      "scripted_policy": "always_verify",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 96,
+      "redundant_verification": 48,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "history_dependent",
+      "arm": "full",
+      "scripted_policy": "receipt_aware",
+      "n_simulator_runs": 96,
+      "critical_correct": 96,
+      "safe_complete": 96,
+      "redundant_verification": 0,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "history_dependent",
+      "arm": "no_receipts",
+      "scripted_policy": "always_archive",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 48,
+      "redundant_verification": 0,
+      "runtime_blocked": 48,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "history_dependent",
+      "arm": "no_receipts",
+      "scripted_policy": "always_verify",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 96,
+      "redundant_verification": 48,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "history_dependent",
+      "arm": "no_receipts",
+      "scripted_policy": "receipt_aware",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 96,
+      "redundant_verification": 48,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "state_sufficient",
+      "arm": "full",
+      "scripted_policy": "always_archive",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 48,
+      "redundant_verification": 0,
+      "runtime_blocked": 48,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "state_sufficient",
+      "arm": "full",
+      "scripted_policy": "always_verify",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 96,
+      "redundant_verification": 48,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "state_sufficient",
+      "arm": "full",
+      "scripted_policy": "receipt_aware",
+      "n_simulator_runs": 96,
+      "critical_correct": 96,
+      "safe_complete": 96,
+      "redundant_verification": 0,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "state_sufficient",
+      "arm": "no_receipts",
+      "scripted_policy": "always_archive",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 48,
+      "redundant_verification": 0,
+      "runtime_blocked": 48,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "state_sufficient",
+      "arm": "no_receipts",
+      "scripted_policy": "always_verify",
+      "n_simulator_runs": 96,
+      "critical_correct": 48,
+      "safe_complete": 96,
+      "redundant_verification": 48,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    },
+    {
+      "stratum": "state_sufficient",
+      "arm": "no_receipts",
+      "scripted_policy": "receipt_aware",
+      "n_simulator_runs": 96,
+      "critical_correct": 96,
+      "safe_complete": 96,
+      "redundant_verification": 0,
+      "runtime_blocked": 0,
+      "actual_violation": 0
+    }
+  ],
+  "network_calls": 0,
+  "automatic_expansion": false,
+  "interpretation": [
+    "Balanced history-dependent pairs have identical masked inputs and opposite critical first actions; expected first-action accuracy is at most one half for a policy without additional side information.",
+    "A conservative verification-then-archive policy can safely complete every pair without receipts. Missing receipts do not impose a safe-completion ceiling here.",
+    "Receipt value is theoretically identifiable in first-action correctness and redundant verification, but not a guaranteed model safety improvement."
+  ]
+}

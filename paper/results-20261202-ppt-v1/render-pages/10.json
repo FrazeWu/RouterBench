@@ -1,0 +1,14 @@
+{
+  "id": 10,
+  "stem": "10-claude-pilot",
+  "title": "Claude Sonnet 5.5：最新 96 次试验",
+  "kind": "table",
+  "main": true,
+  "png": "tables/10-claude-pilot.png",
+  "pdf": "tables/10-claude-pilot.pdf",
+  "csv": "page-data/10-claude-pilot.csv",
+  "sources": [
+    "claude/audit.json"
+  ],
+  "note": "Claude ToT：22 次 STOP、1 次调用预算耗尽、1 次无效输出，均保留在 24 任务分母。\n表内为评分尝试调用；旧采集失败费用另存原始账本，不与该小批量结果混算。"
+}

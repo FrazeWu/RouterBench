@@ -1,0 +1,14 @@
+{
+  "id": 6,
+  "stem": "06-methods-paired",
+  "title": "相对 Direct 的配对差值",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/06-methods-paired.png",
+  "pdf": "figures/06-methods-paired.pdf",
+  "csv": "page-data/06-methods-paired.csv",
+  "sources": [
+    "cross/data/methods-summary.json"
+  ],
+  "note": "95% 区间按 workflow 聚类；GPT 的 ReAct 差值区间跨 0，不能据此宣称显著退步或等效。"
+}

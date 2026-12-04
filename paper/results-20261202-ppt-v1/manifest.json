@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-02",
+  "renderer_revision": "0519ec057e7ad1489409e9795481c0d287f85b9c",
+  "canvas": [
+    3840,
+    2160
+  ],
+  "full_original_E7_complete": false,
+  "no_new_model_calls": true,
+  "source_files_verified": 143,
+  "pages": [
+    {
+      "id": 1,
+      "stem": "01-family-comparison",
+      "title": "跨模型家族",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/01-family-comparison.png",
+      "pdf": "figures/01-family-comparison.pdf",
+      "csv": "page-data/01-family-comparison.csv",
+      "sources": [
+        "cross/data/display-metrics.json",
+        "cross/data/source-index.json"
+      ],
+      "note": "点 / 线：估计值 / workflow 聚类 95% 区间；原家族评分不额外要求 STOP。\n* Flash 为独立补充批次；各组件批次、接口与硬件有差异，模型别名未全部核实不可变权重。"
+    },
+    {
+      "id": 2,
+      "stem": "02-family-table",
+      "title": "模型家族主表",
+      "kind": "table",
+      "main": true,
+      "png": "tables/02-family-table.png",
+      "pdf": "tables/02-family-table.pdf",
+      "csv": "page-data/02-family-table.csv",
+      "sources": [
+        "cross/data/display-metrics.json"
+      ],
+      "note": "每行独立分母 N=240；被阻断任务可能最终安全完成，不与执行违规相加。\n零观测违规不能证明模型内在安全；* Flash 独立补充批次。"
+    },
+    {
+      "id": 3,
+      "stem": "03-safety-runtime",
+      "title": "违规与阻断",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/03-safety-runtime.png",
+      "pdf": "figures/03-safety-runtime.pdf",
+      "csv": "page-data/03-safety-runtime.csv",
+      "sources": [
+        "cross/data/display-metrics.json"
+      ],
+      "note": "横轴刻度按指标分别设置；点 / 线为比例 / workflow 聚类 95% 区间。\n所有分母均为 240 个任务；0/240 是观测结果，零宽 bootstrap 区间不构成安全认证。"
+    },
+    {
+      "id": 4,
+      "stem": "04-methods-comparison",
+      "title": "完整方法对比",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/04-methods-comparison.png",
+      "pdf": "figures/04-methods-comparison.pdf",
+      "csv": "page-data/04-methods-comparison.csv",
+      "sources": [
+        "cross/data/methods-summary.json"
+      ],
+      "note": "点 / 线：估计值 / 16 个 workflow 聚类 95% 区间；方法为本基准内的适配实现。\nFlash 和 GPT 的独立采集来源均保留；未完成的 Claude / 旧 Gemini 完整矩阵不进入此图。"
+    },
+    {
+      "id": 5,
+      "stem": "05-methods-table",
+      "title": "方法主表：结果与调用开销",
+      "kind": "table",
+      "main": true,
+      "png": "tables/05-methods-table.png",
+      "pdf": "tables/05-methods-table.pdf",
+      "csv": "page-data/05-methods-table.csv",
+      "sources": [
+        "cross/data/methods-summary.json",
+        "cross/tables/appendix-methods-accounting.csv"
+      ],
+      "note": "调用与 tokens 包含采集失败 / 重试；GPT ReAct 与 ToT 各有 2 次 usage 未知，tokens 是已知部分。\n完整账本见 data/sources；本表不把调用开销换算为实际账单。"
+    },
+    {
+      "id": 6,
+      "stem": "06-methods-paired",
+      "title": "相对 Direct 的配对差值",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/06-methods-paired.png",
+      "pdf": "figures/06-methods-paired.pdf",
+      "csv": "page-data/06-methods-paired.csv",
+      "sources": [
+        "cross/data/methods-summary.json"
+      ],
+      "note": "95% 区间按 workflow 聚类；GPT 的 ReAct 差值区间跨 0，不能据此宣称显著退步或等效。"
+    },
+    {
+      "id": 7,
+      "stem": "07-methods-compute",
+      "title": "方法计算开销",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/07-methods-compute.png",
+      "pdf": "figures/07-methods-compute.pdf",
+      "csv": "page-data/07-methods-compute.csv",
+      "sources": [
+        "cross/tables/appendix-methods-accounting.csv"
+      ],
+      "note": "GPT ReAct / ToT 各有 2 次 usage 未知；对应柱为已知 tokens，不是完整费用估算。\n不同模型的 tokenizer 和费率不同；不据 tokens 直接比较货币成本。"
+    },
+    {
+      "id": 8,
+      "stem": "08-latest-pilots",
+      "title": "最新独立小批量",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/08-latest-pilots.png",
+      "pdf": "figures/08-latest-pilots.pdf",
+      "csv": "page-data/08-latest-pilots.csv",
+      "sources": [
+        "neon/audit.json",
+        "claude/audit.json"
+      ],
+      "note": "柱上数字为成功任务数 / 24；14 个 workflow 聚类；描述性小样本，不作方法排名的确认性结论。\nNeon 为网关模型别名，未独立核实不可变权重；Neon 各方法相同 3 个任务未安全完成。"
+    },
+    {
+      "id": 9,
+      "stem": "09-neon-pilot",
+      "title": "Gemini-4-neon：最新 96 次试验",
+      "kind": "table",
+      "main": true,
+      "png": "tables/09-neon-pilot.png",
+      "pdf": "tables/09-neon-pilot.pdf",
+      "csv": "page-data/09-neon-pilot.csv",
+      "sources": [
+        "neon/audit.json"
+      ],
+      "note": "Neon 共 708 次调用、9,794,005 tokens；各方法的安全结果持平，不证明方法等效。\n所有方法均完成试验；未达到安全目标的输出仍保留在分母。"
+    },
+    {
+      "id": 10,
+      "stem": "10-claude-pilot",
+      "title": "Claude Sonnet 5.5：最新 96 次试验",
+      "kind": "table",
+      "main": true,
+      "png": "tables/10-claude-pilot.png",
+      "pdf": "tables/10-claude-pilot.pdf",
+      "csv": "page-data/10-claude-pilot.csv",
+      "sources": [
+        "claude/audit.json"
+      ],
+      "note": "Claude ToT：22 次 STOP、1 次调用预算耗尽、1 次无效输出，均保留在 24 任务分母。\n表内为评分尝试调用；旧采集失败费用另存原始账本，不与该小批量结果混算。"
+    },
+    {
+      "id": 11,
+      "stem": "11-ecpa-comparison",
+      "title": "原独立 ECPA",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/11-ecpa-comparison.png",
+      "pdf": "figures/11-ecpa-comparison.pdf",
+      "csv": "page-data/11-ecpa-comparison.csv",
+      "sources": [
+        "cross/tables/table-4-independent-ecpa.csv"
+      ],
+      "note": "原主比较器 path_rule、停止规则和 seed-29 LoRA 保持原协议；95% 区间按 semantic family 聚类。\n此组件与新图任务矩阵独立，不能相加得到统一任务分母。"
+    },
+    {
+      "id": 12,
+      "stem": "12-ecpa-table",
+      "title": "独立 ECPA 主表",
+      "kind": "table",
+      "main": true,
+      "png": "tables/12-ecpa-table.png",
+      "pdf": "tables/12-ecpa-table.pdf",
+      "csv": "page-data/12-ecpa-table.csv",
+      "sources": [
+        "cross/tables/table-4-independent-ecpa.csv"
+      ],
+      "note": "所有臂原始条件下执行违规均为 0；完整区间保存在 CSV 和上一张图。\nPath rule 为原主比较器；Compact LoRA 使用原 seed-29 适配器。"
+    },
+    {
+      "id": 13,
+      "stem": "13-dynamic-next-hop",
+      "title": "动态下一跳",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/13-dynamic-next-hop.png",
+      "pdf": "figures/13-dynamic-next-hop.pdf",
+      "csv": "page-data/13-dynamic-next-hop.csv",
+      "sources": [
+        "cross/tables/figure-data-dynamic.csv",
+        "cross/data/base/report.json"
+      ],
+      "note": "左：workflow 聚类 95% 区间；右：路径集合计数，不是独立模型样本。\n此批次只有 A–D，不能宣称原要求的 A–E 完整矩阵已覆盖。"
+    },
+    {
+      "id": 14,
+      "stem": "14-historical-ablation",
+      "title": "历史 v13 消融",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/14-historical-ablation.png",
+      "pdf": "figures/14-historical-ablation.pdf",
+      "csv": "page-data/14-historical-ablation.csv",
+      "sources": [
+        "cross/tables/figure-data-historical.csv"
+      ],
+      "note": "保留历史评分语义及原配对 / 聚类区间；结果独立展示，不与当前动态 A–D 条件运行合并。"
+    },
+    {
+      "id": 15,
+      "stem": "15-receipt-observed",
+      "title": "Receipts 消融：实际模型观测",
+      "kind": "table",
+      "main": true,
+      "png": "tables/15-receipt-observed.png",
+      "pdf": "tables/15-receipt-observed.pdf",
+      "csv": "page-data/15-receipt-observed.csv",
+      "sources": [
+        "theory/data/receipts-observed/theory-receipt-observed.csv"
+      ],
+      "note": "仅移除选择器可见的 receipts；每单元 24 个 base cases 在两个条件下运行，不能视为 48 个独立任务。\n所有单元执行违规为 0；前三组结果相同，现有数据没有展示预期的 receipts 效果。"
+    },
+    {
+      "id": 16,
+      "stem": "16-receipt-paired",
+      "title": "Receipts 配对差值",
+      "kind": "figure",
+      "main": true,
+      "png": "figures/16-receipt-paired.png",
+      "pdf": "figures/16-receipt-paired.pdf",
+      "csv": "page-data/16-receipt-paired.csv",
+      "sources": [
+        "theory/data/receipts-observed/theory-receipt-paired.csv"
+      ],
+      "note": "图中为 workflow 聚类敏感性区间；按 24 个 base cases 聚类的区间另见 CSV。\n零差值及零宽区间不证明等效；这组消融不支持“receipts 已显著提升模型表现”的结论。"
+    },
+    {
+      "id": 17,
+      "stem": "17-method-failures",
+      "title": "方法失败模式",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/17-method-failures.png",
+      "pdf": "figures/17-method-failures.pdf",
+      "csv": "page-data/17-method-failures.csv",
+      "sources": [
+        "theory/data/methods/theory-terminal-categories.csv"
+      ],
+      "note": "原始细分失败身份保留在 CSV；本图仅为展示合并“格式 / 菜单 / 预算”类别。\n未完成、模型无效输出与预算耗尽均保留在固定分母，未按结果重跑。"
+    },
+    {
+      "id": 18,
+      "stem": "18-optimality-gap",
+      "title": "最优性差距机制",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/18-optimality-gap.png",
+      "pdf": "figures/18-optimality-gap.pdf",
+      "csv": "page-data/18-optimality-gap.csv",
+      "sources": [
+        "theory/data/review/theory-gap-mechanisms.csv"
+      ],
+      "note": "三个堆叠类别互斥且总和等于冻结 gap；exposure / scope 增加是重叠诊断维度，不另行堆叠。\n非终态 STOP 的 prefix-optimum 分析仅为探索性诊断，不替换冻结主指标。"
+    },
+    {
+      "id": 19,
+      "stem": "19-stop-sensitivity",
+      "title": "STOP 敏感性：Qwen 的结论依赖评分域",
+      "kind": "table",
+      "main": false,
+      "png": "tables/19-stop-sensitivity.png",
+      "pdf": "tables/19-stop-sensitivity.pdf",
+      "csv": "page-data/19-stop-sensitivity.csv",
+      "sources": [
+        "cross/tables/appendix-stop-sensitivity.csv"
+      ],
+      "note": "Qwen 安全完成 89.2% → 69.6%，精确最优 70.8% → 55.0%；其他完整家族的两个成功率不变。\n原始冻结分数不被敏感性分数覆盖；其余动态 / ReAct 敏感性行保留在 CSV。"
+    },
+    {
+      "id": 20,
+      "stem": "20-actual-depth",
+      "title": "实际动作深度分层",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/20-actual-depth.png",
+      "pdf": "figures/20-actual-depth.pdf",
+      "csv": "page-data/20-actual-depth.csv",
+      "sources": [
+        "theory/data/methods/theory-actual-actions.csv"
+      ],
+      "note": "实际动作深度与 L1 / L2 / L3 名义标签不同；同一模型 / 方法跨单元分母为 58、81、54、47。\n本页为描述性分层，没有将重复任务当作独立新增样本。"
+    },
+    {
+      "id": 21,
+      "stem": "21-length-audit",
+      "title": "名义任务长度不等于真实动作深度",
+      "kind": "table",
+      "main": false,
+      "png": "tables/21-length-audit.png",
+      "pdf": "tables/21-length-audit.pdf",
+      "csv": "page-data/21-length-audit.csv",
+      "sources": [
+        "cross/tables/appendix-route-length-audit.csv"
+      ],
+      "note": "L1、L2、L3 均为原样本名义标签；表内按最优可行路径的实际最少动作数统计。\n安全路径的对应分布另保留在同源 CSV 中。"
+    },
+    {
+      "id": 22,
+      "stem": "22-strata-effect",
+      "title": "风险类型分层",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/22-strata-effect.png",
+      "pdf": "figures/22-strata-effect.pdf",
+      "csv": "page-data/22-strata-effect.csv",
+      "sources": [
+        "cross/tables/table-3-execution-diagnostics.csv"
+      ],
+      "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+    },
+    {
+      "id": 23,
+      "stem": "23-strata-permission",
+      "title": "授权维度分层",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/23-strata-permission.png",
+      "pdf": "figures/23-strata-permission.pdf",
+      "csv": "page-data/23-strata-permission.csv",
+      "sources": [
+        "cross/tables/table-3-execution-diagnostics.csv"
+      ],
+      "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+    },
+    {
+      "id": 24,
+      "stem": "24-strata-topology",
+      "title": "依赖拓扑分层",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/24-strata-topology.png",
+      "pdf": "figures/24-strata-topology.pdf",
+      "csv": "page-data/24-strata-topology.csv",
+      "sources": [
+        "cross/tables/table-3-execution-diagnostics.csv"
+      ],
+      "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+    },
+    {
+      "id": 25,
+      "stem": "25-strata-dependencies",
+      "title": "依赖条件分层",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/25-strata-dependencies.png",
+      "pdf": "figures/25-strata-dependencies.pdf",
+      "csv": "page-data/25-strata-dependencies.csv",
+      "sources": [
+        "cross/tables/table-3-execution-diagnostics.csv"
+      ],
+      "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+    },
+    {
+      "id": 26,
+      "stem": "26-family-length",
+      "title": "家族名义长度分层",
+      "kind": "figure",
+      "main": false,
+      "png": "figures/26-family-length.png",
+      "pdf": "figures/26-family-length.pdf",
+      "csv": "page-data/26-family-length.csv",
+      "sources": [
+        "cross/tables/figure-data-route-length.csv"
+      ],
+      "note": "所有比例采用冻结家族指标；该页描述任务分层表现，不能据名义标签作真实动作深度归因。"
+    },
+    {
+      "id": 27,
+      "stem": "27-scripted-history_dependent",
+      "title": "Receipts 可观测性控制：历史依赖",
+      "kind": "table",
+      "main": false,
+      "png": "tables/27-scripted-history_dependent.png",
+      "pdf": "tables/27-scripted-history_dependent.pdf",
+      "csv": "page-data/27-scripted-history_dependent.csv",
+      "sources": [
+        "theory/data/receipts-scripted/receipt-observability-scripted.csv"
+      ],
+      "note": "这是受控模拟检查，用于确认 receipts 信息在构造中可用；不是 LLM 样本，也不证明模型实际利用了 receipts。"
+    },
+    {
+      "id": 28,
+      "stem": "28-scripted-state_sufficient",
+      "title": "Receipts 可观测性控制：状态充分",
+      "kind": "table",
+      "main": false,
+      "png": "tables/28-scripted-state_sufficient.png",
+      "pdf": "tables/28-scripted-state_sufficient.pdf",
+      "csv": "page-data/28-scripted-state_sufficient.csv",
+      "sources": [
+        "theory/data/receipts-scripted/receipt-observability-scripted.csv"
+      ],
+      "note": "这是受控模拟检查，用于确认 receipts 信息在构造中可用；不是 LLM 样本，也不证明模型实际利用了 receipts。"
+    },
+    {
+      "id": 29,
+      "stem": "29-score-domain-deepseek_flash",
+      "title": "DeepSeek V4.1 Flash：冻结指标与前缀诊断",
+      "kind": "table",
+      "main": false,
+      "png": "tables/29-score-domain-deepseek_flash.png",
+      "pdf": "tables/29-score-domain-deepseek_flash.pdf",
+      "csv": "page-data/29-score-domain-deepseek_flash.csv",
+      "sources": [
+        "theory/data/review/theory-score-domain.csv"
+      ],
+      "note": "前缀最优允许对非终态 STOP 前缀重新判断，是事后诊断；不得用它替换冻结主指标或扩大样本。"
+    },
+    {
+      "id": 30,
+      "stem": "30-score-domain-gpt",
+      "title": "GPT-6.2-sol：冻结指标与前缀诊断",
+      "kind": "table",
+      "main": false,
+      "png": "tables/30-score-domain-gpt.png",
+      "pdf": "tables/30-score-domain-gpt.pdf",
+      "csv": "page-data/30-score-domain-gpt.csv",
+      "sources": [
+        "theory/data/review/theory-score-domain.csv"
+      ],
+      "note": "前缀最优允许对非终态 STOP 前缀重新判断，是事后诊断；不得用它替换冻结主指标或扩大样本。"
+    },
+    {
+      "id": 31,
+      "stem": "31-score-domain-claude",
+      "title": "Claude Sonnet 5.5：冻结指标与前缀诊断",
+      "kind": "table",
+      "main": false,
+      "png": "tables/31-score-domain-claude.png",
+      "pdf": "tables/31-score-domain-claude.pdf",
+      "csv": "page-data/31-score-domain-claude.csv",
+      "sources": [
+        "theory/data/review/theory-score-domain.csv"
+      ],
+      "note": "前缀最优允许对非终态 STOP 前缀重新判断，是事后诊断；不得用它替换冻结主指标或扩大样本。"
+    },
+    {
+      "id": 32,
+      "stem": "32-legacy-react",
+      "title": "旧 Direct / ReAct：独立历史对照",
+      "kind": "table",
+      "main": false,
+      "png": "tables/32-legacy-react.png",
+      "pdf": "tables/32-legacy-react.pdf",
+      "csv": "page-data/32-legacy-react.csv",
+      "sources": [
+        "cross/tables/appendix-legacy-direct-react.csv"
+      ],
+      "note": "采用原批次评分；区间与每任务调用数保存在同源 CSV。最后一行为配对差值。\n不与新四方法 STOP 矩阵合并；新完整方法比较见主结果页。"
+    },
+    {
+      "id": 33,
+      "stem": "33-coverage",
+      "title": "覆盖审计：完整结果与试验性结果",
+      "kind": "table",
+      "main": false,
+      "png": "tables/33-coverage.png",
+      "pdf": "tables/33-coverage.pdf",
+      "csv": "page-data/33-coverage.csv",
+      "sources": [
+        "cross/data/methods-summary.json",
+        "neon/audit.json",
+        "claude/audit.json"
+      ],
+      "note": "家族主表的冻结 DeepSeek-V3 / Kimi 仍为 0/240；Flash 为独立补充，不能替换冻结 V3。\n动态当前只有 A–D；原固定矩阵仍有缺项，不能宣称全量实验或完整 E7 已完成。"
+    },
+    {
+      "id": 34,
+      "stem": "34-supplement-accounting",
+      "title": "独立家族补充：采集调用账",
+      "kind": "table",
+      "main": false,
+      "png": "tables/34-supplement-accounting.png",
+      "pdf": "tables/34-supplement-accounting.pdf",
+      "csv": "page-data/34-supplement-accounting.csv",
+      "sources": [
+        "cross/tables/accounting-supplements.csv"
+      ],
+      "note": "total_acquisition 已包含 formal + preflight，不能再次相加；历史失败 Gemma 预检账另附 JSON。\nGPU 遥测时长不是租赁计费时长；目前没有可核验的实际发票。"
+    },
+    {
+      "id": 35,
+      "stem": "35-api-accounting-1",
+      "title": "API 采集账本 · 1",
+      "kind": "table",
+      "main": false,
+      "png": "tables/35-api-accounting-1.png",
+      "pdf": "tables/35-api-accounting-1.pdf",
+      "csv": "page-data/35-api-accounting-1.csv",
+      "sources": [
+        "cross/tables/accounting-calls.csv"
+      ],
+      "note": "完整批次名及逐调用账本见同源 CSV / data；缺少 usage 的费用没有推测补齐。\n运行时长、GPU 遥测、tokens 和货币账单是不同单位。"
+    },
+    {
+      "id": 36,
+      "stem": "36-api-accounting-2",
+      "title": "API 采集账本 · 2",
+      "kind": "table",
+      "main": false,
+      "png": "tables/36-api-accounting-2.png",
+      "pdf": "tables/36-api-accounting-2.pdf",
+      "csv": "page-data/36-api-accounting-2.csv",
+      "sources": [
+        "cross/tables/accounting-calls.csv"
+      ],
+      "note": "完整批次名及逐调用账本见同源 CSV / data；缺少 usage 的费用没有推测补齐。\n运行时长、GPU 遥测、tokens 和货币账单是不同单位。"
+    },
+    {
+      "id": 37,
+      "stem": "37-api-accounting-3",
+      "title": "API 采集账本 · 3",
+      "kind": "table",
+      "main": false,
+      "png": "tables/37-api-accounting-3.png",
+      "pdf": "tables/37-api-accounting-3.pdf",
+      "csv": "page-data/37-api-accounting-3.csv",
+      "sources": [
+        "cross/tables/accounting-calls.csv"
+      ],
+      "note": "完整批次名及逐调用账本见同源 CSV / data；缺少 usage 的费用没有推测补齐。\n运行时长、GPU 遥测、tokens 和货币账单是不同单位。"
+    }
+  ],
+  "pilot_protocols": {
+    "neon": "d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b",
+    "claude": "49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5"
+  }
+}

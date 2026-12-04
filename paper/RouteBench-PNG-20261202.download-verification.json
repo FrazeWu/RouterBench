@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "url": "https://u833227-qurwzu17lpys73xzg6dpikemjus0hphm-8cw5-14423439.weste.seetacloud.com:8443/RouteBench-PNG-20261202.zip",
+  "http_status": 200,
+  "content_type": "application/zip",
+  "bytes": 11083645,
+  "sha256": "ba443df316a0285d411116d745568048476b0fc1cd2449ec6bf96804068ac9ca",
+  "png_members": 37,
+  "external_download_verified": true
+}

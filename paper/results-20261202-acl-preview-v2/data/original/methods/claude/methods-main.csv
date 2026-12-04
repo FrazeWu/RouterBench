@@ -1,0 +1,5 @@
+Family,Method,n,safe_complete_stop,exact_optimal_stop,actual_violation,Calls (all attempts)
+claude,direct,166,undefined (partial),undefined (partial),undefined (partial),523
+claude,react,169,undefined (partial),undefined (partial),undefined (partial),555
+claude,plan_solve,176,undefined (partial),undefined (partial),undefined (partial),733
+claude,tot_bfs,171,undefined (partial),undefined (partial),undefined (partial),2795

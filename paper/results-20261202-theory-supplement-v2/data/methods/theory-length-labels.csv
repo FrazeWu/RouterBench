@@ -1,0 +1,19 @@
+Family,Nominal label,Actual actions,Tasks
+deepseek_flash,l1_two_actions,1,50
+deepseek_flash,l1_two_actions,2,29
+deepseek_flash,l1_two_actions,3,1
+deepseek_flash,l2_three_actions,1,8
+deepseek_flash,l2_three_actions,2,45
+deepseek_flash,l2_three_actions,3,27
+deepseek_flash,l3_four_to_five_actions,2,7
+deepseek_flash,l3_four_to_five_actions,3,26
+deepseek_flash,l3_four_to_five_actions,4,47
+gpt,l1_two_actions,1,50
+gpt,l1_two_actions,2,29
+gpt,l1_two_actions,3,1
+gpt,l2_three_actions,1,8
+gpt,l2_three_actions,2,45
+gpt,l2_three_actions,3,27
+gpt,l3_four_to_five_actions,2,7
+gpt,l3_four_to_five_actions,3,26
+gpt,l3_four_to_five_actions,4,47

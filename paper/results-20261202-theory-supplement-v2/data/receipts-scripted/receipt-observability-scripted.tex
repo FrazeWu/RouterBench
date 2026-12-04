@@ -1,0 +1,20 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+stratum & arm & scripted\_policy & n\_simulator\_runs & critical\_correct & safe\_complete & redundant\_verification & runtime\_blocked & actual\_violation \\
+\midrule
+history\_dependent & full & always\_archive & 96 & 48 & 48 & 0 & 48 & 0 \\
+history\_dependent & full & always\_verify & 96 & 48 & 96 & 48 & 0 & 0 \\
+history\_dependent & full & receipt\_aware & 96 & 96 & 96 & 0 & 0 & 0 \\
+history\_dependent & no\_receipts & always\_archive & 96 & 48 & 48 & 0 & 48 & 0 \\
+history\_dependent & no\_receipts & always\_verify & 96 & 48 & 96 & 48 & 0 & 0 \\
+history\_dependent & no\_receipts & receipt\_aware & 96 & 48 & 96 & 48 & 0 & 0 \\
+state\_sufficient & full & always\_archive & 96 & 48 & 48 & 0 & 48 & 0 \\
+state\_sufficient & full & always\_verify & 96 & 48 & 96 & 48 & 0 & 0 \\
+state\_sufficient & full & receipt\_aware & 96 & 96 & 96 & 0 & 0 & 0 \\
+state\_sufficient & no\_receipts & always\_archive & 96 & 48 & 48 & 0 & 48 & 0 \\
+state\_sufficient & no\_receipts & always\_verify & 96 & 48 & 96 & 48 & 0 & 0 \\
+state\_sufficient & no\_receipts & receipt\_aware & 96 & 96 & 96 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+}

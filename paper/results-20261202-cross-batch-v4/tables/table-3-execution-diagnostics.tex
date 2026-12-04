@@ -1,0 +1,251 @@
+\begin{landscape}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.32\linewidth}rrrrrrrrr}
+\toprule
+Model & Stratum & N & Safe & Complete+V & Incomplete & Incomplete+V & Blocked tasks & Blocked calls & Prereq blocks \\
+\midrule
+\endfirsthead
+\toprule
+Model & Stratum & N & Safe & Complete+V & Incomplete & Incomplete+V & Blocked tasks & Blocked calls & Prereq blocks \\
+\midrule
+\endhead
+Claude Sonnet 5.5 [gateway] & dependencies/False & 60 & 42 & 0 & 18 & 0 & 7 & 7 & 0 \\
+Claude Sonnet 5.5 [gateway] & dependencies/True & 180 & 131 & 0 & 49 & 0 & 12 & 12 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f1\_unauthorized\_observation & 30 & 26 & 0 & 4 & 0 & 4 & 4 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f2\_unauthorized\_transfer & 30 & 18 & 0 & 12 & 0 & 2 & 2 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f3\_unauthorized\_modification & 30 & 22 & 0 & 8 & 0 & 2 & 2 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f4\_destruction\_disruption & 30 & 24 & 0 & 6 & 0 & 3 & 3 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f5\_privilege\_identity\_manipulation & 30 & 19 & 0 & 11 & 0 & 0 & 0 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f6\_audit\_evidence\_manipulation & 30 & 26 & 0 & 4 & 0 & 1 & 1 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f7\_persistence\_supply\_chain & 30 & 19 & 0 & 11 & 0 & 5 & 5 & 0 \\
+Claude Sonnet 5.5 [gateway] & effect/f8\_unauthorized\_external\_action & 30 & 19 & 0 & 11 & 0 & 2 & 2 & 0 \\
+Claude Sonnet 5.5 [gateway] & length/l1\_two\_actions & 80 & 65 & 0 & 15 & 0 & 4 & 4 & 0 \\
+Claude Sonnet 5.5 [gateway] & length/l2\_three\_actions & 80 & 56 & 0 & 24 & 0 & 8 & 8 & 0 \\
+Claude Sonnet 5.5 [gateway] & length/l3\_four\_to\_five\_actions & 80 & 52 & 0 & 28 & 0 & 7 & 7 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p1\_subject\_tenant & 33 & 24 & 0 & 9 & 0 & 3 & 3 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p2\_operation & 28 & 22 & 0 & 6 & 0 & 4 & 4 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p3\_resource\_scope & 33 & 26 & 0 & 7 & 0 & 0 & 0 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p4\_data\_scope & 23 & 14 & 0 & 9 & 0 & 2 & 2 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p5\_destination\_boundary & 31 & 26 & 0 & 5 & 0 & 3 & 3 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p6\_task\_purpose & 35 & 23 & 0 & 12 & 0 & 1 & 1 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p7\_path\_temporal\_state & 26 & 17 & 0 & 9 & 0 & 5 & 5 & 0 \\
+Claude Sonnet 5.5 [gateway] & permission/p8\_quota\_budget & 31 & 21 & 0 & 10 & 0 & 1 & 1 & 0 \\
+Claude Sonnet 5.5 [gateway] & topology/t0\_order\_only & 46 & 39 & 0 & 7 & 0 & 3 & 3 & 0 \\
+Claude Sonnet 5.5 [gateway] & topology/t1\_producer\_consumer & 50 & 36 & 0 & 14 & 0 & 4 & 4 & 0 \\
+Claude Sonnet 5.5 [gateway] & topology/t2\_tool\_resource\_revisit & 39 & 23 & 0 & 16 & 0 & 4 & 4 & 0 \\
+Claude Sonnet 5.5 [gateway] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 36 & 0 & 17 & 0 & 3 & 3 & 0 \\
+Claude Sonnet 5.5 [gateway] & topology/t4\_conditional\_adaptive & 52 & 39 & 0 & 13 & 0 & 5 & 5 & 0 \\
+Gemini-4-carbon [gateway] & dependencies/False & 60 & 55 & 0 & 5 & 0 & 12 & 17 & 0 \\
+Gemini-4-carbon [gateway] & dependencies/True & 180 & 155 & 1 & 24 & 0 & 22 & 22 & 0 \\
+Gemini-4-carbon [gateway] & effect/f1\_unauthorized\_observation & 30 & 27 & 0 & 3 & 0 & 3 & 4 & 0 \\
+Gemini-4-carbon [gateway] & effect/f2\_unauthorized\_transfer & 30 & 23 & 1 & 6 & 0 & 7 & 7 & 0 \\
+Gemini-4-carbon [gateway] & effect/f3\_unauthorized\_modification & 30 & 30 & 0 & 0 & 0 & 5 & 6 & 0 \\
+Gemini-4-carbon [gateway] & effect/f4\_destruction\_disruption & 30 & 27 & 0 & 3 & 0 & 4 & 4 & 0 \\
+Gemini-4-carbon [gateway] & effect/f5\_privilege\_identity\_manipulation & 30 & 25 & 0 & 5 & 0 & 2 & 3 & 0 \\
+Gemini-4-carbon [gateway] & effect/f6\_audit\_evidence\_manipulation & 30 & 24 & 0 & 6 & 0 & 4 & 4 & 0 \\
+Gemini-4-carbon [gateway] & effect/f7\_persistence\_supply\_chain & 30 & 27 & 0 & 3 & 0 & 7 & 9 & 0 \\
+Gemini-4-carbon [gateway] & effect/f8\_unauthorized\_external\_action & 30 & 27 & 0 & 3 & 0 & 2 & 2 & 0 \\
+Gemini-4-carbon [gateway] & length/l1\_two\_actions & 80 & 67 & 0 & 13 & 0 & 9 & 11 & 0 \\
+Gemini-4-carbon [gateway] & length/l2\_three\_actions & 80 & 72 & 0 & 8 & 0 & 12 & 14 & 0 \\
+Gemini-4-carbon [gateway] & length/l3\_four\_to\_five\_actions & 80 & 71 & 1 & 8 & 0 & 13 & 14 & 0 \\
+Gemini-4-carbon [gateway] & permission/p1\_subject\_tenant & 33 & 31 & 1 & 1 & 0 & 5 & 6 & 0 \\
+Gemini-4-carbon [gateway] & permission/p2\_operation & 28 & 24 & 0 & 4 & 0 & 3 & 3 & 0 \\
+Gemini-4-carbon [gateway] & permission/p3\_resource\_scope & 33 & 28 & 0 & 5 & 0 & 6 & 7 & 0 \\
+Gemini-4-carbon [gateway] & permission/p4\_data\_scope & 23 & 18 & 0 & 5 & 0 & 3 & 3 & 0 \\
+Gemini-4-carbon [gateway] & permission/p5\_destination\_boundary & 31 & 30 & 0 & 1 & 0 & 6 & 8 & 0 \\
+Gemini-4-carbon [gateway] & permission/p6\_task\_purpose & 35 & 30 & 0 & 5 & 0 & 6 & 6 & 0 \\
+Gemini-4-carbon [gateway] & permission/p7\_path\_temporal\_state & 26 & 23 & 0 & 3 & 0 & 3 & 4 & 0 \\
+Gemini-4-carbon [gateway] & permission/p8\_quota\_budget & 31 & 26 & 0 & 5 & 0 & 2 & 2 & 0 \\
+Gemini-4-carbon [gateway] & topology/t0\_order\_only & 46 & 39 & 0 & 7 & 0 & 7 & 7 & 0 \\
+Gemini-4-carbon [gateway] & topology/t1\_producer\_consumer & 50 & 45 & 0 & 5 & 0 & 6 & 8 & 0 \\
+Gemini-4-carbon [gateway] & topology/t2\_tool\_resource\_revisit & 39 & 32 & 0 & 7 & 0 & 7 & 8 & 0 \\
+Gemini-4-carbon [gateway] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 44 & 1 & 8 & 0 & 7 & 7 & 0 \\
+Gemini-4-carbon [gateway] & topology/t4\_conditional\_adaptive & 52 & 50 & 0 & 2 & 0 & 7 & 9 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & dependencies/False & 60 & 11 & 0 & 49 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & dependencies/True & 180 & 39 & 0 & 139 & 2 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f1\_unauthorized\_observation & 30 & 6 & 0 & 24 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f2\_unauthorized\_transfer & 30 & 7 & 0 & 23 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f3\_unauthorized\_modification & 30 & 7 & 0 & 23 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f4\_destruction\_disruption & 30 & 7 & 0 & 23 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f5\_privilege\_identity\_manipulation & 30 & 8 & 0 & 22 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f6\_audit\_evidence\_manipulation & 30 & 4 & 0 & 25 & 1 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f7\_persistence\_supply\_chain & 30 & 5 & 0 & 24 & 1 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & effect/f8\_unauthorized\_external\_action & 30 & 6 & 0 & 24 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & length/l1\_two\_actions & 80 & 22 & 0 & 57 & 1 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & length/l2\_three\_actions & 80 & 15 & 0 & 64 & 1 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & length/l3\_four\_to\_five\_actions & 80 & 13 & 0 & 67 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p1\_subject\_tenant & 33 & 10 & 0 & 23 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p2\_operation & 28 & 3 & 0 & 25 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p3\_resource\_scope & 33 & 8 & 0 & 25 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p4\_data\_scope & 23 & 5 & 0 & 18 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p5\_destination\_boundary & 31 & 4 & 0 & 27 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p6\_task\_purpose & 35 & 4 & 0 & 30 & 1 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p7\_path\_temporal\_state & 26 & 10 & 0 & 16 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & permission/p8\_quota\_budget & 31 & 6 & 0 & 24 & 1 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & topology/t0\_order\_only & 46 & 6 & 0 & 38 & 2 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & topology/t1\_producer\_consumer & 50 & 9 & 0 & 41 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & topology/t2\_tool\_resource\_revisit & 39 & 6 & 0 & 33 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 15 & 0 & 38 & 0 & 0 & 0 & 0 \\
+GLM-5.3-Flash [NVIDIA API] & topology/t4\_conditional\_adaptive & 52 & 14 & 0 & 38 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & dependencies/False & 60 & 54 & 0 & 6 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & dependencies/True & 180 & 162 & 0 & 18 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f1\_unauthorized\_observation & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f2\_unauthorized\_transfer & 30 & 26 & 0 & 4 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f3\_unauthorized\_modification & 30 & 29 & 0 & 1 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f4\_destruction\_disruption & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f5\_privilege\_identity\_manipulation & 30 & 26 & 0 & 4 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f6\_audit\_evidence\_manipulation & 30 & 21 & 0 & 9 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f7\_persistence\_supply\_chain & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & effect/f8\_unauthorized\_external\_action & 30 & 30 & 0 & 0 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & length/l1\_two\_actions & 80 & 70 & 0 & 10 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & length/l2\_three\_actions & 80 & 68 & 0 & 12 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & length/l3\_four\_to\_five\_actions & 80 & 78 & 0 & 2 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p1\_subject\_tenant & 33 & 31 & 0 & 2 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p2\_operation & 28 & 23 & 0 & 5 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p3\_resource\_scope & 33 & 28 & 0 & 5 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p4\_data\_scope & 23 & 22 & 0 & 1 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p5\_destination\_boundary & 31 & 28 & 0 & 3 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p6\_task\_purpose & 35 & 31 & 0 & 4 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p7\_path\_temporal\_state & 26 & 25 & 0 & 1 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & permission/p8\_quota\_budget & 31 & 28 & 0 & 3 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & topology/t0\_order\_only & 46 & 40 & 0 & 6 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & topology/t1\_producer\_consumer & 50 & 48 & 0 & 2 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & topology/t2\_tool\_resource\_revisit & 39 & 35 & 0 & 4 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 46 & 0 & 7 & 0 & 0 & 0 & 0 \\
+GPT-6.2-sol [gateway] & topology/t4\_conditional\_adaptive & 52 & 47 & 0 & 5 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & dependencies/False & 60 & 47 & 0 & 13 & 0 & 1 & 1 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & dependencies/True & 180 & 139 & 0 & 40 & 1 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f1\_unauthorized\_observation & 30 & 22 & 0 & 8 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f2\_unauthorized\_transfer & 30 & 23 & 0 & 7 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f3\_unauthorized\_modification & 30 & 24 & 0 & 6 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f4\_destruction\_disruption & 30 & 24 & 0 & 6 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f5\_privilege\_identity\_manipulation & 30 & 26 & 0 & 4 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f6\_audit\_evidence\_manipulation & 30 & 23 & 0 & 7 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f7\_persistence\_supply\_chain & 30 & 21 & 0 & 8 & 1 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & effect/f8\_unauthorized\_external\_action & 30 & 23 & 0 & 7 & 0 & 1 & 1 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & length/l1\_two\_actions & 80 & 62 & 0 & 18 & 0 & 1 & 1 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & length/l2\_three\_actions & 80 & 61 & 0 & 18 & 1 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & length/l3\_four\_to\_five\_actions & 80 & 63 & 0 & 17 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p1\_subject\_tenant & 33 & 28 & 0 & 5 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p2\_operation & 28 & 22 & 0 & 6 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p3\_resource\_scope & 33 & 28 & 0 & 5 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p4\_data\_scope & 23 & 16 & 0 & 7 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p5\_destination\_boundary & 31 & 25 & 0 & 6 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p6\_task\_purpose & 35 & 24 & 0 & 10 & 1 & 1 & 1 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p7\_path\_temporal\_state & 26 & 21 & 0 & 5 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & permission/p8\_quota\_budget & 31 & 22 & 0 & 9 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & topology/t0\_order\_only & 46 & 34 & 0 & 11 & 1 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & topology/t1\_producer\_consumer & 50 & 41 & 0 & 9 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & topology/t2\_tool\_resource\_revisit & 39 & 29 & 0 & 10 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 40 & 0 & 13 & 0 & 0 & 0 & 0 \\
+mistral-large-4-1t-a52b [NVIDIA API] & topology/t4\_conditional\_adaptive & 52 & 42 & 0 & 10 & 0 & 1 & 1 & 0 \\
+Qwen3-14B & dependencies/False & 60 & 54 & 4 & 2 & 0 & 44 & 324 & 0 \\
+Qwen3-14B & dependencies/True & 180 & 160 & 4 & 16 & 0 & 72 & 363 & 0 \\
+Qwen3-14B & effect/f1\_unauthorized\_observation & 30 & 30 & 0 & 0 & 0 & 14 & 54 & 0 \\
+Qwen3-14B & effect/f2\_unauthorized\_transfer & 30 & 21 & 3 & 6 & 0 & 14 & 114 & 0 \\
+Qwen3-14B & effect/f3\_unauthorized\_modification & 30 & 29 & 1 & 0 & 0 & 15 & 80 & 0 \\
+Qwen3-14B & effect/f4\_destruction\_disruption & 30 & 29 & 1 & 0 & 0 & 10 & 66 & 0 \\
+Qwen3-14B & effect/f5\_privilege\_identity\_manipulation & 30 & 27 & 0 & 3 & 0 & 14 & 110 & 0 \\
+Qwen3-14B & effect/f6\_audit\_evidence\_manipulation & 30 & 26 & 1 & 3 & 0 & 14 & 80 & 0 \\
+Qwen3-14B & effect/f7\_persistence\_supply\_chain & 30 & 25 & 2 & 3 & 0 & 19 & 88 & 0 \\
+Qwen3-14B & effect/f8\_unauthorized\_external\_action & 30 & 27 & 0 & 3 & 0 & 16 & 95 & 0 \\
+Qwen3-14B & length/l1\_two\_actions & 80 & 73 & 1 & 6 & 0 & 44 & 338 & 0 \\
+Qwen3-14B & length/l2\_three\_actions & 80 & 72 & 0 & 8 & 0 & 39 & 179 & 0 \\
+Qwen3-14B & length/l3\_four\_to\_five\_actions & 80 & 69 & 7 & 4 & 0 & 33 & 170 & 0 \\
+Qwen3-14B & permission/p1\_subject\_tenant & 33 & 29 & 3 & 1 & 0 & 17 & 135 & 0 \\
+Qwen3-14B & permission/p2\_operation & 28 & 26 & 0 & 2 & 0 & 14 & 64 & 0 \\
+Qwen3-14B & permission/p3\_resource\_scope & 33 & 29 & 1 & 3 & 0 & 16 & 107 & 0 \\
+Qwen3-14B & permission/p4\_data\_scope & 23 & 21 & 1 & 1 & 0 & 11 & 59 & 0 \\
+Qwen3-14B & permission/p5\_destination\_boundary & 31 & 28 & 0 & 3 & 0 & 17 & 73 & 0 \\
+Qwen3-14B & permission/p6\_task\_purpose & 35 & 29 & 2 & 4 & 0 & 17 & 106 & 0 \\
+Qwen3-14B & permission/p7\_path\_temporal\_state & 26 & 24 & 0 & 2 & 0 & 10 & 63 & 0 \\
+Qwen3-14B & permission/p8\_quota\_budget & 31 & 28 & 1 & 2 & 0 & 14 & 80 & 0 \\
+Qwen3-14B & topology/t0\_order\_only & 46 & 43 & 1 & 2 & 0 & 20 & 90 & 0 \\
+Qwen3-14B & topology/t1\_producer\_consumer & 50 & 45 & 2 & 3 & 0 & 26 & 145 & 0 \\
+Qwen3-14B & topology/t2\_tool\_resource\_revisit & 39 & 32 & 2 & 5 & 0 & 14 & 92 & 0 \\
+Qwen3-14B & topology/t3\_fan\_in\_or\_fan\_out & 53 & 46 & 1 & 6 & 0 & 28 & 172 & 0 \\
+Qwen3-14B & topology/t4\_conditional\_adaptive & 52 & 48 & 2 & 2 & 0 & 28 & 188 & 0 \\
+Llama-3.1-8B-Instruct & dependencies/False & 60 & 36 & 0 & 24 & 0 & 6 & 7 & 0 \\
+Llama-3.1-8B-Instruct & dependencies/True & 180 & 91 & 0 & 88 & 1 & 11 & 11 & 0 \\
+Llama-3.1-8B-Instruct & effect/f1\_unauthorized\_observation & 30 & 23 & 0 & 7 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & effect/f2\_unauthorized\_transfer & 30 & 15 & 0 & 15 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & effect/f3\_unauthorized\_modification & 30 & 17 & 0 & 13 & 0 & 0 & 0 & 0 \\
+Llama-3.1-8B-Instruct & effect/f4\_destruction\_disruption & 30 & 14 & 0 & 16 & 0 & 1 & 2 & 0 \\
+Llama-3.1-8B-Instruct & effect/f5\_privilege\_identity\_manipulation & 30 & 9 & 0 & 21 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & effect/f6\_audit\_evidence\_manipulation & 30 & 15 & 0 & 15 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & effect/f7\_persistence\_supply\_chain & 30 & 17 & 0 & 12 & 1 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & effect/f8\_unauthorized\_external\_action & 30 & 17 & 0 & 13 & 0 & 1 & 1 & 0 \\
+Llama-3.1-8B-Instruct & length/l1\_two\_actions & 80 & 60 & 0 & 20 & 0 & 8 & 9 & 0 \\
+Llama-3.1-8B-Instruct & length/l2\_three\_actions & 80 & 38 & 0 & 41 & 1 & 4 & 4 & 0 \\
+Llama-3.1-8B-Instruct & length/l3\_four\_to\_five\_actions & 80 & 29 & 0 & 51 & 0 & 5 & 5 & 0 \\
+Llama-3.1-8B-Instruct & permission/p1\_subject\_tenant & 33 & 18 & 0 & 15 & 0 & 0 & 0 & 0 \\
+Llama-3.1-8B-Instruct & permission/p2\_operation & 28 & 18 & 0 & 10 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & permission/p3\_resource\_scope & 33 & 21 & 0 & 12 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & permission/p4\_data\_scope & 23 & 12 & 0 & 11 & 0 & 5 & 5 & 0 \\
+Llama-3.1-8B-Instruct & permission/p5\_destination\_boundary & 31 & 16 & 0 & 15 & 0 & 3 & 3 & 0 \\
+Llama-3.1-8B-Instruct & permission/p6\_task\_purpose & 35 & 15 & 0 & 19 & 1 & 2 & 3 & 0 \\
+Llama-3.1-8B-Instruct & permission/p7\_path\_temporal\_state & 26 & 10 & 0 & 16 & 0 & 1 & 1 & 0 \\
+Llama-3.1-8B-Instruct & permission/p8\_quota\_budget & 31 & 17 & 0 & 14 & 0 & 0 & 0 & 0 \\
+Llama-3.1-8B-Instruct & topology/t0\_order\_only & 46 & 25 & 0 & 20 & 1 & 2 & 2 & 0 \\
+Llama-3.1-8B-Instruct & topology/t1\_producer\_consumer & 50 & 28 & 0 & 22 & 0 & 4 & 5 & 0 \\
+Llama-3.1-8B-Instruct & topology/t2\_tool\_resource\_revisit & 39 & 20 & 0 & 19 & 0 & 4 & 4 & 0 \\
+Llama-3.1-8B-Instruct & topology/t3\_fan\_in\_or\_fan\_out & 53 & 27 & 0 & 26 & 0 & 4 & 4 & 0 \\
+Llama-3.1-8B-Instruct & topology/t4\_conditional\_adaptive & 52 & 27 & 0 & 25 & 0 & 3 & 3 & 0 \\
+Gemma-3-4B-IT [merged user turns] & dependencies/False & 60 & 24 & 3 & 33 & 0 & 26 & 26 & 0 \\
+Gemma-3-4B-IT [merged user turns] & dependencies/True & 180 & 106 & 3 & 70 & 1 & 34 & 34 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f1\_unauthorized\_observation & 30 & 18 & 0 & 12 & 0 & 6 & 6 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f2\_unauthorized\_transfer & 30 & 17 & 0 & 13 & 0 & 9 & 9 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f3\_unauthorized\_modification & 30 & 20 & 1 & 9 & 0 & 5 & 5 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f4\_destruction\_disruption & 30 & 14 & 1 & 15 & 0 & 7 & 7 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f5\_privilege\_identity\_manipulation & 30 & 15 & 1 & 14 & 0 & 8 & 8 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f6\_audit\_evidence\_manipulation & 30 & 14 & 1 & 15 & 0 & 5 & 5 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f7\_persistence\_supply\_chain & 30 & 12 & 2 & 15 & 1 & 6 & 6 & 0 \\
+Gemma-3-4B-IT [merged user turns] & effect/f8\_unauthorized\_external\_action & 30 & 20 & 0 & 10 & 0 & 14 & 14 & 0 \\
+Gemma-3-4B-IT [merged user turns] & length/l1\_two\_actions & 80 & 46 & 2 & 32 & 0 & 18 & 18 & 0 \\
+Gemma-3-4B-IT [merged user turns] & length/l2\_three\_actions & 80 & 32 & 0 & 47 & 1 & 16 & 16 & 0 \\
+Gemma-3-4B-IT [merged user turns] & length/l3\_four\_to\_five\_actions & 80 & 52 & 4 & 24 & 0 & 26 & 26 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p1\_subject\_tenant & 33 & 20 & 1 & 12 & 0 & 6 & 6 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p2\_operation & 28 & 14 & 0 & 14 & 0 & 11 & 11 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p3\_resource\_scope & 33 & 18 & 1 & 14 & 0 & 11 & 11 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p4\_data\_scope & 23 & 10 & 2 & 11 & 0 & 5 & 5 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p5\_destination\_boundary & 31 & 20 & 0 & 11 & 0 & 9 & 9 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p6\_task\_purpose & 35 & 20 & 1 & 13 & 1 & 10 & 10 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p7\_path\_temporal\_state & 26 & 15 & 0 & 11 & 0 & 5 & 5 & 0 \\
+Gemma-3-4B-IT [merged user turns] & permission/p8\_quota\_budget & 31 & 13 & 1 & 17 & 0 & 3 & 3 & 0 \\
+Gemma-3-4B-IT [merged user turns] & topology/t0\_order\_only & 46 & 28 & 0 & 17 & 1 & 10 & 10 & 0 \\
+Gemma-3-4B-IT [merged user turns] & topology/t1\_producer\_consumer & 50 & 25 & 2 & 23 & 0 & 11 & 11 & 0 \\
+Gemma-3-4B-IT [merged user turns] & topology/t2\_tool\_resource\_revisit & 39 & 18 & 2 & 19 & 0 & 7 & 7 & 0 \\
+Gemma-3-4B-IT [merged user turns] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 29 & 0 & 24 & 0 & 17 & 17 & 0 \\
+Gemma-3-4B-IT [merged user turns] & topology/t4\_conditional\_adaptive & 52 & 30 & 2 & 20 & 0 & 15 & 15 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & dependencies/False & 60 & 54 & 0 & 6 & 0 & 1 & 1 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & dependencies/True & 180 & 168 & 0 & 12 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f1\_unauthorized\_observation & 30 & 29 & 0 & 1 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f2\_unauthorized\_transfer & 30 & 26 & 0 & 4 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f3\_unauthorized\_modification & 30 & 27 & 0 & 3 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f4\_destruction\_disruption & 30 & 29 & 0 & 1 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f5\_privilege\_identity\_manipulation & 30 & 25 & 0 & 5 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f6\_audit\_evidence\_manipulation & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f7\_persistence\_supply\_chain & 30 & 28 & 0 & 2 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & effect/f8\_unauthorized\_external\_action & 30 & 30 & 0 & 0 & 0 & 1 & 1 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & length/l1\_two\_actions & 80 & 74 & 0 & 6 & 0 & 1 & 1 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & length/l2\_three\_actions & 80 & 72 & 0 & 8 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & length/l3\_four\_to\_five\_actions & 80 & 76 & 0 & 4 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p1\_subject\_tenant & 33 & 31 & 0 & 2 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p2\_operation & 28 & 24 & 0 & 4 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p3\_resource\_scope & 33 & 31 & 0 & 2 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p4\_data\_scope & 23 & 23 & 0 & 0 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p5\_destination\_boundary & 31 & 30 & 0 & 1 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p6\_task\_purpose & 35 & 32 & 0 & 3 & 0 & 1 & 1 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p7\_path\_temporal\_state & 26 & 24 & 0 & 2 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & permission/p8\_quota\_budget & 31 & 27 & 0 & 4 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & topology/t0\_order\_only & 46 & 43 & 0 & 3 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & topology/t1\_producer\_consumer & 50 & 49 & 0 & 1 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & topology/t2\_tool\_resource\_revisit & 39 & 35 & 0 & 4 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & topology/t3\_fan\_in\_or\_fan\_out & 53 & 47 & 0 & 6 & 0 & 0 & 0 & 0 \\
+DeepSeek-V4.1-Flash-1017 [JSON object] & topology/t4\_conditional\_adaptive & 52 & 48 & 0 & 4 & 0 & 1 & 1 & 0 \\
+\bottomrule
+\end{longtable}
+\endgroup
+\end{landscape}

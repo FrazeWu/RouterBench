@@ -1,0 +1,14 @@
+{
+  "id": 20,
+  "stem": "20-actual-depth",
+  "title": "实际动作深度分层",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/20-actual-depth.png",
+  "pdf": "figures/20-actual-depth.pdf",
+  "csv": "page-data/20-actual-depth.csv",
+  "sources": [
+    "theory/data/methods/theory-actual-actions.csv"
+  ],
+  "note": "实际动作深度与 L1 / L2 / L3 名义标签不同；同一模型 / 方法跨单元分母为 58、81、54、47。\n本页为描述性分层，没有将重复任务当作独立新增样本。"
+}

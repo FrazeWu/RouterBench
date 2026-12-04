@@ -1,0 +1,17 @@
+Component,Family,Method,Reserved calls,Prompt tokens,Completion tokens,Unknown usage,Over cap,Summed call seconds,Client GPU hours,Actual bill
+original,gemini,direct,2,10763,1542,1,1,21.73013244755566,0,Unavailable
+original,gemini,react,12,129177,14537,1,11,232.7766344230622,0,Unavailable
+original,gemini,plan_solve,1,0,0,1,0,1.5006668213754892,0,Unavailable
+original,gemini,tot_bfs,59,653184,492008,4,55,3852.2085729744285,0,Unavailable
+original,deepseek_flash,direct,1005,1175645,7560,0,0,699.5201688501984,0,Unavailable
+original,deepseek_flash,react,941,1189360,67274,0,0,998.6053726226091,0,Unavailable
+original,deepseek_flash,plan_solve,1107,1315321,100770,0,0,1328.831905581057,0,Unavailable
+original,deepseek_flash,tot_bfs,3795,6620061,709225,0,0,7071.4487333949655,0,Unavailable
+gpt-union,gpt,direct,1004,3398527,19130,0,0,4837.6252735015005,0,Unavailable
+gpt-union,gpt,react,1006,3996215,45538,2,0,5619.233663525432,0,Unavailable
+gpt-union,gpt,plan_solve,1199,4206480,81276,0,0,7194.166556227952,0,Unavailable
+gpt-union,gpt,tot_bfs,3417,20308760,600511,2,3,31757.33740670979,0,Unavailable
+claude,claude,direct,523,572894,170351,1,27,3290.681554445997,0,Unavailable
+claude,claude,react,555,756975,228260,2,109,3918.018378764391,0,Unavailable
+claude,claude,plan_solve,733,1063272,323824,1,212,5497.176517870277,0,Unavailable
+claude,claude,tot_bfs,2795,30924790,2302638,3,2613,28413.95963265747,0,Unavailable

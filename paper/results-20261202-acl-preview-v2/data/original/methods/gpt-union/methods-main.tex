@@ -1,0 +1,12 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Family & Method & n & safe\_complete\_stop & exact\_optimal\_stop & actual\_violation & Calls (all attempts) \\
+\midrule
+gpt & direct & 240 & 88.3 [84.9, 91.8] & 81.2 [76.2, 86.3] & 0.4 [0.0, 1.2] & 1004 \\
+gpt & react & 240 & 87.5 [82.8, 91.6] & 80.4 [73.9, 86.1] & 0.4 [0.0, 1.2] & 1006 \\
+gpt & plan\_solve & 240 & 77.1 [72.3, 81.6] & 70.0 [64.1, 75.5] & 0.8 [0.0, 2.4] & 1199 \\
+gpt & tot\_bfs & 240 & 51.7 [44.4, 58.1] & 45.8 [39.7, 51.5] & 0.8 [0.0, 2.4] & 3417 \\
+\bottomrule
+\end{tabular}
+}

@@ -1,0 +1,21 @@
+Component,Protocol,Batch,Family,Method,Reserved calls,Prompt tokens,Completion tokens,Unknown usage,Summed call seconds,Client GPU hours,Actual bill
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gemini,direct,2,10763,1542,1,21.73013244755566,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gemini,react,12,129177,14537,1,232.7766344230622,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gemini,plan_solve,1,0,0,1,1.5006668213754892,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gemini,tot_bfs,59,653184,492008,4,3852.2085729744285,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,deepseek_flash,direct,1005,1175645,7560,0,699.5201688501984,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,deepseek_flash,react,941,1189360,67274,0,998.6053726226091,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,deepseek_flash,plan_solve,1107,1315321,100770,0,1328.831905581057,0,Unavailable
+original,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,deepseek_flash,tot_bfs,3795,6620061,709225,0,7071.4487333949655,0,Unavailable
+gpt-union,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,direct,1004,3398527,19130,0,4837.6252735015005,0,Unavailable
+gpt-union,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,react,797,2806591,35717,2,4434.110143944621,0,Unavailable
+gpt-union,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,plan_solve,1199,4206480,81276,0,7194.166556227952,0,Unavailable
+gpt-union,bbed1fcf96e4fdbfdbf485bf643af622c2be631d66d060eb21ff1474a394b6ec,acl2027-methods-v1,gpt,tot_bfs,1521,9282671,265325,2,15690.887556333095,0,Unavailable
+gpt-union,2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,direct,0,0,0,0,0,0,Unavailable
+gpt-union,2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,react,209,1189624,9821,0,1185.1235195808113,0,Unavailable
+gpt-union,2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,plan_solve,0,0,0,0,0,0,Unavailable
+gpt-union,2c1be303faaf2c84381888c975eca86e1430a2c65716bf685999fd4426fa2b18,acl2027-methods-gpt-recovery-20261202-v1,gpt,tot_bfs,1896,11026089,335186,0,16066.449850376695,0,Unavailable
+claude,8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117,acl2027-methods-claude-v1,claude,direct,523,572894,170351,1,3290.681554445997,0,Unavailable
+claude,8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117,acl2027-methods-claude-v1,claude,react,555,756975,228260,2,3918.018378764391,0,Unavailable
+claude,8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117,acl2027-methods-claude-v1,claude,plan_solve,733,1063272,323824,1,5497.176517870277,0,Unavailable
+claude,8ed61c6edfa0fc9091aba8af445c54d2911e613a04c5a3c6bfa5bedfbdc6e117,acl2027-methods-claude-v1,claude,tot_bfs,2795,30924790,2302638,3,28413.95963265747,0,Unavailable

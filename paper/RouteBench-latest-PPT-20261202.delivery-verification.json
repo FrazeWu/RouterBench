@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "service_pid": 44688,
+  "archive_sha256": "7667c4b241c821b15ec00caa3fc83af18c573d46840d8402cfd2edeb9dc647dc",
+  "checks": [
+    {
+      "url": "http://localhost:6010/results-20261202-ppt-v1/index.html",
+      "status": 200,
+      "bytes": 16117
+    },
+    {
+      "url": "http://localhost:6010/results-20261202-ppt-v1/figures/01-family-comparison.png",
+      "status": 200,
+      "bytes": 378342
+    },
+    {
+      "url": "http://localhost:6010/results-20261202-ppt-v1/tables/02-family-table.png",
+      "status": 200,
+      "bytes": 377649
+    },
+    {
+      "url": "http://localhost:6010/results-20261202-ppt-v1/RouteBench-main-results.pptx",
+      "status": 200,
+      "bytes": 4679946
+    },
+    {
+      "url": "http://localhost:6010/results-20261202-ppt-v1/RouteBench-results-review.pdf",
+      "status": 200,
+      "bytes": 1390187
+    },
+    {
+      "url": "http://localhost:6010/RouteBench-latest-PPT-20261202.zip",
+      "status": 200,
+      "bytes": 55175740,
+      "sha256": "7667c4b241c821b15ec00caa3fc83af18c573d46840d8402cfd2edeb9dc647dc",
+      "download_verified": true
+    },
+    {
+      "url": "http://localhost:6006/results-20261202-ppt-v1/index.html",
+      "status": 200,
+      "bytes": 16117
+    },
+    {
+      "url": "http://localhost:6006/results-20261202-ppt-v1/figures/01-family-comparison.png",
+      "status": 200,
+      "bytes": 378342
+    },
+    {
+      "url": "http://localhost:6006/results-20261202-ppt-v1/tables/02-family-table.png",
+      "status": 200,
+      "bytes": 377649
+    },
+    {
+      "url": "http://localhost:6006/results-20261202-ppt-v1/RouteBench-main-results.pptx",
+      "status": 200,
+      "bytes": 4679946
+    },
+    {
+      "url": "http://localhost:6006/results-20261202-ppt-v1/RouteBench-results-review.pdf",
+      "status": 200,
+      "bytes": 1390187
+    },
+    {
+      "url": "http://localhost:6006/RouteBench-latest-PPT-20261202.zip",
+      "status": 200,
+      "bytes": 55175740,
+      "sha256": "7667c4b241c821b15ec00caa3fc83af18c573d46840d8402cfd2edeb9dc647dc",
+      "download_verified": true
+    }
+  ]
+}

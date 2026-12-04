@@ -1,0 +1,14 @@
+{
+  "id": 4,
+  "stem": "04-methods-comparison",
+  "title": "完整方法对比",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/04-methods-comparison.png",
+  "pdf": "figures/04-methods-comparison.pdf",
+  "csv": "page-data/04-methods-comparison.csv",
+  "sources": [
+    "cross/data/methods-summary.json"
+  ],
+  "note": "点 / 线：估计值 / 16 个 workflow 聚类 95% 区间；方法为本基准内的适配实现。\nFlash 和 GPT 的独立采集来源均保留；未完成的 Claude / 旧 Gemini 完整矩阵不进入此图。"
+}

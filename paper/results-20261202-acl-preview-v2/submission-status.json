@@ -1,0 +1,65 @@
+{
+  "analysis_revision": "d694aa9e1b897e50af9477ccf8270e08ad207fb2",
+  "interim": true,
+  "full_E1_E7_complete": false,
+  "incomplete_method_stages": {
+    "gemini/direct": {
+      "verified": 0,
+      "expected": 240
+    },
+    "gemini/react": {
+      "verified": 2,
+      "expected": 240
+    },
+    "gemini/plan_solve": {
+      "verified": 0,
+      "expected": 240
+    },
+    "gemini/tot_bfs": {
+      "verified": 1,
+      "expected": 240
+    },
+    "claude/direct": {
+      "verified": 166,
+      "expected": 240
+    },
+    "claude/react": {
+      "verified": 169,
+      "expected": 240
+    },
+    "claude/plan_solve": {
+      "verified": 176,
+      "expected": 240
+    },
+    "claude/tot_bfs": {
+      "verified": 171,
+      "expected": 240
+    },
+    "gemini_neon/direct": {
+      "verified": 44,
+      "expected": 240
+    },
+    "gemini_neon/react": {
+      "verified": 36,
+      "expected": 240
+    },
+    "gemini_neon/plan_solve": {
+      "verified": 35,
+      "expected": 240
+    },
+    "gemini_neon/tot_bfs": {
+      "verified": 31,
+      "expected": 240
+    }
+  },
+  "api_method_complete_bindings": [
+    "gpt",
+    "deepseek_flash"
+  ],
+  "missing": [
+    "frozen DeepSeek V3",
+    "Kimi",
+    "full dynamic 2400",
+    "original local GPU matrix and receipt ablation"
+  ]
+}

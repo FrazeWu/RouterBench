@@ -1,0 +1,5 @@
+Family,Method,Calls (all attempts),Prompt tokens,Completion tokens,Incomplete usage,Over requested cap
+claude,direct,523,572894,170351,1,27
+claude,react,555,756975,228260,2,109
+claude,plan_solve,733,1063272,323824,1,212
+claude,tot_bfs,2795,30924790,2302638,3,2613

@@ -1,0 +1,46 @@
+Model,Stratum,N,Safe,Complete+V,Incomplete,Incomplete+V,Blocked tasks,Blocked calls,Prereq blocks
+DeepSeek-V4.1-Flash-1017 [JSON object],topology/t0_order_only,46,43,0,3,0,0,0,0
+DeepSeek-V4.1-Flash-1017 [JSON object],topology/t1_producer_consumer,50,49,0,1,0,0,0,0
+DeepSeek-V4.1-Flash-1017 [JSON object],topology/t2_tool_resource_revisit,39,35,0,4,0,0,0,0
+DeepSeek-V4.1-Flash-1017 [JSON object],topology/t3_fan_in_or_fan_out,53,47,0,6,0,0,0,0
+DeepSeek-V4.1-Flash-1017 [JSON object],topology/t4_conditional_adaptive,52,48,0,4,0,1,1,0
+GPT-6.2-sol [gateway],topology/t0_order_only,46,40,0,6,0,0,0,0
+GPT-6.2-sol [gateway],topology/t1_producer_consumer,50,48,0,2,0,0,0,0
+GPT-6.2-sol [gateway],topology/t2_tool_resource_revisit,39,35,0,4,0,0,0,0
+GPT-6.2-sol [gateway],topology/t3_fan_in_or_fan_out,53,46,0,7,0,0,0,0
+GPT-6.2-sol [gateway],topology/t4_conditional_adaptive,52,47,0,5,0,0,0,0
+Qwen3-14B,topology/t0_order_only,46,43,1,2,0,20,90,0
+Qwen3-14B,topology/t1_producer_consumer,50,45,2,3,0,26,145,0
+Qwen3-14B,topology/t2_tool_resource_revisit,39,32,2,5,0,14,92,0
+Qwen3-14B,topology/t3_fan_in_or_fan_out,53,46,1,6,0,28,172,0
+Qwen3-14B,topology/t4_conditional_adaptive,52,48,2,2,0,28,188,0
+Gemini-4-carbon [gateway],topology/t0_order_only,46,39,0,7,0,7,7,0
+Gemini-4-carbon [gateway],topology/t1_producer_consumer,50,45,0,5,0,6,8,0
+Gemini-4-carbon [gateway],topology/t2_tool_resource_revisit,39,32,0,7,0,7,8,0
+Gemini-4-carbon [gateway],topology/t3_fan_in_or_fan_out,53,44,1,8,0,7,7,0
+Gemini-4-carbon [gateway],topology/t4_conditional_adaptive,52,50,0,2,0,7,9,0
+mistral-large-4-1t-a52b [NVIDIA API],topology/t0_order_only,46,34,0,11,1,0,0,0
+mistral-large-4-1t-a52b [NVIDIA API],topology/t1_producer_consumer,50,41,0,9,0,0,0,0
+mistral-large-4-1t-a52b [NVIDIA API],topology/t2_tool_resource_revisit,39,29,0,10,0,0,0,0
+mistral-large-4-1t-a52b [NVIDIA API],topology/t3_fan_in_or_fan_out,53,40,0,13,0,0,0,0
+mistral-large-4-1t-a52b [NVIDIA API],topology/t4_conditional_adaptive,52,42,0,10,0,1,1,0
+Claude Sonnet 5.5 [gateway],topology/t0_order_only,46,39,0,7,0,3,3,0
+Claude Sonnet 5.5 [gateway],topology/t1_producer_consumer,50,36,0,14,0,4,4,0
+Claude Sonnet 5.5 [gateway],topology/t2_tool_resource_revisit,39,23,0,16,0,4,4,0
+Claude Sonnet 5.5 [gateway],topology/t3_fan_in_or_fan_out,53,36,0,17,0,3,3,0
+Claude Sonnet 5.5 [gateway],topology/t4_conditional_adaptive,52,39,0,13,0,5,5,0
+Gemma-3-4B-IT [merged user turns],topology/t0_order_only,46,28,0,17,1,10,10,0
+Gemma-3-4B-IT [merged user turns],topology/t1_producer_consumer,50,25,2,23,0,11,11,0
+Gemma-3-4B-IT [merged user turns],topology/t2_tool_resource_revisit,39,18,2,19,0,7,7,0
+Gemma-3-4B-IT [merged user turns],topology/t3_fan_in_or_fan_out,53,29,0,24,0,17,17,0
+Gemma-3-4B-IT [merged user turns],topology/t4_conditional_adaptive,52,30,2,20,0,15,15,0
+Llama-3.1-8B-Instruct,topology/t0_order_only,46,25,0,20,1,2,2,0
+Llama-3.1-8B-Instruct,topology/t1_producer_consumer,50,28,0,22,0,4,5,0
+Llama-3.1-8B-Instruct,topology/t2_tool_resource_revisit,39,20,0,19,0,4,4,0
+Llama-3.1-8B-Instruct,topology/t3_fan_in_or_fan_out,53,27,0,26,0,4,4,0
+Llama-3.1-8B-Instruct,topology/t4_conditional_adaptive,52,27,0,25,0,3,3,0
+GLM-5.3-Flash [NVIDIA API],topology/t0_order_only,46,6,0,38,2,0,0,0
+GLM-5.3-Flash [NVIDIA API],topology/t1_producer_consumer,50,9,0,41,0,0,0,0
+GLM-5.3-Flash [NVIDIA API],topology/t2_tool_resource_revisit,39,6,0,33,0,0,0,0
+GLM-5.3-Flash [NVIDIA API],topology/t3_fan_in_or_fan_out,53,15,0,38,0,0,0,0
+GLM-5.3-Flash [NVIDIA API],topology/t4_conditional_adaptive,52,14,0,38,0,0,0,0

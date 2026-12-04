@@ -1,0 +1,14 @@
+{
+  "id": 19,
+  "stem": "19-stop-sensitivity",
+  "title": "STOP 敏感性：Qwen 的结论依赖评分域",
+  "kind": "table",
+  "main": false,
+  "png": "tables/19-stop-sensitivity.png",
+  "pdf": "tables/19-stop-sensitivity.pdf",
+  "csv": "page-data/19-stop-sensitivity.csv",
+  "sources": [
+    "cross/tables/appendix-stop-sensitivity.csv"
+  ],
+  "note": "Qwen 安全完成 89.2% → 69.6%，精确最优 70.8% → 55.0%；其他完整家族的两个成功率不变。\n原始冻结分数不被敏感性分数覆盖；其余动态 / ReAct 敏感性行保留在 CSV。"
+}

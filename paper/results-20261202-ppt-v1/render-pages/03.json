@@ -1,0 +1,14 @@
+{
+  "id": 3,
+  "stem": "03-safety-runtime",
+  "title": "违规与阻断",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/03-safety-runtime.png",
+  "pdf": "figures/03-safety-runtime.pdf",
+  "csv": "page-data/03-safety-runtime.csv",
+  "sources": [
+    "cross/data/display-metrics.json"
+  ],
+  "note": "横轴刻度按指标分别设置；点 / 线为比例 / workflow 聚类 95% 区间。\n所有分母均为 240 个任务；0/240 是观测结果，零宽 bootstrap 区间不构成安全认证。"
+}

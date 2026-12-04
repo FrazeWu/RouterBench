@@ -1,0 +1,65 @@
+{
+  "files": {
+    "theory-actual-actions.csv": {
+      "sha256": "533601653606e33f7f7713ab7775a9b40b87488395bc2b8a71bc777eebda56bb",
+      "bytes": 949
+    },
+    "theory-actual-actions.tex": {
+      "sha256": "a86b2e981b6b3a24d3010c403ab917fa2172a7f8a63bbea69b0470886288c166",
+      "bytes": 1492
+    },
+    "theory-diagnostic.json": {
+      "sha256": "dd9f6474c0c1edc468130e2c9b298251d3405a8fec7ed6b1666544c7989ed6a9",
+      "bytes": 36076
+    },
+    "theory-length-labels.csv": {
+      "sha256": "b18d0b044cdd3f8a98353e2dcd4cd5d84a2f5201b15d6c2b3561e80c6b9f0fea",
+      "bytes": 633
+    },
+    "theory-length-labels.tex": {
+      "sha256": "0712d6a77d9e39405749383cca24c9cb0c0d8a5b5eb29a973319765de9a5f385",
+      "bytes": 957
+    },
+    "theory-methods.csv": {
+      "sha256": "459ebd73cbe6a8f02fc275ac92fdb19d3f5fe7f9a6d5caa53535394b91bd5dc2",
+      "bytes": 375
+    },
+    "theory-methods.tex": {
+      "sha256": "28752537a9cca8c5066f2a2cf5e982353a8944b608a454c075bb31a890c55d48",
+      "bytes": 613
+    },
+    "theory-outcomes-deepseek_flash.pdf": {
+      "sha256": "261b449e7401ccae18378708fc1bdcd88baa230b2a3407e1a07c7279221aff18",
+      "bytes": 16933
+    },
+    "theory-outcomes-deepseek_flash.png": {
+      "sha256": "8ed420871a4dee069a6f8def73d41056e6832b2c062dfed344b30c683804bbfb",
+      "bytes": 59346
+    },
+    "theory-outcomes-gpt.pdf": {
+      "sha256": "a480c05037993b23466c5c06478d2612841f527f981578b73e4c7964a3370451",
+      "bytes": 15915
+    },
+    "theory-outcomes-gpt.png": {
+      "sha256": "735c836592789f8f777961886fecf80ee335a3f16d340c2313e868ab7b2c3103",
+      "bytes": 59424
+    },
+    "theory-paired.csv": {
+      "sha256": "7585ff51f81ba306b3936e9472a34a79f5da16c2b39d7e3d9d05d8aa6aeec68a",
+      "bytes": 668
+    },
+    "theory-paired.tex": {
+      "sha256": "e27321772df2eae54b180a5a8744399c4f6a643c361928589f628a244ed1da20",
+      "bytes": 854
+    },
+    "theory-terminal-categories.csv": {
+      "sha256": "dfd269a93457fdc6a6affaf5b836744b249a9dd5340b5be7a5681b532fe18c51",
+      "bytes": 1497
+    },
+    "theory-terminal-categories.tex": {
+      "sha256": "e33ad1e24abf3bc9c82b5c808f09714bb135309043b432681c33e8876d158e75",
+      "bytes": 2041
+    }
+  },
+  "seal": "41c7cda3b0043eab34e527f6b58f5c09b95b27d88c54fc9b7500803142e2d26a"
+}

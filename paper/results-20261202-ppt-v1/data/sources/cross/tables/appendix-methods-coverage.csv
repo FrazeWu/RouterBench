@@ -1,0 +1,17 @@
+Component,Batch,Family,Method,Valid,Fixed,Complete
+original,acl2027-methods-v1,gemini,direct,0,240,False
+original,acl2027-methods-v1,gemini,react,2,240,False
+original,acl2027-methods-v1,gemini,plan_solve,0,240,False
+original,acl2027-methods-v1,gemini,tot_bfs,1,240,False
+original,acl2027-methods-v1,deepseek_flash,direct,240,240,True
+original,acl2027-methods-v1,deepseek_flash,react,240,240,True
+original,acl2027-methods-v1,deepseek_flash,plan_solve,240,240,True
+original,acl2027-methods-v1,deepseek_flash,tot_bfs,240,240,True
+gpt-union,acl2027-methods-gpt-recovery-20261202-v1-audited-union,gpt,direct,240,240,True
+gpt-union,acl2027-methods-gpt-recovery-20261202-v1-audited-union,gpt,react,240,240,True
+gpt-union,acl2027-methods-gpt-recovery-20261202-v1-audited-union,gpt,plan_solve,240,240,True
+gpt-union,acl2027-methods-gpt-recovery-20261202-v1-audited-union,gpt,tot_bfs,240,240,True
+claude,acl2027-methods-claude-v1,claude,direct,166,240,False
+claude,acl2027-methods-claude-v1,claude,react,169,240,False
+claude,acl2027-methods-claude-v1,claude,plan_solve,176,240,False
+claude,acl2027-methods-claude-v1,claude,tot_bfs,171,240,False

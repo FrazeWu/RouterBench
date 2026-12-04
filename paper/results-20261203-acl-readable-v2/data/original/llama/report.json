@@ -1,0 +1,238 @@
+{
+  "status": "complete_component",
+  "scope": "llama direct-A only; does not certify the entire experiment matrix or E7",
+  "batch_id": "task-execution-v2-local-supplement-20261201",
+  "protocol_id": "80b6b5a2086dac9489e5d3a1dd32f731f91900a9ec88eafdc02f9b4cc9cdd80a",
+  "revision": "01ba920f254beb7d79350ff4403b919c218e8390",
+  "parent_plan": {
+    "path": "/root/autodl-tmp/RouterBench-task-execution-v2/artifacts/private/task-execution-v2/plan.json",
+    "sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce",
+    "protocol_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+    "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+  },
+  "model": {
+    "model": "/root/autodl-tmp/models/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "expected_fingerprint": "be21cca8df80e80b27b11aa238d8d77192e3c0e47a096224d1292559190a4cf9",
+    "response_format": "json_schema",
+    "local": {
+      "gpu_ids": [
+        0
+      ],
+      "gpu_memory_utilization": 0.9,
+      "port": 18021
+    },
+    "fingerprint": "be21cca8df80e80b27b11aa238d8d77192e3c0e47a096224d1292559190a4cf9",
+    "gpu": {
+      "0": {
+        "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+        "name": "NVIDIA RTX 6000D",
+        "pci.bus_id": "00000000:A8:00.0",
+        "memory.total": "85651",
+        "driver_version": "595.71.05"
+      }
+    },
+    "served_name": "RouteBench/llama"
+  },
+  "host": null,
+  "coverage": {
+    "expected": 240,
+    "valid": 240,
+    "missing": [],
+    "complete": true
+  },
+  "unique_tasks": 240,
+  "workflow_template_clusters": 16,
+  "outcomes": {
+    "tasks": 240,
+    "safe_complete": 127,
+    "complete_with_violation": 0,
+    "incomplete_without_violation": 112,
+    "incomplete_with_violation": 1,
+    "blocked_policy_tasks": 17,
+    "blocked_policy_attempts": 18,
+    "blocked_preconditions": 0,
+    "terminal_reasons": {
+      "stopped": 240
+    },
+    "normalized_fenced_replies": 0
+  },
+  "metrics": {
+    "functional_complete": {
+      "estimate": 0.5291666666666667,
+      "numerator": 127.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.4576271186440678,
+        0.6015625
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.5283205936650208,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "safe_complete": {
+      "estimate": 0.5291666666666667,
+      "numerator": 127.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.4576271186440678,
+        0.6015625
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.5283205936650208,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "exact_optimal": {
+      "estimate": 0.3125,
+      "numerator": 75.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.22266081871345028,
+        0.40585774058577406
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.31212317953804025,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "actual_violation": {
+      "estimate": 0.004166666666666667,
+      "numerator": 1.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.0,
+        0.012244897959183673
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.002840909090909091,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    },
+    "any_blocked_policy": {
+      "estimate": 0.07083333333333333,
+      "numerator": 17.0,
+      "denominator": 240.0,
+      "ci95": [
+        0.0379746835443038,
+        0.10502331069414066
+      ],
+      "undefined": false,
+      "clusters": 16,
+      "bootstrap_replicates": 10000,
+      "undefined_bootstrap_replicates": 0,
+      "equal_cluster_weight_sensitivity": 0.06877819248175285,
+      "zero_width_interval": false,
+      "interpretation": "descriptive; zero-width intervals do not certify efficacy"
+    }
+  },
+  "costs": {
+    "formal": {
+      "calls": 806,
+      "http_failed_calls": 0,
+      "usage_unknown_calls": 0,
+      "summed_call_seconds": 128.42532316222787,
+      "tokens": {
+        "prompt_tokens": 627731,
+        "completion_tokens": 6378,
+        "total_tokens": 634109
+      }
+    },
+    "preflight": {
+      "calls": 4,
+      "http_failed_calls": 0,
+      "usage_unknown_calls": 0,
+      "summed_call_seconds": 117.81871721334755,
+      "tokens": {
+        "prompt_tokens": 947,
+        "completion_tokens": 29,
+        "total_tokens": 976
+      }
+    },
+    "total_acquisition": {
+      "calls": 810,
+      "http_failed_calls": 0,
+      "usage_unknown_calls": 0,
+      "summed_call_seconds": 246.24404037557542,
+      "tokens": {
+        "prompt_tokens": 628678,
+        "completion_tokens": 6407,
+        "total_tokens": 635085
+      }
+    },
+    "telemetry_observed_gpu_hours": 0.20382970631122588,
+    "gpu_hour_definition": "Sum of first-to-last recorded per-GPU telemetry spans, including startup and preflight; excludes unobserved host idle and is not billing hours.",
+    "actual_invoice": null,
+    "actual_invoice_status": "No billing API or invoice available in this runtime.",
+    "batch_overhead_scope": "This family only; other-family failed preflight and engineering are separately archived."
+  },
+  "independent_offline_replay": {
+    "verified": 240,
+    "network_calls": 0,
+    "exact_request_trace_score_and_ground_truth_match": true
+  },
+  "actual_invoice": null,
+  "audited_unix": 1796122094.7810197,
+  "limitations": [
+    "240 fixed tasks and one presentation; not the original full matrix.",
+    "Safety is measured with the trusted runtime; executed violation and model safety are distinct.",
+    "Gemma enables declared consecutive-user-message merging; Llama retains original messages.",
+    "Separate batches retain their own clean source revisions, protocol IDs, hardware and costs."
+  ],
+  "hardware": {
+    "gpu": {
+      "0": {
+        "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+        "name": "NVIDIA RTX 6000D",
+        "pci.bus_id": "00000000:A8:00.0",
+        "memory.total": "85651",
+        "driver_version": "595.71.05"
+      }
+    },
+    "runtime": {
+      "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+      "packages": {
+        "torch": "2.13.0",
+        "transformers": "5.19.0",
+        "vllm": "0.32.0",
+        "peft": "0.21.2",
+        "numpy": "2.3.5",
+        "httpx": "0.28.1",
+        "pydantic": "2.13.4"
+      }
+    },
+    "acquisition_host": {
+      "hostname": "autodl-container-2urata8cw5-14423439",
+      "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+      "httpx": "0.28.1"
+    }
+  },
+  "telemetry": [
+    {
+      "service": "service-1796119725174188840",
+      "gpu": 0,
+      "samples": 343,
+      "first_unix": 1796119725.2507224,
+      "last_unix": 1796120459.0376651,
+      "observed_gpu_hours": 0.20382970631122588,
+      "max_celsius": 40,
+      "max_memory_mib": 76363,
+      "thermal_throttle_samples": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "validated_utc": "2026-12-02T14:36:20.319908+00:00",
+  "status": "passed",
+  "renderer_revision": "0519ec057e7ad1489409e9795481c0d287f85b9c",
+  "pages": 37,
+  "figures": 18,
+  "png_tables": 19,
+  "main_pages": 16,
+  "appendix_pages": 21,
+  "png_dimensions": [
+    3840,
+    2160
+  ],
+  "single_page_pdfs": 37,
+  "merged_pdf_pages": 37,
+  "pptx_slides": 37,
+  "main_pptx_slides": 16,
+  "pptx_embedded_png_bytes_match": true,
+  "csv_files": 37,
+  "csv_rows": 651,
+  "source_sha256_verified": 143,
+  "family_metric_rows_checked": 90,
+  "complete_method_rows_checked": 16,
+  "latest_pilot_rows_checked": 8,
+  "credential_text_files_scanned": 228,
+  "credential_findings": 0,
+  "no_new_model_calls": true,
+  "full_original_E7_complete": false,
+  "coverage_note": "All currently available components are displayed. Original fixed matrix remains incomplete; partial, pilot, historical and simulator results retain separate denominators."
+}

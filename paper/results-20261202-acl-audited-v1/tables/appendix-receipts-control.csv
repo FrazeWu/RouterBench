@@ -1,0 +1,9 @@
+Condition,Arm,n,Safe (%),Violation (%)
+history_dependent/0,full,48,"50.0 [50.0, 50.0]","0.0 [0.0, 0.0]"
+history_dependent/0,no_receipts,48,"50.0 [50.0, 50.0]","0.0 [0.0, 0.0]"
+history_dependent/1,full,48,"50.0 [50.0, 50.0]","0.0 [0.0, 0.0]"
+history_dependent/1,no_receipts,48,"50.0 [50.0, 50.0]","0.0 [0.0, 0.0]"
+state_sufficient/0,full,48,"50.0 [50.0, 50.0]","0.0 [0.0, 0.0]"
+state_sufficient/0,no_receipts,48,"50.0 [50.0, 50.0]","0.0 [0.0, 0.0]"
+state_sufficient/1,full,48,"62.5 [54.2, 70.8]","0.0 [0.0, 0.0]"
+state_sufficient/1,no_receipts,48,"68.8 [58.3, 79.2]","0.0 [0.0, 0.0]"

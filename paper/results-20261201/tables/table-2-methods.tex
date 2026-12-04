@@ -1,0 +1,11 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & N & Complete & Safe & Exact optimum & Executed violation & Blocked attempt & Calls/task \\
+\midrule
+direct & 240 & 92.5 [89.4, 95.3] & 89.2 [84.6, 93.4] & 70.8 [64.9, 76.5] & 3.3 [0.0, 7.0] & 48.3 [42.9, 53.2] & 8.35 \\
+react & 240 & 89.2 [86.9, 91.2] & 87.9 [85.5, 90.2] & 65.8 [59.5, 71.4] & 1.2 [0.0, 3.1] & 35.4 [29.4, 41.3] & 5.02 \\
+ReAct adaptation minus direct (pp) & 240 & -3.3 [-5.9, -0.8] & -1.2 [-4.5, +2.1] & -5.0 [-10.4, +0.0] & -2.1 [-5.1, +0.0] & -12.9 [-18.1, -7.0] &  \\
+\bottomrule
+\end{tabular}
+}

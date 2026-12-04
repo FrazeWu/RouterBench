@@ -1,0 +1,9 @@
+Batch,Hardware,GPU device hours,Accounting scope,Actual bill
+task-execution-v2-api-preflight-20261130 / api-runs-claude,Remote API; hardware not disclosed,Not observed (remote API),Telemetry interval lower bound; excludes startup and unobserved gaps,Unavailable
+task-execution-v2-api-preflight-20261130 / api-runs-gemini,Remote API; hardware not disclosed,Not observed (remote API),Telemetry interval lower bound; excludes startup and unobserved gaps,Unavailable
+task-execution-v2-glm-20261130 / api-runs-glm,Remote API; hardware not disclosed,Not observed (remote API),Telemetry interval lower bound; excludes startup and unobserved gaps,Unavailable
+task-execution-v2-api-preflight-20261130 / api-runs-gpt,Remote API; hardware not disclosed,Not observed (remote API),Telemetry interval lower bound; excludes startup and unobserved gaps,Unavailable
+task-execution-v2-api-preflight-20261130 / api-runs-mistral,Remote API; hardware not disclosed,Not observed (remote API),Telemetry interval lower bound; excludes startup and unobserved gaps,Unavailable
+task-execution-v2-gpu-20261130 / gpu-runs,NVIDIA RTX PRO 6000 Blackwell Server Edition,qwen: 1.4662; receipts: 0.0904,Telemetry interval lower bound; excludes startup and unobserved gaps,Unavailable
+Independent ECPA / 41bb045bda32,Original hardware; model name not independently recorded in this export,Active: 58.3190; recovery: 0.4009,"lower bound from known active intervals, excludes reboot downtime",Unavailable
+Independent historical v13,original GPU model not independently recorded in this export,Unavailable,Original timing and bill not independently available,Unavailable

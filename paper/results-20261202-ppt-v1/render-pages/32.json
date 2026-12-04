@@ -1,0 +1,14 @@
+{
+  "id": 32,
+  "stem": "32-legacy-react",
+  "title": "旧 Direct / ReAct：独立历史对照",
+  "kind": "table",
+  "main": false,
+  "png": "tables/32-legacy-react.png",
+  "pdf": "tables/32-legacy-react.pdf",
+  "csv": "page-data/32-legacy-react.csv",
+  "sources": [
+    "cross/tables/appendix-legacy-direct-react.csv"
+  ],
+  "note": "采用原批次评分；区间与每任务调用数保存在同源 CSV。最后一行为配对差值。\n不与新四方法 STOP 矩阵合并；新完整方法比较见主结果页。"
+}

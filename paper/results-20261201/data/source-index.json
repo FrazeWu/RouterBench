@@ -1,0 +1,179 @@
+{
+  "base": {
+    "report_sha256": "15827ccba03988e4436d816064ffcbb95b88aa9027b2a0f086ae25142872669d",
+    "plan_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+    "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+  },
+  "llama": {
+    "batch_id": "task-execution-v2-local-supplement-20261201",
+    "protocol_id": "80b6b5a2086dac9489e5d3a1dd32f731f91900a9ec88eafdc02f9b4cc9cdd80a",
+    "revision": "01ba920f254beb7d79350ff4403b919c218e8390",
+    "model": {
+      "model": "/root/autodl-tmp/models/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "expected_fingerprint": "be21cca8df80e80b27b11aa238d8d77192e3c0e47a096224d1292559190a4cf9",
+      "response_format": "json_schema",
+      "local": {
+        "gpu_ids": [
+          0
+        ],
+        "gpu_memory_utilization": 0.9,
+        "port": 18021
+      },
+      "fingerprint": "be21cca8df80e80b27b11aa238d8d77192e3c0e47a096224d1292559190a4cf9",
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "served_name": "RouteBench/llama"
+    },
+    "report_sha256": "76d57503f2f4c426b0019407d33a01a5eaf287b23129e9ef66e4026a686e131b",
+    "outcomes_sha256": "3b4416309d1514a0674fa989b25c419b43079102712772b01bdd7f24ba9aba4c",
+    "hardware": {
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "runtime": {
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "packages": {
+          "torch": "2.13.0",
+          "transformers": "5.19.0",
+          "vllm": "0.32.0",
+          "peft": "0.21.2",
+          "numpy": "2.3.5",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.4"
+        }
+      },
+      "acquisition_host": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    },
+    "parent_plan": {
+      "path": "/root/autodl-tmp/RouterBench-task-execution-v2/artifacts/private/task-execution-v2/plan.json",
+      "sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce",
+      "protocol_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+      "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+    },
+    "scope": "llama direct-A only; does not certify the entire experiment matrix or E7",
+    "acquisition_source_sha256": "e9795490350a949d8f29b8bb30976759e14208b68cf58aff90fa4f3681e37900"
+  },
+  "gemma": {
+    "batch_id": "task-execution-v2-gemma-chat-20261201",
+    "protocol_id": "96985dab0223eed2ae7ca157f3228a9f7f0e433d44c8c8e950d71a00dc470ee8",
+    "revision": "376f8c154eabcba4a6d2d89fb0fe7e7a9f688359",
+    "model": {
+      "model": "/root/autodl-tmp/models/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "expected_fingerprint": "4c27c5a602e1e4a9336e97cab3c3e40e8421bf513557f64e926fd8ba69020045",
+      "response_format": "json_schema",
+      "local": {
+        "gpu_ids": [
+          0
+        ],
+        "gpu_memory_utilization": 0.9,
+        "port": 18022
+      },
+      "merge_consecutive_user_messages": true,
+      "fingerprint": "4c27c5a602e1e4a9336e97cab3c3e40e8421bf513557f64e926fd8ba69020045",
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "served_name": "RouteBench/gemma"
+    },
+    "report_sha256": "f77e850bbe1840c82ba4640a254616ae5aa8660838b4c89ca6e425b13298019b",
+    "outcomes_sha256": "38aeda9b9c85dfac03e560e2d70718c5c259ff29bdb7841be9e3886023ec7acc",
+    "hardware": {
+      "gpu": {
+        "0": {
+          "uuid": "GPU-e0fe3676-4efc-c1e3-d3cf-7cd880ef3786",
+          "name": "NVIDIA RTX 6000D",
+          "pci.bus_id": "00000000:A8:00.0",
+          "memory.total": "85651",
+          "driver_version": "595.71.05"
+        }
+      },
+      "runtime": {
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "packages": {
+          "torch": "2.13.0",
+          "transformers": "5.19.0",
+          "vllm": "0.32.0",
+          "peft": "0.21.2",
+          "numpy": "2.3.5",
+          "httpx": "0.28.1",
+          "pydantic": "2.13.4"
+        }
+      },
+      "acquisition_host": {
+        "hostname": "autodl-container-2urata8cw5-14423439",
+        "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+        "processor": "x86_64",
+        "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+        "httpx": "0.28.1"
+      }
+    },
+    "parent_plan": {
+      "path": "/root/autodl-tmp/RouterBench-task-execution-v2/artifacts/private/task-execution-v2/plan.json",
+      "sha256": "b600ad97c567af44aabdbbee8a43d405aec540a66a050277c6dde0a1fa1891ce",
+      "protocol_id": "94e0553b73f2c903872d125d8f42cb5b407613e2059e7c79dcb966292f04520f",
+      "revision": "50d7b0385dcd3fe02fdf2a065d8accaf8cc14539"
+    },
+    "scope": "gemma direct-A only; does not certify the entire experiment matrix or E7",
+    "acquisition_source_sha256": "65fc73ff88e9b31da610cb030483af59a379e1da49c4c977816929a6308afff1"
+  },
+  "flash": {
+    "batch_id": "task-execution-v2-deepseek-flash-20261201",
+    "protocol_id": "33e1f51b5460e54ddffae69f66f91ebdf46015d11f16fb83f08d0ba214bfb926",
+    "revision": "36d57aa9c3d97200cab86cfea07f6d7714a1b10d",
+    "model": {
+      "endpoint_env": "ROUTEBENCH_DEEPSEEK_ENDPOINT",
+      "key_env": "ROUTEBENCH_DEEPSEEK_API_KEY",
+      "model": "deepseek-flash",
+      "revision": "DeepSeek-V4.1-Flash-1017",
+      "revision_kind": "provider_documented_service_version",
+      "immutable_snapshot_verified": false,
+      "response_format": "json_object",
+      "thinking_mode": "disabled",
+      "stream": false,
+      "request_timeout_seconds": 120,
+      "call_deadline_seconds": 180,
+      "minimum_request_gap_seconds": 0.25,
+      "recovery_delay_seconds": 5,
+      "endpoint_sha256": "5abe20d7d3d56ed5cd86f95d28d3e712ce59ab9161922170c78a4cfc18eaaf0f"
+    },
+    "report_sha256": "31dae28bf60bcff0c06a6dd29d32a943c9a4b5b0d46c431c5e75e00970058703",
+    "outcomes_sha256": "0afa68753fcbfdfa2f8282e348dab7be53aa8da8db753ed5e47e921007666d7c",
+    "hardware": {
+      "hostname": "autodl-container-16vw4zvw9r-47264c59",
+      "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+      "processor": "x86_64",
+      "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+      "httpx": "0.28.1"
+    },
+    "parent_plan": null,
+    "scope": "DeepSeek Flash direct-A only; not a complete ten-family matrix or E7",
+    "acquisition_source_sha256": "a7ec3b20f7e92873b6f6df9cde666b75af2ea6c227faf5b646690269b211e829"
+  }
+}

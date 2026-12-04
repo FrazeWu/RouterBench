@@ -1,0 +1,5 @@
+model,method,safe_count,exact_count,n,scored_calls,protocol_id
+Claude Sonnet 5.5,direct,18,15,24,73,49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5
+Claude Sonnet 5.5,react,20,14,24,72,49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5
+Claude Sonnet 5.5,plan_solve,21,17,24,100,49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5
+Claude Sonnet 5.5,tot_bfs,17,12,24,380,49507bc53840b45e1e44e5fdeeee88afa2767a5a3d51ca0a2e5b1a6cdcf430f5

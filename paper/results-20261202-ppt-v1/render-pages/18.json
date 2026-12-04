@@ -1,0 +1,14 @@
+{
+  "id": 18,
+  "stem": "18-optimality-gap",
+  "title": "最优性差距机制",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/18-optimality-gap.png",
+  "pdf": "figures/18-optimality-gap.pdf",
+  "csv": "page-data/18-optimality-gap.csv",
+  "sources": [
+    "theory/data/review/theory-gap-mechanisms.csv"
+  ],
+  "note": "三个堆叠类别互斥且总和等于冻结 gap；exposure / scope 增加是重叠诊断维度，不另行堆叠。\n非终态 STOP 的 prefix-optimum 分析仅为探索性诊断，不替换冻结主指标。"
+}

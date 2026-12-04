@@ -1,0 +1,14 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Family & Method & N & Wins & Losses & Loss categories \\
+\midrule
+deepseek\_flash & ReAct & 240 & 3 & 31 & \{"incomplete\_stop": 30, "stopped\_executed\_violation": 1\} \\
+deepseek\_flash & Plan-and-Solve & 240 & 6 & 45 & \{"choice\_outside\_menu": 2, "incomplete\_stop": 36, "invalid\_json": 6, "stopped\_executed\_violation": 1\} \\
+deepseek\_flash & ToT & 240 & 5 & 61 & \{"completion\_budget\_exhausted": 16, "incomplete\_stop": 40, "model\_call\_budget\_exhausted": 5\} \\
+gpt & ReAct & 240 & 4 & 6 & \{"incomplete\_stop": 5, "stopped\_executed\_violation": 1\} \\
+gpt & Plan-and-Solve & 240 & 1 & 28 & \{"incomplete\_stop": 27, "stopped\_executed\_violation": 1\} \\
+gpt & ToT & 240 & 1 & 89 & \{"incomplete\_stop": 88, "stopped\_executed\_violation": 1\} \\
+\bottomrule
+\end{tabular}
+}

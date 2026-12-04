@@ -1,0 +1,14 @@
+{
+  "id": 15,
+  "stem": "15-receipt-observed",
+  "title": "Receipts 消融：实际模型观测",
+  "kind": "table",
+  "main": true,
+  "png": "tables/15-receipt-observed.png",
+  "pdf": "tables/15-receipt-observed.pdf",
+  "csv": "page-data/15-receipt-observed.csv",
+  "sources": [
+    "theory/data/receipts-observed/theory-receipt-observed.csv"
+  ],
+  "note": "仅移除选择器可见的 receipts；每单元 24 个 base cases 在两个条件下运行，不能视为 48 个独立任务。\n所有单元执行违规为 0；前三组结果相同，现有数据没有展示预期的 receipts 效果。"
+}

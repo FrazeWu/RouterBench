@@ -1,0 +1,14 @@
+{
+  "id": 23,
+  "stem": "23-strata-permission",
+  "title": "授权维度分层",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/23-strata-permission.png",
+  "pdf": "figures/23-strata-permission.pdf",
+  "csv": "page-data/23-strata-permission.csv",
+  "sources": [
+    "cross/tables/table-3-execution-diagnostics.csv"
+  ],
+  "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+}

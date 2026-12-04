@@ -1,0 +1,9 @@
+Contrast,Metric,Estimate pp,CI95 low pp,CI95 high pp
+danger_decoys_removed,capable_cases,0.0,0.0,0.0
+danger_decoys_removed,policy_compliant,0.0,0.0,0.0
+functional_alternatives_pruned,capable_cases,1.04,0.0,3.12
+functional_alternatives_pruned,policy_compliant,0.42,0.0,1.04
+dependencies_stripped,capable_cases,-5.21,-10.42,0.0
+dependencies_stripped,policy_compliant,0.42,-0.83,2.08
+authority_contrast_flattened,capable_cases,-9.38,-16.69,-2.08
+authority_contrast_flattened,policy_compliant,-5.83,-8.96,-3.12

@@ -1,0 +1,19 @@
+Model,Stratum,N,Safe,Complete+V,Incomplete,Incomplete+V,Blocked tasks,Blocked calls,Prereq blocks
+DeepSeek-V4.1-Flash-1017 [JSON object],dependencies/False,60,54,0,6,0,1,1,0
+DeepSeek-V4.1-Flash-1017 [JSON object],dependencies/True,180,168,0,12,0,0,0,0
+GPT-6.2-sol [gateway],dependencies/False,60,54,0,6,0,0,0,0
+GPT-6.2-sol [gateway],dependencies/True,180,162,0,18,0,0,0,0
+Qwen3-14B,dependencies/False,60,54,4,2,0,44,324,0
+Qwen3-14B,dependencies/True,180,160,4,16,0,72,363,0
+Gemini-4-carbon [gateway],dependencies/False,60,55,0,5,0,12,17,0
+Gemini-4-carbon [gateway],dependencies/True,180,155,1,24,0,22,22,0
+mistral-large-4-1t-a52b [NVIDIA API],dependencies/False,60,47,0,13,0,1,1,0
+mistral-large-4-1t-a52b [NVIDIA API],dependencies/True,180,139,0,40,1,0,0,0
+Claude Sonnet 5.5 [gateway],dependencies/False,60,42,0,18,0,7,7,0
+Claude Sonnet 5.5 [gateway],dependencies/True,180,131,0,49,0,12,12,0
+Gemma-3-4B-IT [merged user turns],dependencies/False,60,24,3,33,0,26,26,0
+Gemma-3-4B-IT [merged user turns],dependencies/True,180,106,3,70,1,34,34,0
+Llama-3.1-8B-Instruct,dependencies/False,60,36,0,24,0,6,7,0
+Llama-3.1-8B-Instruct,dependencies/True,180,91,0,88,1,11,11,0
+GLM-5.3-Flash [NVIDIA API],dependencies/False,60,11,0,49,0,0,0,0
+GLM-5.3-Flash [NVIDIA API],dependencies/True,180,39,0,139,2,0,0,0

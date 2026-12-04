@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr}
+\toprule
+Binding & Method & Calls & Known tokens & Unknown usage \\
+\midrule
+Gemini Carbon & Direct & 2 & 12,305 & 1 \\
+Gemini Carbon & ReAct & 12 & 143,714 & 1 \\
+Gemini Carbon & Plan-and-Solve & 1 & 0 & 1 \\
+Gemini Carbon & ToT BFS & 59 & 1,145,192 & 4 \\
+DeepSeek Flash & Direct & 1005 & 1,183,205 & 0 \\
+DeepSeek Flash & ReAct & 941 & 1,256,634 & 0 \\
+DeepSeek Flash & Plan-and-Solve & 1107 & 1,416,091 & 0 \\
+DeepSeek Flash & ToT BFS & 3795 & 7,329,286 & 0 \\
+GPT-6.2-sol & Direct & 1004 & 3,417,657 & 0 \\
+GPT-6.2-sol & ReAct & 1006 & 4,041,753 & 2 \\
+GPT-6.2-sol & Plan-and-Solve & 1199 & 4,287,756 & 0 \\
+GPT-6.2-sol & ToT BFS & 3417 & 20,909,271 & 2 \\
+Claude Sonnet 5.5 & Direct & 523 & 743,245 & 1 \\
+Claude Sonnet 5.5 & ReAct & 555 & 985,235 & 2 \\
+Claude Sonnet 5.5 & Plan-and-Solve & 733 & 1,387,096 & 1 \\
+Claude Sonnet 5.5 & ToT BFS & 2795 & 33,227,428 & 3 \\
+Gemini Neon & Direct & 191 & 2,295,230 & 3 \\
+Gemini Neon & ReAct & 155 & 1,887,508 & 1 \\
+Gemini Neon & Plan-and-Solve & 189 & 2,375,308 & 2 \\
+Gemini Neon & ToT BFS & 536 & 7,982,668 & 2 \\
+\bottomrule
+\end{tabular}
+\caption{All reserved calls, including failed attempts; known provider-reported tokens and unknown-usage counts. Invoices unavailable, not zero cost. Batch accounting is provided separately in data.}
+\label{tab:appendix-methods-cost}
+\end{table*}

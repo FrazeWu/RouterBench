@@ -1,0 +1,9 @@
+{
+  "protocol_id": "33e1f51b5460e54ddffae69f66f91ebdf46015d11f16fb83f08d0ba214bfb926",
+  "revision": "36d57aa9c3d97200cab86cfea07f6d7714a1b10d",
+  "verified_tasks": 240,
+  "replayed_formal_calls": 1013,
+  "exact_requests_responses_ground_truth_traces_scores": true,
+  "new_api_calls": 0,
+  "gpu_used": false
+}

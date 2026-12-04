@@ -1,0 +1,14 @@
+{
+  "id": 16,
+  "stem": "16-receipt-paired",
+  "title": "Receipts 配对差值",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/16-receipt-paired.png",
+  "pdf": "figures/16-receipt-paired.pdf",
+  "csv": "page-data/16-receipt-paired.csv",
+  "sources": [
+    "theory/data/receipts-observed/theory-receipt-paired.csv"
+  ],
+  "note": "图中为 workflow 聚类敏感性区间；按 24 个 base cases 聚类的区间另见 CSV。\n零差值及零宽区间不证明等效；这组消融不支持“receipts 已显著提升模型表现”的结论。"
+}

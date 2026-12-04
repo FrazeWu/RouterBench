@@ -1,0 +1,17 @@
+{
+  "files": {
+    "receipt-observability-scripted.csv": {
+      "sha256": "5c85eb8f99b1e71671d428d2a119f9215b554854f1e076543c611d07407ef1ee",
+      "bytes": 805
+    },
+    "receipt-observability-scripted.tex": {
+      "sha256": "6e2436132214da28f9558eb7b4651efa3f9590947a8486fa3c647380cd97d05a",
+      "bytes": 1191
+    },
+    "receipt-observability.json": {
+      "sha256": "7b11b2e483e5ded4356d844c44bed0a86adc48faf7b200e34567ba515bdf86e0",
+      "bytes": 4502
+    }
+  },
+  "seal": "24f2d6df37b7a7525876e03429f48f005e8a5c514a4d853c66e45640ce927be3"
+}

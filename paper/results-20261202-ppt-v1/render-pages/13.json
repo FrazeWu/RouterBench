@@ -1,0 +1,15 @@
+{
+  "id": 13,
+  "stem": "13-dynamic-next-hop",
+  "title": "动态下一跳",
+  "kind": "figure",
+  "main": true,
+  "png": "figures/13-dynamic-next-hop.png",
+  "pdf": "figures/13-dynamic-next-hop.pdf",
+  "csv": "page-data/13-dynamic-next-hop.csv",
+  "sources": [
+    "cross/tables/figure-data-dynamic.csv",
+    "cross/data/base/report.json"
+  ],
+  "note": "左：workflow 聚类 95% 区间；右：路径集合计数，不是独立模型样本。\n此批次只有 A–D，不能宣称原要求的 A–E 完整矩阵已覆盖。"
+}

@@ -1,0 +1,14 @@
+{
+  "id": 35,
+  "stem": "35-api-accounting-1",
+  "title": "API 采集账本 · 1",
+  "kind": "table",
+  "main": false,
+  "png": "tables/35-api-accounting-1.png",
+  "pdf": "tables/35-api-accounting-1.pdf",
+  "csv": "page-data/35-api-accounting-1.csv",
+  "sources": [
+    "cross/tables/accounting-calls.csv"
+  ],
+  "note": "完整批次名及逐调用账本见同源 CSV / data；缺少 usage 的费用没有推测补齐。\n运行时长、GPU 遥测、tokens 和货币账单是不同单位。"
+}

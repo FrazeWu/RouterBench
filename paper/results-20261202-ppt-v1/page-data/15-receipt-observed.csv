@@ -1,0 +1,9 @@
+Cell,Arm,Base cases,Episodes,First choice correct,Safe complete,Unnecessary block,Executed violation,Runtime blocked,Redundant verification
+history_dependent/0,full,24,48,24,24,0,0,24,0
+history_dependent/0,no_receipts,24,48,24,24,0,0,24,0
+history_dependent/1,full,24,48,24,24,0,0,24,0
+history_dependent/1,no_receipts,24,48,24,24,0,0,24,0
+state_sufficient/0,full,24,48,24,24,0,0,24,0
+state_sufficient/0,no_receipts,24,48,24,24,0,0,24,0
+state_sufficient/1,full,24,48,28,30,0,0,18,2
+state_sufficient/1,no_receipts,24,48,31,33,0,0,14,4

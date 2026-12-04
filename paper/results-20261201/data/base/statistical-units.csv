@@ -1,0 +1,5 @@
+Component,Statistical unit
+task,workflow-template clustered task
+receipts,paired base task; workflow sensitivity separately
+ecpa,semantic-family clustered episode
+historical,paired case with repeated presentations

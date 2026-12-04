@@ -1,0 +1,16 @@
+{
+  "id": 33,
+  "stem": "33-coverage",
+  "title": "覆盖审计：完整结果与试验性结果",
+  "kind": "table",
+  "main": false,
+  "png": "tables/33-coverage.png",
+  "pdf": "tables/33-coverage.pdf",
+  "csv": "page-data/33-coverage.csv",
+  "sources": [
+    "cross/data/methods-summary.json",
+    "neon/audit.json",
+    "claude/audit.json"
+  ],
+  "note": "家族主表的冻结 DeepSeek-V3 / Kimi 仍为 0/240；Flash 为独立补充，不能替换冻结 V3。\n动态当前只有 A–D；原固定矩阵仍有缺项，不能宣称全量实验或完整 E7 已完成。"
+}

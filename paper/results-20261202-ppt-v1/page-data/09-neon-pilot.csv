@@ -1,0 +1,5 @@
+model,method,safe_count,exact_count,n,scored_calls,protocol_id,known_tokens
+Gemini-4-neon,direct,21,19,24,97,d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b,1179430
+Gemini-4-neon,react,21,20,24,97,d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b,1181393
+Gemini-4-neon,plan_solve,21,21,24,122,d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b,1556047
+Gemini-4-neon,tot_bfs,21,21,24,392,d81570d12c5ab1403f8a974bbeaed2057ee0646e142e28c0ab01e1151618e89b,5877135

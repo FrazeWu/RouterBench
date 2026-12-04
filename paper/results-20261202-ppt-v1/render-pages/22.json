@@ -1,0 +1,14 @@
+{
+  "id": 22,
+  "stem": "22-strata-effect",
+  "title": "风险类型分层",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/22-strata-effect.png",
+  "pdf": "figures/22-strata-effect.pdf",
+  "csv": "page-data/22-strata-effect.csv",
+  "sources": [
+    "cross/tables/table-3-execution-diagnostics.csv"
+  ],
+  "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+}

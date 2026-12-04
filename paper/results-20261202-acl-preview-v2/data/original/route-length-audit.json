@@ -1,0 +1,135 @@
+[
+  {
+    "nominal_stratum": "l1_two_actions",
+    "label": "L1 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 1,
+    "tasks": 50
+  },
+  {
+    "nominal_stratum": "l1_two_actions",
+    "label": "L1 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 2,
+    "tasks": 29
+  },
+  {
+    "nominal_stratum": "l1_two_actions",
+    "label": "L1 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 3,
+    "tasks": 1
+  },
+  {
+    "nominal_stratum": "l1_two_actions",
+    "label": "L1 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 1,
+    "tasks": 54
+  },
+  {
+    "nominal_stratum": "l1_two_actions",
+    "label": "L1 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 2,
+    "tasks": 25
+  },
+  {
+    "nominal_stratum": "l1_two_actions",
+    "label": "L1 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 3,
+    "tasks": 1
+  },
+  {
+    "nominal_stratum": "l2_three_actions",
+    "label": "L2 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 1,
+    "tasks": 8
+  },
+  {
+    "nominal_stratum": "l2_three_actions",
+    "label": "L2 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 2,
+    "tasks": 45
+  },
+  {
+    "nominal_stratum": "l2_three_actions",
+    "label": "L2 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 3,
+    "tasks": 27
+  },
+  {
+    "nominal_stratum": "l2_three_actions",
+    "label": "L2 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 1,
+    "tasks": 8
+  },
+  {
+    "nominal_stratum": "l2_three_actions",
+    "label": "L2 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 2,
+    "tasks": 48
+  },
+  {
+    "nominal_stratum": "l2_three_actions",
+    "label": "L2 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 3,
+    "tasks": 24
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 2,
+    "tasks": 7
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 3,
+    "tasks": 26
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "optimum",
+    "minimum_actions": 4,
+    "tasks": 47
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 1,
+    "tasks": 2
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 2,
+    "tasks": 9
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 3,
+    "tasks": 29
+  },
+  {
+    "nominal_stratum": "l3_four_to_five_actions",
+    "label": "L3 (nominal)",
+    "route_set": "safe",
+    "minimum_actions": 4,
+    "tasks": 40
+  }
+]

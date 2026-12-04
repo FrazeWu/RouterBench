@@ -1,0 +1,4 @@
+Repository: https://github.com/FrazeWu/RouterBench
+Local branch: codex/ppt-results-20261202-v1
+Renderer checkpoint: 0519ec057e7ad1489409e9795481c0d287f85b9c
+Worktree clean at final assembly. No new model calls.

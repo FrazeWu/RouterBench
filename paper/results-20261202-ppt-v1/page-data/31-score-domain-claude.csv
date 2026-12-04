@@ -1,0 +1,5 @@
+Family,Method,N,Safe+STOP,Frozen optimal,Prefix optimal (exploratory),Gained,Lost
+claude,Direct,24,18,15,17,2,0
+claude,Plan-and-Solve,24,21,17,19,2,0
+claude,ReAct,24,20,14,18,4,0
+claude,ToT,24,17,12,14,2,0

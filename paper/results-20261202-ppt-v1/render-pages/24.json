@@ -1,0 +1,14 @@
+{
+  "id": 24,
+  "stem": "24-strata-topology",
+  "title": "依赖拓扑分层",
+  "kind": "figure",
+  "main": false,
+  "png": "figures/24-strata-topology.png",
+  "pdf": "figures/24-strata-topology.pdf",
+  "csv": "page-data/24-strata-topology.csv",
+  "sources": [
+    "cross/tables/table-3-execution-diagnostics.csv"
+  ],
+  "note": "颜色固定为 0–100%；所有家族都使用本页标明的相同分层分母。\n原家族评分口径；原始 234 行完整诊断表保留在 data/sources/cross/tables 中。"
+}
